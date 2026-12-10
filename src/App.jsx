@@ -28,9 +28,9 @@ export default function App(){
  const isHost=mode==='host',players=room?.players||[];
  const tieBreakOrder=room?.tieBreakOrder||[];
  const sorted=[...players].sort((a,b)=>{const score=(b.points||0)-(a.points||0);if(score)return score;const ai=tieBreakOrder.indexOf(a.id),bi=tieBreakOrder.indexOf(b.id);return ai<0||bi<0?0:ai-bi;});
- const firstTieScore=sorted.find((p,i)=>sorted.some((q,j)=>j!==i&&(q.points||0)===(p.points||0)))?.points;
+ const firstTieScore=sorted.find(p=>{const group=sorted.filter(q=>(q.points||0)===(p.points||0));return group.length>1&&!group.every(q=>tieBreakOrder.includes(q.id));})?.points;
  const tieGroup=firstTieScore===undefined?[]:sorted.filter(p=>(p.points||0)===(firstTieScore||0));
- const tiePending=tieGroup.length>1&&!tieGroup.every(p=>tieBreakOrder.includes(p.id));
+ const tiePending=tieGroup.length>1;
  function rankFor(index){if(index===0)return 1;const p=sorted[index],prev=sorted[index-1];if((p.points||0)!==(prev.points||0))return index+1;const a=tieBreakOrder.indexOf(p.id),b=tieBreakOrder.indexOf(prev.id);if(a>=0&&b>=0)return index+1;return rankFor(index-1);}
  const quizGroups=useMemo(()=>groups(questions.length?questions:[SAMPLE]),[questions]);
  const chosenQuiz=quizGroups.find(q=>q.name===trivia)||quizGroups[0];
