@@ -98,3 +98,21 @@ html,body,#root{width:100%;min-height:100%;margin:0}
 @media(max-width:900px){.participant-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.lobby-controls{grid-template-columns:1fr}.game-settings{justify-content:flex-start}.game-main{overflow:auto}.game-shell{height:auto;min-height:100dvh;overflow:visible}.game-main>.stage-card{overflow:visible}.game-shell .footer{margin-top:8px}}
 @media(max-width:600px){.game-shell .topbar{height:auto;min-height:60px;padding:8px 12px;gap:8px}.topbar-right{gap:5px;flex-wrap:wrap;justify-content:flex-end}.brand strong{font-size:12px}.brand small{font-size:7px}.editor-open-button{font-size:7px;padding:7px}.game-main{width:calc(100% - 18px);height:auto;margin:10px auto}.lobby-top{align-items:flex-start;flex-direction:column}.room-ticket{width:100%}.participant-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.participant-slot{min-height:75px}.lobby-controls{gap:10px}.game-settings{flex-wrap:wrap}.game-settings label{flex:1}.game-settings select{width:100%;min-width:0}.lobby-bottom{gap:8px}.lobby-bottom .primary-button{min-width:120px}.host-actions{width:100%;flex-direction:column}.host-actions button{width:100%}.reveal-row{gap:7px;flex-wrap:wrap}.voter-names{max-width:100%;text-align:left}.score-podium{gap:5px}.score-podium-place{width:32%}.score-place-1{height:155px}.score-place-2{height:125px}.score-place-3{height:100px}.score-podium-place strong{font-size:10px}.score-podium-place small{font-size:8px}.footer{gap:8px}.footer span:nth-child(2){display:none}}
 @media(max-height:760px) and (min-width:901px){.game-shell .topbar{height:52px;flex-basis:52px}.game-main{height:calc(100dvh - 88px);margin:8px auto 4px}.game-main>.stage-card{padding:12px 20px}.participant-slot{min-height:66px}.participant-body{font-size:24px}.lobby-card{gap:8px}.lobby-top h2{font-size:30px}.lobby-top .stage-description{margin:4px 0;font-size:10px}.score-podium{min-height:155px}.score-place-1{height:145px}.score-place-2{height:120px}.score-place-3{height:95px}}
+
+.trivia-name-input{width:100%;padding:12px 13px;background:#071321;border:1px solid rgba(255,255,255,.15);border-radius:7px;color:#fff;outline:none;font:500 13px 'DM Sans',sans-serif}
+.trivia-library-home{padding:22px;background:linear-gradient(145deg,rgba(17,34,54,.97),rgba(9,21,36,.98));border:1px solid rgba(218,183,108,.22);border-radius:13px}
+.trivia-library-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.trivia-library-heading h2{font:600 clamp(25px,3vw,34px) 'Playfair Display',serif;margin:6px 0}
+.trivia-library-heading p{margin:0;color:#9cabbc;font-size:12px}
+.trivia-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.trivia-library-card{padding:14px;border:1px solid rgba(216,182,106,.25);border-radius:9px;background:rgba(0,0,0,.13)}
+.trivia-library-card-head{display:flex;align-items:center;gap:10px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.08)}
+.trivia-library-card-head>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(216,182,106,.12);color:var(--gold-light);font-size:19px}
+.trivia-library-card-head h3{margin:0;color:#f4f0e7;font-size:13px}
+.trivia-library-card-head small{display:block;margin-top:3px;color:#8e9daf;font-size:9px}
+.trivia-library-question{width:100%;display:flex;align-items:center;gap:9px;padding:10px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:transparent;color:#e6ebf1;text-align:left;cursor:pointer}
+.trivia-library-question>span{color:var(--gold);font-size:9px}
+.trivia-library-question strong{flex:1;min-width:0;font-size:10px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trivia-library-question svg{color:#c7a45e}
+.trivia-empty{padding:22px;border:1px dashed rgba(216,182,106,.35);border-radius:9px;color:#9cabbc;font-size:12px;text-align:center}
+@media(max-width:600px){.trivia-library-home{padding:14px}.trivia-library-heading{align-items:flex-start;flex-direction:column}.trivia-library-heading .primary-button{width:100%}}
