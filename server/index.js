@@ -59,14 +59,54 @@ function makeCode() {
   return crypto.randomBytes(4).toString('hex').slice(0, 6).toUpperCase();
 }
 function publicRoom(room) {
+  const category = room.categoryState;
   return {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
     players: [...room.players.values()].map(({ id, name, avatar, answer, points, action, online, actionAt }) => ({ id, name, avatar, answer, points, action, online, actionAt })),
     answersReceived: [...room.players.values()].filter(player => player.answer !== null).length,
+    categoryState: category ? {
+      categories: category.categories,
+      usedCategories: category.usedCategories,
+      availableCategories: category.categories.filter(name => !category.usedCategories.includes(name)),
+      selectedCategory: category.selectedCategory,
+      selectionType: category.selectionType,
+      selectedPlayerId: category.selectedPlayerId,
+      spinResult: category.spinResult,
+      votesReceived: Object.keys(category.votes).length,
+      eligibleVoters: [...room.players.values()].filter(player => player.online).length
+    } : null,
     tieBreaker: room.tieBreaker || null, tieBreakOrder: room.tieBreakOrder || []
   };
+}
+function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
+function randomItem(items) { return items[crypto.randomInt(items.length)]; }
+function beginCategorySpin(room) {
+  const available = room.categoryState.categories.filter(name => !room.categoryState.usedCategories.includes(name));
+  if (!available.length) { room.stage = 'final'; return; }
+  const connected = [...room.players.values()].filter(player => player.online);
+  const pool = [...connected.map(player => ({ type: 'player', playerId: player.id })), { type: 'vote' }];
+  const result = randomItem(pool);
+  room.categoryState.selectedCategory = null;
+  room.categoryState.selectionType = null;
+  room.categoryState.selectedPlayerId = null;
+  room.categoryState.votes = {};
+  room.categoryState.spinResult = result;
+  room.stage = 'category-spin';
+}
+function resolveCategoryVote(room) {
+  const category = room.categoryState;
+  const available = category.categories.filter(name => !category.usedCategories.includes(name));
+  const counts = new Map(available.map(name => [name, 0]));
+  for (const choice of Object.values(category.votes)) if (counts.has(choice)) counts.set(choice, counts.get(choice) + 1);
+  const high = Math.max(0, ...counts.values());
+  const finalists = available.filter(name => counts.get(name) === high);
+  const winner = randomItem(finalists.length ? finalists : available);
+  category.selectedCategory = winner;
+  category.usedCategories.push(winner);
+  category.selectionType = 'vote';
+  room.stage = 'category-result';
 }
 function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
 
@@ -95,7 +135,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [] };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -143,6 +183,63 @@ io.on('connection', socket => {
     if (!tie || room.stage !== 'tiebreaker' || !tie.playerIds.includes(id)) return callback?.({ ok: false, error: 'No participás de este desempate.' });
     if (!['piedra', 'papel', 'tijera'].includes(choice)) return callback?.({ ok: false, error: 'Opción inválida.' });
     tie.choices[id] = choice; tie.message = ''; callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('host:start-category-game', ({ categories }, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id));
+    if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede iniciar la selección.' });
+    const clean = [...new Set((Array.isArray(categories) ? categories : []).map(value => String(value || '').trim()).filter(Boolean))];
+    if (!clean.length) return callback?.({ ok: false, error: 'No hay categorías disponibles para jugar.' });
+    if (![...room.players.values()].some(player => player.online)) return callback?.({ ok: false, error: 'Tiene que haber al menos un jugador conectado.' });
+    room.categoryState = { categories: clean, usedCategories: [], selectedCategory: null, selectionType: null, selectedPlayerId: null, spinResult: null, votes: {} };
+    room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = [];
+    for (const player of room.players.values()) { player.points = 0; player.answer = null; }
+    beginCategorySpin(room);
+    callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('host:complete-category-spin', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), category = room?.categoryState;
+    if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !category?.spinResult) return callback?.({ ok: false, error: 'No hay un sorteo en curso.' });
+    if (category.spinResult.type === 'vote') {
+      category.selectionType = 'vote'; category.votes = {}; room.stage = 'category-vote';
+    } else {
+      const player = room.players.get(category.spinResult.playerId);
+      if (!player?.online) { beginCategorySpin(room); callback?.({ ok: true, restarted: true }); broadcast(room); return; }
+      category.selectionType = 'player'; category.selectedPlayerId = player.id; room.stage = 'category-choice';
+    }
+    callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('player:choose-category', ({ category: chosen }, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), category = room?.categoryState;
+    if (!room || room.stage !== 'category-choice' || category?.selectedPlayerId !== id) return callback?.({ ok: false, error: 'No te toca elegir la categoría.' });
+    const available = category.categories.filter(name => !category.usedCategories.includes(name));
+    if (!available.includes(chosen)) return callback?.({ ok: false, error: 'Esa categoría ya fue utilizada o no existe.' });
+    category.selectedCategory = chosen; category.usedCategories.push(chosen); room.stage = 'category-result';
+    callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('player:vote-category', ({ category: chosen }, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), state = room?.categoryState;
+    if (!room || room.stage !== 'category-vote' || !state) return callback?.({ ok: false, error: 'La votación no está abierta.' });
+    const player = room.players.get(id);
+    if (!player?.online) return callback?.({ ok: false, error: 'Tu dispositivo está desconectado.' });
+    const available = state.categories.filter(name => !state.usedCategories.includes(name));
+    if (!available.includes(chosen)) return callback?.({ ok: false, error: 'Esa categoría ya no está disponible.' });
+    if (Object.hasOwn(state.votes, id)) return callback?.({ ok: false, error: 'Ya registramos tu voto.' });
+    state.votes[id] = chosen;
+    const onlineIds = [...room.players.values()].filter(item => item.online).map(item => item.id);
+    if (onlineIds.length && onlineIds.every(playerId => Object.hasOwn(state.votes, playerId))) resolveCategoryVote(room);
+    callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('host:finalize-category-vote', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id));
+    if (!room || room.hostId !== socket.id || room.stage !== 'category-vote' || !room.categoryState) return callback?.({ ok: false, error: 'No hay una votación activa.' });
+    resolveCategoryVote(room); callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('host:next-category-selection', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id));
+    if (!room || room.hostId !== socket.id || room.stage !== 'score' || !room.categoryState) return callback?.({ ok: false, error: 'La ronda actual todavía no terminó.' });
+    if (!room.categoryState.categories.some(name => !room.categoryState.usedCategories.includes(name))) { room.stage = 'final'; }
+    else beginCategorySpin(room);
+    callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:update-room', (patch, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
@@ -196,7 +293,15 @@ io.on('connection', socket => {
     const room = rooms.get(code); if (!room) return;
     if (room.hostId === socket.id) { io.to(code).emit('room:closed'); rooms.delete(code); return; }
     const player = room.players.get(playerId);
-    if (player && player.socketId === socket.id) { player.online = false; player.socketId = null; player.lastSeen = Date.now(); broadcast(room); }
+    if (player && player.socketId === socket.id) {
+      player.online = false; player.socketId = null; player.lastSeen = Date.now();
+      if (room.stage === 'category-choice' && room.categoryState?.selectedPlayerId === player.id) beginCategorySpin(room);
+      if (room.stage === 'category-vote' && room.categoryState) {
+        const onlineIds = [...room.players.values()].filter(item => item.online).map(item => item.id);
+        if (onlineIds.length && onlineIds.every(id => Object.hasOwn(room.categoryState.votes, id))) resolveCategoryVote(room);
+      }
+      broadcast(room);
+    }
   });
 });
 
