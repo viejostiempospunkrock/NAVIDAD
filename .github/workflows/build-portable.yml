@@ -20,6 +20,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check server and Electron syntax
+        run: |
+          node --check server/index.js
+          node --check electron/main.cjs
+          node --check electron/preload.cjs
       - name: Build portable application
         run: npm run dist:portable
       - name: Upload portable executable
