@@ -100,6 +100,7 @@ function beginCategorySpin(room) {
 }
 function resolveCategoryVote(room) {
   const category = room.categoryState;
+  if (category.voteTimer) { clearTimeout(category.voteTimer); category.voteTimer = null; }
   const available = category.categories.filter(name => !category.usedCategories.includes(name));
   const counts = new Map(available.map(name => [name, 0]));
   for (const choice of Object.values(category.votes)) if (counts.has(choice)) counts.set(choice, counts.get(choice) + 1);
@@ -189,7 +190,7 @@ io.on('connection', socket => {
   });
   socket.on('host:start-category-game', ({ categories }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
-    if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede iniciar la selección.' });
+    if (!room || room.hostId !== socket.id || room.stage !== 'welcome') return callback?.({ ok: false, error: 'La partida ya comenzó o no estás en la sala de espera.' });
     const clean = [...new Set((Array.isArray(categories) ? categories : []).map(value => String(value || '').trim()).filter(Boolean))];
     if (!clean.length) return callback?.({ ok: false, error: 'No hay categorías disponibles para jugar.' });
     if (![...room.players.values()].some(player => player.online)) return callback?.({ ok: false, error: 'Tiene que haber al menos un jugador conectado.' });
@@ -204,6 +205,7 @@ io.on('connection', socket => {
     if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !category?.spinResult) return callback?.({ ok: false, error: 'No hay un sorteo en curso.' });
     if (category.spinResult.type === 'vote') {
       category.selectionType = 'vote'; category.votes = {}; room.stage = 'category-vote';
+      category.voteTimer = setTimeout(() => { if (room.stage === 'category-vote' && room.categoryState === category) { resolveCategoryVote(room); broadcast(room); } }, 30000);
     } else {
       const player = room.players.get(category.spinResult.playerId);
       if (!player?.online) { beginCategorySpin(room); callback?.({ ok: true, restarted: true }); broadcast(room); return; }
