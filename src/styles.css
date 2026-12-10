@@ -236,3 +236,40 @@ body{min-width:320px;overflow:hidden;background:#080f19}
  .trivia-tournament-sound{grid-template-columns:1fr}
  .trivia-tournament-sound>p,.trivia-tournament-sound .media-picker{grid-column:1;grid-row:auto}
 }
+
+
+/* Technical visual language: restrained color, explicit hierarchy, predictable grids */
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text-main);--accent:#c9a86a;--accent-soft:rgba(201,168,106,.12);--stroke:rgba(164,184,204,.16);--surface-0:#0b1119;--surface-1:#111b27;--surface-2:#172433;--text-main:#e8eef4;--text-muted:#91a1b2}
+body{background:#0b1119}
+.app-shell{background:#0b1119}
+.topbar{background:#0c141e;border-bottom:1px solid var(--stroke)}
+.brand-mark{border-radius:7px;border-color:var(--stroke);color:var(--accent)}
+.brand strong{letter-spacing:.12em}
+.brand small,.muted-label,.gold-kicker,.question-meta,.editor-card-top,.field-label,.editor-label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
+.live-pill{border-radius:5px}
+.icon-button{border-radius:7px}
+.game-main>.stage-card{border-radius:8px;background:#111b27;box-shadow:none}
+.participant-slot,.quiz-choice,.room-ticket,.game-settings select,.score-sound-control,.trivia-library-card,.editor-card,.editor-library{border-radius:6px;box-shadow:none}
+.participant-slot.occupied{background:#162333;border-color:rgba(201,168,106,.35)}
+.quiz-choice.selected{background:var(--accent-soft);border-color:var(--accent)}
+.primary-button{border-radius:5px;box-shadow:none;letter-spacing:.06em}
+.secondary-action,.scroll-arrow{border-radius:5px}
+.lobby-top h2,.question-card h2,.reveal-card h2,.score-card h2,.player-card h2,.editor-heading h1,.trivia-library-heading h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:650;letter-spacing:-.035em}
+.lobby-top h2 em,.player-card h2 em,.final-card h2 em{font-style:normal;color:var(--accent)}
+.room-ticket{background:#0d1722;border-color:var(--stroke)}
+.room-qr{border-radius:4px}
+.answer-tile,.reveal-row,.player-option,.leader-row{border-radius:5px}
+.score-podium-place{border-radius:6px 6px 2px 2px;box-shadow:none}
+.editor-wrap,.editor-card,.editor-library{border-radius:7px}
+.editor-card{background:#111b27;border:1px solid var(--stroke)}
+.editor-steps button{border-radius:4px}
+.trivia-library-card-head>span{border-radius:5px}
+.trivia-library-home{border-radius:7px;background:#111b27;border-color:var(--stroke)}
+.trivia-library-question:hover,.quiz-choice:hover,.scroll-arrow:hover{background:rgba(255,255,255,.06)}
+.score-card .leaderboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;overflow:hidden}
+.score-card .leader-row{min-width:0;padding:5px 8px;background:rgba(255,255,255,.025)}
+.editor-card{display:flex;flex-direction:column;gap:8px}
+.editor-step-content{flex:1;min-height:0;overflow:auto}
+.editor-navigation{flex:0 0 auto}
+.editor-tournament-sound,.trivia-tournament-sound{background:#0d1722;border-color:var(--stroke);border-radius:6px}
+@media(max-width:800px){.score-card .leaderboard{grid-template-columns:1fr}.game-main>.stage-card{overflow:visible}}
