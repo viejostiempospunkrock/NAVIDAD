@@ -76,7 +76,7 @@ export default function App() {
     setStage('question');
     if (soundOn) playTone(740, 0.2);
   }
-  function startReveal() { setRevealedCount(0); setStage('reveal'); if (soundOn) playTone(440, 0.25); }
+  function startReveal() { setRevealedCount(1); setStage('reveal'); if (soundOn) playTone(520, 0.18, 'triangle'); }
   function continueFromReveal() { setStage(questionNumber >= 10 ? 'final' : 'score'); }
   function nextQuestion() { beginQuestion(questionNumber + 1); }
   function resetGame() { setQuestionNumber(1); setStage('welcome'); setTimerRunning(false); setRevealedCount(0); setSecondsLeft(secondsSetting); }
