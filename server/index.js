@@ -22,6 +22,7 @@ const io = new Server(httpServer, { cors: { origin: true }, maxHttpBufferSize: 1
 const PORT = Number(process.env.PORT || 3001);
 const rooms = new Map();
 const socketRooms = new Map();
+const socketPlayers = new Map();
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, mediaDir),
   filename: (_req, file, cb) => {
@@ -62,8 +63,9 @@ function publicRoom(room) {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
-    players: [...room.players.values()].map(({ id, name, avatar, answer, points, action }) => ({ id, name, avatar, answer, points, action })),
-    answersReceived: [...room.players.values()].filter(player => player.answer !== null).length
+    players: [...room.players.values()].map(({ id, name, avatar, answer, points, action, online, lastSeen, ip, actionAt }) => ({ id, name, avatar, answer, points, action, online, lastSeen, ip, actionAt })),
+    answersReceived: [...room.players.values()].filter(player => player.answer !== null).length,
+    tieBreaker: room.tieBreaker || null, tieBreakOrder: room.tieBreakOrder || []
   };
 }
 function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
@@ -93,33 +95,52 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map() };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [] };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
-  socket.on('player:join', ({ code, name, avatar }, callback) => {
+  socket.on('player:join', ({ code, name, avatar, deviceId }, callback) => {
     const room = rooms.get(String(code || '').toUpperCase());
     if (!room) return callback?.({ ok: false, error: 'No encontramos esa sala. Revisá el código o el QR.' });
     const cleanName = String(name || '').trim().slice(0, 24);
-    if (!cleanName) return callback?.({ ok: false, error: 'Escribí tu nombre para ingresar.' });
-    if (room.players.size >= 20) return callback?.({ ok: false, error: 'La sala ya está completa (20 participantes).' });
-    room.players.set(socket.id, { id: socket.id, name: cleanName, avatar: String(avatar || '😀'), answer: null, points: 0, action: 'wave' });
-    socket.join(room.code); socketRooms.set(socket.id, room.code);
-    callback?.({ ok: true, playerId: socket.id, room: publicRoom(room) }); broadcast(room);
+    const stableId = String(deviceId || '').trim().slice(0, 100);
+    if (!cleanName || !stableId) return callback?.({ ok: false, error: 'Falta el nombre o la identificación del dispositivo.' });
+    let player = room.players.get(stableId);
+    if (!player && room.players.size >= 20) return callback?.({ ok: false, error: 'La sala ya tiene sus 20 lugares ocupados.' });
+    if (player?.socketId && player.socketId !== socket.id) {
+      const previous = io.sockets.sockets.get(player.socketId);
+      if (previous) { socketRooms.delete(previous.id); socketPlayers.delete(previous.id); previous.leave(room.code); previous.disconnect(true); }
+    }
+    const ip = String(socket.handshake.headers['x-forwarded-for'] || socket.handshake.address || '').split(',')[0].trim().replace(/^::ffff:/, '');
+    if (!player) {
+      player = { id: stableId, name: cleanName, avatar: String(avatar || '😀'), answer: null, points: 0, action: 'wave', actionAt: 0, online: true, lastSeen: Date.now(), ip, socketId: socket.id };
+      room.players.set(stableId, player);
+    } else {
+      Object.assign(player, { name: cleanName, avatar: String(avatar || player.avatar), online: true, lastSeen: Date.now(), ip, socketId: socket.id });
+    }
+    socket.join(room.code); socketRooms.set(socket.id, room.code); socketPlayers.set(socket.id, stableId);
+    callback?.({ ok: true, playerId: stableId, room: publicRoom(room) }); broadcast(room);
+  });
+  socket.on('player:heartbeat', () => {
+    const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
+    if (player) { player.lastSeen = Date.now(); if (!player.online) { player.online = true; broadcast(room); } }
   });
   socket.on('player:action', ({ action }) => {
-    const room = rooms.get(socketRooms.get(socket.id));
-    const player = room?.players.get(socket.id);
-    if (!player) return;
-    if (['dance', 'wave', 'jump', 'heart'].includes(action)) player.action = action;
-    broadcast(room);
+    const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
+    if (!player || !player.online) return;
+    if (['dance', 'wave', 'jump', 'heart'].includes(action)) { player.action = action; player.actionAt = Date.now(); broadcast(room); }
   });
   socket.on('player:answer', ({ answer }, callback) => {
-    const room = rooms.get(socketRooms.get(socket.id));
-    const player = room?.players.get(socket.id);
-    if (!player || room.stage !== 'question') return callback?.({ ok: false, error: 'La pregunta está cerrada.' });
+    const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
+    if (!player || !player.online || room.stage !== 'question') return callback?.({ ok: false, error: 'La pregunta está cerrada.' });
     if (!Number.isInteger(answer) || answer < 0 || answer > 3) return callback?.({ ok: false, error: 'Respuesta inválida.' });
     player.answer = answer; callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('player:tie-choice', ({ choice }, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), tie = room?.tieBreaker;
+    if (!tie || room.stage !== 'tiebreaker' || !tie.playerIds.includes(id)) return callback?.({ ok: false, error: 'No participás de este desempate.' });
+    if (!['piedra', 'papel', 'tijera'].includes(choice)) return callback?.({ ok: false, error: 'Opción inválida.' });
+    tie.choices[id] = choice; tie.message = ''; callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:update-room', (patch, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
@@ -127,9 +148,9 @@ io.on('connection', socket => {
     for (const key of ['stage', 'questionNumber', 'question', 'secondsSetting', 'secondsLeft', 'revealedCount', 'pointsPerCorrect']) {
       if (Object.hasOwn(patch || {}, key)) room[key] = patch[key];
     }
-    if (patch?.stage === 'question') for (const player of room.players.values()) player.answer = null;
+    if (patch?.stage === 'question') { room.tieBreakOrder = []; for (const player of room.players.values()) player.answer = null; }
     if (patch?.stage === 'welcome' && patch?.questionNumber === 1) {
-      room.scoredQuestionNumber = 0;
+      room.scoredQuestionNumber = 0; room.tieBreakOrder = [];
       for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
@@ -138,13 +159,53 @@ io.on('connection', socket => {
     }
     callback?.({ ok: true }); broadcast(room);
   });
+  socket.on('host:start-tiebreaker', ({ playerIds }, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id));
+    if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede iniciar el desempate.' });
+    const ids = [...new Set((playerIds || []).filter(id => room.players.has(id)))];
+    if (ids.length < 2) return callback?.({ ok: false, error: 'Se necesitan dos participantes.' });
+    room.tieBreaker = { playerIds: ids, choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: 'Elijan piedra, papel o tijera.' };
+    room.stage = 'tiebreaker'; callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('host:resolve-tiebreaker', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), tie = room?.tieBreaker;
+    if (!room || room.hostId !== socket.id || room.stage !== 'tiebreaker' || !tie) return callback?.({ ok: false, error: 'No hay desempate activo.' });
+    if (tie.playerIds.some(id => !tie.choices[id])) return callback?.({ ok: false, error: 'Faltan participantes por elegir.' });
+    const unique = [...new Set(tie.playerIds.map(id => tie.choices[id]))];
+    if (unique.length === 1 || unique.length === 3) {
+      tie.round++; tie.choices = {}; tie.message = unique.length === 1 ? 'Todos eligieron lo mismo. ¡Otra ronda!' : 'Salieron las tres opciones. ¡Otra ronda!';
+    } else {
+      const beats = { piedra: 'tijera', tijera: 'papel', papel: 'piedra' };
+      const winning = beats[unique[0]] === unique[1] ? unique[0] : unique[1];
+      const winners = tie.playerIds.filter(id => tie.choices[id] === winning);
+      tie.eliminatedGroups.unshift(tie.playerIds.filter(id => tie.choices[id] !== winning));
+      if (winners.length === 1) {
+        room.tieBreakOrder = [winners[0], ...tie.eliminatedGroups.flat()];
+        room.stage = tie.returnStage; room.tieBreaker = null;
+      } else {
+        tie.playerIds = winners; tie.choices = {}; tie.round++; tie.message = 'Se repite entre quienes siguen empatados.';
+      }
+    }
+    callback?.({ ok: true, finished: !room.tieBreaker }); broadcast(room);
+  });
   socket.on('disconnect', () => {
-    const code = socketRooms.get(socket.id); socketRooms.delete(socket.id);
+    const code = socketRooms.get(socket.id), playerId = socketPlayers.get(socket.id);
+    socketRooms.delete(socket.id); socketPlayers.delete(socket.id);
     const room = rooms.get(code); if (!room) return;
     if (room.hostId === socket.id) { io.to(code).emit('room:closed'); rooms.delete(code); return; }
-    room.players.delete(socket.id); broadcast(room);
+    const player = room.players.get(playerId);
+    if (player && player.socketId === socket.id) { player.online = false; player.socketId = null; player.lastSeen = Date.now(); broadcast(room); }
   });
 });
+
+setInterval(() => {
+  const now = Date.now();
+  for (const room of rooms.values()) {
+    let changed = false;
+    for (const player of room.players.values()) if (player.online && now - player.lastSeen > 7000) { player.online = false; player.socketId = null; changed = true; }
+    if (changed) broadcast(room);
+  }
+}, 2000);
 
 httpServer.listen(PORT, '0.0.0.0', () => {
   console.log('\n🎄 NAVIDAD - servidor local iniciado');
