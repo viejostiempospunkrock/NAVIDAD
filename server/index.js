@@ -62,7 +62,7 @@ function publicRoom(room) {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
-    players: [...room.players.values()].map(({ id, name, avatar, answer, points }) => ({ id, name, avatar, answer, points })),
+    players: [...room.players.values()].map(({ id, name, avatar, answer, points, action }) => ({ id, name, avatar, answer, points, action })),
     answersReceived: [...room.players.values()].filter(player => player.answer !== null).length
   };
 }
@@ -93,7 +93,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, players: new Map() };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map() };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -102,9 +102,17 @@ io.on('connection', socket => {
     if (!room) return callback?.({ ok: false, error: 'No encontramos esa sala. Revisá el código o el QR.' });
     const cleanName = String(name || '').trim().slice(0, 24);
     if (!cleanName) return callback?.({ ok: false, error: 'Escribí tu nombre para ingresar.' });
-    room.players.set(socket.id, { id: socket.id, name: cleanName, avatar: String(avatar || '😀'), answer: null, points: 0 });
+    if (room.players.size >= 20) return callback?.({ ok: false, error: 'La sala ya está completa (20 participantes).' });
+    room.players.set(socket.id, { id: socket.id, name: cleanName, avatar: String(avatar || '😀'), answer: null, points: 0, action: 'wave' });
     socket.join(room.code); socketRooms.set(socket.id, room.code);
     callback?.({ ok: true, playerId: socket.id, room: publicRoom(room) }); broadcast(room);
+  });
+  socket.on('player:action', ({ action }) => {
+    const room = rooms.get(socketRooms.get(socket.id));
+    const player = room?.players.get(socket.id);
+    if (!player) return;
+    if (['dance', 'wave', 'jump', 'heart'].includes(action)) player.action = action;
+    broadcast(room);
   });
   socket.on('player:answer', ({ answer }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
@@ -116,10 +124,14 @@ io.on('connection', socket => {
   socket.on('host:update-room', (patch, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
     if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede controlar la sala.' });
-    for (const key of ['stage', 'questionNumber', 'question', 'secondsSetting', 'secondsLeft', 'revealedCount']) {
+    for (const key of ['stage', 'questionNumber', 'question', 'secondsSetting', 'secondsLeft', 'revealedCount', 'pointsPerCorrect']) {
       if (Object.hasOwn(patch || {}, key)) room[key] = patch[key];
     }
     if (patch?.stage === 'question') for (const player of room.players.values()) player.answer = null;
+    if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
+      for (const player of room.players.values()) if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);
+      room.scoredQuestionNumber = room.questionNumber;
+    }
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('disconnect', () => {
