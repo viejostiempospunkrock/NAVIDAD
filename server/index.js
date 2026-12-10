@@ -112,6 +112,8 @@ io.on('connection', socket => {
       if (previous) { socketRooms.delete(previous.id); socketPlayers.delete(previous.id); previous.leave(room.code); previous.disconnect(true); }
     }
     const ip = String(socket.handshake.headers['x-forwarded-for'] || socket.handshake.address || '').split(',')[0].trim().replace(/^::ffff:/, '');
+    const sameIpPlayer = ip ? [...room.players.values()].find(item => item.ip === ip && item.id !== stableId) : null;
+    if (sameIpPlayer) return callback?.({ ok: false, error: 'Este teléfono ya ocupa un lugar en esta sala. Volvé a entrar desde el navegador donde te registraste.' });
     if (!player) {
       player = { id: stableId, name: cleanName, avatar: String(avatar || '😀'), answer: null, points: 0, action: 'wave', actionAt: 0, online: true, lastSeen: Date.now(), ip, socketId: socket.id };
       room.players.set(stableId, player);
