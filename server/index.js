@@ -63,7 +63,7 @@ function publicRoom(room) {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
-    players: [...room.players.values()].map(({ id, name, avatar, answer, points, action, online, lastSeen, ip, actionAt }) => ({ id, name, avatar, answer, points, action, online, lastSeen, ip, actionAt })),
+    players: [...room.players.values()].map(({ id, name, avatar, answer, points, action, online, actionAt }) => ({ id, name, avatar, answer, points, action, online, actionAt })),
     answersReceived: [...room.players.values()].filter(player => player.answer !== null).length,
     tieBreaker: room.tieBreaker || null, tieBreakOrder: room.tieBreakOrder || []
   };
