@@ -8,7 +8,8 @@ const blankQuestion = () => ({
   image: '',
   options: Array.from({ length: 4 }, () => ({ text: '', image: '', sound: '' })),
   correct: null,
-  correctSound: ''
+  correctSound: '',
+  tournamentSound: ''
 });
 
 async function uploadFile(file) {
@@ -68,11 +69,12 @@ export default function QuestionEditor({ onClose }) {
     setCurrent(value => ({ ...value, options: value.options.map((option, i) => i === index ? { ...option, ...patch } : option) }));
     setSaved(false);
   }
-  function startNew() { setCurrent(blankQuestion()); setEditingId(null); setStep(0); setSaved(false); setLibraryHome(false); }
-  function editQuestion(question) { setCurrent({ ...blankQuestion(), ...question, trivia: question.trivia || 'Trivia general' }); setEditingId(question.id); setStep(0); setSaved(false); setLibraryHome(false); }
+  function startNew(triviaName) { setCurrent({...blankQuestion(),trivia:triviaName||'Trivia general'}); setEditingId(null); setStep(0); setSaved(false); setLibraryHome(false); }
+  function editQuestion(question) { const groupSound=questions.find(item=>item.trivia===(question.trivia||'Trivia general')&&item.tournamentSound)?.tournamentSound||''; setCurrent({ ...blankQuestion(), ...question, trivia: question.trivia || 'Trivia general', tournamentSound:question.tournamentSound||groupSound }); setEditingId(question.id); setStep(0); setSaved(false); setLibraryHome(false); }
   async function saveQuestion() {
     if (!completed[3]) { setStep(1); return; }
-    const next = editingId ? questions.map(item => item.id === editingId ? current : item) : [...questions, current];
+    const base = editingId ? questions.map(item => item.id === editingId ? current : item) : [...questions, current];
+    const next = base.map(item => item.trivia === current.trivia ? {...item,tournamentSound:current.tournamentSound||''} : item);
     const response = await fetch('/api/questions', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ questions: next })
     });
@@ -90,7 +92,7 @@ export default function QuestionEditor({ onClose }) {
   return <section className="editor-wrap">
     <div className="editor-heading"><div><span className="muted-label">TALLER DE CONTENIDO</span><h1>Crear tu trivia</h1><p>Te guiamos paso a paso. Podés guardar y volver a editar cuando quieras.</p></div><button className="editor-back" onClick={()=>libraryHome?onClose():setLibraryHome(true)}><ArrowLeft size={17}/> {libraryHome?"Volver al juego":"Volver a trivias"}</button></div>
     {libraryHome ? <div className="trivia-library-home">
-      <div className="trivia-library-heading"><div><span className="muted-label">BIBLIOTECA</span><h2>¿Qué trivia querés editar?</h2><p>Elegí una pregunta existente o empezá a crear una nueva.</p></div><button className="primary-button" onClick={startNew}><Plus size={17}/> CREAR PREGUNTA</button></div>
+      <div className="trivia-library-heading"><div><span className="muted-label">BIBLIOTECA</span><h2>¿Qué trivia querés editar?</h2><p>Elegí una pregunta existente o empezá a crear una nueva.</p></div><button className="primary-button" onClick={()=>startNew('Nueva trivia')}><Plus size={17}/> CREAR NUEVA TRIVIA</button></div>
       {loading && <p className="editor-muted">Cargando tus trivias…</p>}
       {!loading && questions.length===0 && <div className="trivia-empty">Todavía no hay preguntas guardadas. Creá la primera para armar tu trivia.</div>}
       <div className="trivia-library-grid">{Object.entries(questions.reduce((acc,q)=>{const key=q.trivia||'Trivia general';(acc[key] ||= []).push(q);return acc;},{})).map(([group,items])=><article className="trivia-library-card" key={group}><div className="trivia-library-card-head"><span>✦</span><div><h3>{group}</h3><small>{items.length} {items.length===1?'pregunta':'preguntas'}</small></div></div>{items.map((q,i)=><button className="trivia-library-question" key={q.id} onClick={()=>editQuestion(q)}><span>{String(i+1).padStart(2,'0')}</span><strong>{q.text||'Pregunta sin título'}</strong><ArrowRight size={15}/></button>)}</article>)}</div>
