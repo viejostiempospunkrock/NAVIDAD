@@ -1,113 +1,60 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { io } from 'socket.io-client';
 import QuestionEditor from './QuestionEditor.jsx';
-import { ArrowRight, Check, Clock3, Crown, Gamepad2, Headphones, LockKeyhole, Music2, QrCode, Settings2, Sparkles, Trophy, Users, Volume2, VolumeX, Wifi } from 'lucide-react';
+import { ArrowRight, Check, Clock3, Crown, Gamepad2, Maximize, Settings2, Sparkles, Trophy, Users, Volume2, VolumeX, ChevronLeft, ChevronRight } from 'lucide-react';
 
-const QUESTION = { text: '¿Cuál de estas opciones elegiría la familia para unas vacaciones?', options: ['La montaña', 'La playa', 'Un viaje por ruta', 'Quedarse en casa'], correct: 1 };
-const PLAYERS = [
-  { name: 'María', avatar: '👩🏻', answer: 1, points: 900 },
-  { name: 'Carlos', avatar: '🧔🏻', answer: 0, points: 700 },
-  { name: 'Sofi', avatar: '👧🏻', answer: 1, points: 1100 },
-  { name: 'Tomi', avatar: '🧑🏻', answer: 3, points: 500 }
-];
-const AVATARS = ['😀','😎','🤠','🥳','🦊','🐼','🐸','🦄','👑','🎅','👩🏻','🧔🏻'];
+const AVATARS=['😀','😎','🤠','🥳','🦊','🐼','🐸','🦄','👑','🎅','👩🏻','🧔🏻','🐯','🐵','🐨','🦁','🐧','🐙','🐻','🐰'];
+const ACTIONS=[{id:'dance',label:'Bailar',emoji:'💃'},{id:'wave',label:'Saludar',emoji:'👋'},{id:'jump',label:'Saltar',emoji:'🙌'},{id:'heart',label:'Mandar amor',emoji:'🫶'}];
+const SAMPLE={id:'sample',trivia:'Trivia de muestra',text:'¿Cuál de estas opciones elegiría la familia para unas vacaciones?',options:[{text:'La montaña'},{text:'La playa'},{text:'Un viaje por ruta'},{text:'Quedarse en casa'}],correct:1};
+function tone(freq=600,duration=.15){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type='triangle';g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.1,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.02);o.onended=()=>c.close();}catch{}}
+function roll(){for(let i=0;i<8;i++)window.setTimeout(()=>tone(150+Math.random()*100,.08),i*110);}
+function groups(list){const m=new Map();list.forEach(q=>{const k=q.trivia||'Trivia general';if(!m.has(k))m.set(k,[]);m.get(k).push(q);});return [...m].map(([name,questions])=>({name,questions}));}
 
-function playTone(frequency = 660, duration = 0.16, type = 'sine') {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    const context = new AudioContextClass();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = type;
-    oscillator.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
-    oscillator.connect(gain); gain.connect(context.destination);
-    oscillator.start(); oscillator.stop(context.currentTime + duration + 0.02);
-    oscillator.onended = () => context.close();
-  } catch { /* El navegador puede bloquear audio antes de una interacción. */ }
-}
+export default function App(){
+ const [mode,setMode]=useState('host'),[editor,setEditor]=useState(false),[stage,setStage]=useState('welcome');
+ const [questions,setQuestions]=useState([]),[trivia,setTrivia]=useState(''),[gameQuestions,setGameQuestions]=useState([]);
+ const [room,setRoom]=useState(null),[roomCode,setRoomCode]=useState(''),[joinCode,setJoinCode]=useState('');
+ const [name,setName]=useState(''),[avatar,setAvatar]=useState('🎅'),[action,setAction]=useState('wave');
+ const [answer,setAnswer]=useState(null),[sent,setSent]=useState(false),[seconds,setSeconds]=useState(30),[left,setLeft]=useState(30);
+ const [running,setRunning]=useState(false),[revealed,setRevealed]=useState(0),[points,setPoints]=useState(100),[sound,setSound]=useState(true);
+ const [scoreSound,setScoreSound]=useState(''),[scoreSoundName,setScoreSoundName]=useState(''),[notice,setNotice]=useState(''),[joinError,setJoinError]=useState('');
+ const [transition,setTransition]=useState(false),[full,setFull]=useState(false);
+ const socket=useRef(null),timer=useRef(null),revealTimer=useRef(null),audio=useRef(null);
+ const isHost=mode==='host',players=room?.players||[],sorted=[...players].sort((a,b)=>(b.points||0)-(a.points||0));
+ const quizGroups=useMemo(()=>groups(questions.length?questions:[SAMPLE]),[questions]);
+ const chosenQuiz=quizGroups.find(q=>q.name===trivia)||quizGroups[0];
+ const current=room?.question||gameQuestions[(room?.questionNumber||1)-1]||SAMPLE;
+ const correct=Number.isInteger(current.correct)?current.correct:0;
+ const order=[0,1,2,3].filter(i=>i!==correct).concat(correct);
 
-export default function App() {
-  const [mode, setMode] = useState('host');
-  const [showEditor, setShowEditor] = useState(false);
-  const [stage, setStage] = useState('welcome');
-  const [questionNumber, setQuestionNumber] = useState(1);
-  const [secondsSetting, setSecondsSetting] = useState(30);
-  const [secondsLeft, setSecondsLeft] = useState(30);
-  const [timerRunning, setTimerRunning] = useState(false);
-  const [revealedCount, setRevealedCount] = useState(0);
-  const [soundOn, setSoundOn] = useState(true);
-  const [musicOn, setMusicOn] = useState(false);
-  const [playerName, setPlayerName] = useState('');
-  const [playerAvatar, setPlayerAvatar] = useState('🎅');
-  const [chosenAnswer, setChosenAnswer] = useState(null);
-  const [submitted, setSubmitted] = useState(false);
-  const [answersReceived] = useState(4);
-  const revealTimer = useRef(null);
-
-  const answerCounts = useMemo(() => QUESTION.options.map((_, index) => PLAYERS.filter(player => player.answer === index).length), []);
-
-  useEffect(() => {
-    if (!timerRunning || stage !== 'question') return;
-    if (secondsLeft <= 0) {
-      setTimerRunning(false);
-      if (soundOn) playTone(220, 0.65, 'triangle');
-      return;
-    }
-    const timer = window.setTimeout(() => setSecondsLeft(value => value - 1), 1000);
-    return () => window.clearTimeout(timer);
-  }, [timerRunning, secondsLeft, stage, soundOn]);
-
-  useEffect(() => {
-    if (stage !== 'reveal' || revealedCount >= 4) return;
-    revealTimer.current = window.setTimeout(() => {
-      setRevealedCount(value => value + 1);
-      if (soundOn) playTone(520 + revealedCount * 90, 0.18, 'triangle');
-    }, 5000);
-    return () => window.clearTimeout(revealTimer.current);
-  }, [stage, revealedCount, soundOn]);
-
-  function beginQuestion(nextNumber = questionNumber) {
-    setQuestionNumber(nextNumber);
-    setSecondsLeft(secondsSetting);
-    setRevealedCount(0);
-    setChosenAnswer(null);
-    setSubmitted(false);
-    setTimerRunning(true);
-    setStage('question');
-    if (soundOn) playTone(740, 0.2);
-  }
-  function startReveal() { setRevealedCount(1); setStage('reveal'); if (soundOn) playTone(520, 0.18, 'triangle'); }
-  function continueFromReveal() { setStage(questionNumber >= 10 ? 'final' : 'score'); }
-  function nextQuestion() { beginQuestion(questionNumber + 1); }
-  function resetGame() { setQuestionNumber(1); setStage('welcome'); setTimerRunning(false); setRevealedCount(0); setSecondsLeft(secondsSetting); }
-
-  const progress = Math.round((questionNumber / 10) * 100);
-
-  return <div className="app-shell">
-    <header className="topbar">
-      <a className="brand" href="#" onClick={event => event.preventDefault()}><span className="brand-mark"><Crown size={20}/></span><span><strong>TRIVIA</strong><small>NAVIDAD · EN VIVO</small></span></a>
-      <div className="topbar-right"><button className="editor-open-button" onClick={() => setShowEditor(value => !value)}>{showEditor ? "VOLVER AL JUEGO" : "CREAR / EDITAR TRIVIA"}</button><span className="live-pill"><i/> MODO DEMOSTRACIÓN</span><button className="icon-button" onClick={() => setSoundOn(value => !value)} aria-label="Activar o silenciar efectos">{soundOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button><button className="icon-button" onClick={() => setMode(value => value === 'host' ? 'player' : 'host')} title="Cambiar vista"><Users size={18}/></button></div>
-    </header>
-    <main className="main-content">
-      {showEditor ? <QuestionEditor onClose={() => setShowEditor(false)} /> : mode === 'host' ? <>
-        <div className="eyebrow"><span className="eyebrow-line"/> EL GRAN CONCURSO FAMILIAR <span className="eyebrow-line"/></div>
-        <div className="host-heading"><div><span className="muted-label">PANEL DEL PRESENTADOR</span><h1>{stage === 'welcome' ? '¿Están preparados?' : stage === 'question' ? 'La pregunta' : stage === 'reveal' ? 'La revelación' : stage === 'score' ? 'Puntajes acumulados' : 'Tenemos un ganador'}</h1></div><div className="round-chip">RONDA <b>{String(questionNumber).padStart(2,'0')}</b><span>/ 10</span></div></div>
-        <div className="progress-track"><span style={{width: progress + '%'}}/></div>
-
-        {stage === 'welcome' && <section className="stage-card welcome-card"><div className="welcome-icon"><Trophy size={42}/></div><p className="gold-kicker">UNA NOCHE · DIEZ PREGUNTAS · UN CAMPEÓN</p><h2>Que comience<br/><em>el desafío.</em></h2><p className="stage-description">Los participantes se unirán desde sus celulares. Vos controlás cada momento desde esta pantalla.</p><div className="join-preview"><div className="qr-placeholder"><QrCode size={58}/><span>QR</span></div><div><strong>UNITE AL JUEGO</strong><p>Escaneá el código QR con tu celular.</p><small>El código real se habilitará al conectar la sala en vivo.</small></div></div><button className="primary-button" onClick={() => beginQuestion(1)}>COMENZAR CONCURSO <ArrowRight size={18}/></button></section>}
-
-        {stage === 'question' && <section className="stage-card question-card"><div className="question-meta"><span><Sparkles size={15}/> PREGUNTA {String(questionNumber).padStart(2,'0')}</span><span><Users size={15}/> {answersReceived} RESPUESTAS RECIBIDAS</span></div><h2>{QUESTION.text}</h2><div className="timer-panel"><div className="timer-number"><Clock3 size={20}/><strong>{String(secondsLeft).padStart(2,'0')}</strong><small>SEGUNDOS</small></div><div className="timer-copy"><strong>{secondsLeft > 0 ? 'Tiempo para responder' : '¡Tiempo terminado!'}</strong><span>{secondsLeft > 0 ? 'Las respuestas se cerrarán automáticamente al llegar a cero.' : 'Las respuestas están cerradas. Cuando quieras, comenzá la revelación.'}</span></div><div className={'timer-ring ' + (secondsLeft <= 5 ? 'urgent' : '')}><span>{secondsLeft}</span></div></div><div className="answer-grid">{QUESTION.options.map((option,index)=><div className="answer-tile" key={option}><b>{String.fromCharCode(65+index)}</b><span>{option}</span></div>)}</div><div className="host-footer"><span className="waiting"><i/> {secondsLeft > 0 ? 'ESPERANDO PARTICIPANTES' : 'RONDA CERRADA'}</span><button className="primary-button" disabled={secondsLeft > 0} onClick={startReveal}>REVELAR RESPUESTAS <ArrowRight size={18}/></button></div><div className="settings-strip"><label><Settings2 size={15}/> TIEMPO POR PREGUNTA</label><select value={secondsSetting} onChange={event => {setSecondsSetting(Number(event.target.value)); if (!timerRunning) setSecondsLeft(Number(event.target.value));}}><option value="15">15 segundos</option><option value="20">20 segundos</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">60 segundos</option></select></div></section>}
-
-        {stage === 'reveal' && <section className="stage-card reveal-card"><div className="question-meta"><span><Sparkles size={15}/> REVELACIÓN DE RESPUESTAS</span><span>5 SEGUNDOS ENTRE OPCIONES</span></div><h2>¿Qué eligieron los participantes?</h2><p className="stage-description">Las opciones se revelan automáticamente cada cinco segundos. El presentador puede esperar todo lo que quiera al terminar.</p><div className="reveal-list">{QUESTION.options.map((option,index)=><div className={'reveal-row ' + (index < revealedCount ? 'revealed' : 'hidden-answer') + (index === QUESTION.correct && index < revealedCount ? ' correct-answer' : '')} key={option}><span className="answer-letter">{String.fromCharCode(65+index)}</span><span className="answer-name">{index < revealedCount ? option : 'Respuesta por revelar'}</span>{index < revealedCount && <span className="voter-count">{answerCounts[index]} VOTOS</span>}{index < revealedCount && <span className="voter-names">{PLAYERS.filter(player => player.answer === index).map(player => player.name).join(", ") || "Sin votos"}</span>}{index < revealedCount && index === QUESTION.correct && <span className="correct-tag"><Check size={14}/> CORRECTA</span>}{index >= revealedCount && <LockKeyhole size={17}/>}</div>)}</div><div className="reveal-status">{revealedCount < 4 ? 'REVELANDO ' + revealedCount + ' DE 4 · SIGUIENTE EN 5 SEGUNDOS' : 'LAS CUATRO RESPUESTAS FUERON REVELADAS'}</div><div className="host-footer"><span className="waiting"><i/> {revealedCount < 4 ? 'REVELACIÓN AUTOMÁTICA' : 'PRESENTADOR: CONTINUÁ CUANDO QUIERAS'}</span><button className="primary-button" disabled={revealedCount < 4} onClick={continueFromReveal}>VER PUNTAJES <ArrowRight size={18}/></button></div></section>}
-
-        {stage === 'score' && <section className="stage-card score-card"><div className="question-meta"><span><Trophy size={15}/> TABLA DE POSICIONES</span><span>DESPUÉS DE LA RONDA {questionNumber}</span></div><h2>Así está el campeonato</h2><div className="leaderboard">{[...PLAYERS].sort((a,b)=>b.points-a.points).map((player,index)=><div className="leader-row" key={player.name}><span className="rank">{index+1}</span><span className="player-avatar">{player.avatar}</span><strong>{player.name}</strong><b>{player.points.toLocaleString('es-AR')} pts</b></div>)}</div><div className="host-footer"><span className="waiting"><i/> PUNTAJES DE DEMOSTRACIÓN</span><button className="primary-button" onClick={nextQuestion}>SIGUIENTE PREGUNTA <ArrowRight size={18}/></button></div></section>}
-
-        {stage === 'final' && <section className="stage-card final-card"><div className="welcome-icon"><Crown size={42}/></div><p className="gold-kicker">FIN DEL CONCURSO</p><h2>¡Tenemos<br/><em>un campeón!</em></h2><div className="podium">{[...PLAYERS].sort((a,b)=>b.points-a.points).slice(0,3).map((player,index)=><div className={'podium-place place-'+(index+1)} key={player.name}><span>{index===0?'👑':index===1?'🥈':'🥉'}</span><strong>{player.name}</strong><small>{player.points.toLocaleString('es-AR')} pts</small><b>{index+1}°</b></div>)}</div><button className="primary-button" onClick={resetGame}>VOLVER AL INICIO <ArrowRight size={18}/></button></section>}
-        <div className="bottom-note"><Wifi size={14}/> PANEL DEL PRESENTADOR · LA SALA EN VIVO SE CONECTARÁ EN LA PRÓXIMA ETAPA</div>
-      </> : <section className="stage-card player-card"><div className="eyebrow"><span className="eyebrow-line"/> PARTICIPANTE <span className="eyebrow-line"/></div>{stage === 'welcome' ? <><div className="welcome-icon"><Gamepad2 size={40}/></div><h2>Sumate al<br/><em>concurso.</em></h2><label className="field-label">TU NOMBRE</label><input className="name-input" value={playerName} onChange={event=>setPlayerName(event.target.value)} placeholder="Escribí tu nombre"/><label className="field-label">ELEGÍ TU AVATAR</label><div className="avatar-grid">{AVATARS.map(avatar=><button key={avatar} className={'avatar-choice '+(avatar===playerAvatar?'selected':'')} onClick={()=>setPlayerAvatar(avatar)}>{avatar}</button>)}</div><button className="primary-button" disabled={!playerName.trim()} onClick={()=>setStage('question')}>UNIRME AL JUEGO <ArrowRight size={18}/></button></> : <><div className="player-avatar-large">{playerAvatar}</div><h2>¡Vamos, {playerName || 'participante'}!</h2><p className="stage-description">Esta es una vista de muestra. La conexión entre teléfonos y computadora se activará al configurar la sala en vivo.</p><div className="player-question">{QUESTION.text}</div><div className="player-options">{QUESTION.options.map((option,index)=><button key={option} disabled={submitted} className={'player-option '+(chosenAnswer===index?'chosen':'')} onClick={()=>setChosenAnswer(index)}><b>{String.fromCharCode(65+index)}</b>{option}</button>)}</div><button className="primary-button" disabled={chosenAnswer===null||submitted} onClick={()=>setSubmitted(true)}>{submitted?'RESPUESTA REGISTRADA':'ENVIAR RESPUESTA'} <Check size={18}/></button></>}</section>}
-    </main>
-    <footer className="footer"><span>TRIVIA NAVIDAD</span><span>UNA FAMILIA · UN DESAFÍO</span><button className="music-toggle" disabled title="La música de fondo se incorpora en la etapa de audio"><Headphones size={15}/> MÚSICA · PRÓXIMAMENTE</button></footer>
-  </div>;
+ useEffect(()=>{fetch('/api/questions').then(r=>r.json()).then(data=>{setQuestions(Array.isArray(data)?data:[]);const g=groups(Array.isArray(data)?data:[]);if(g[0])setTrivia(g[0].name);}).catch(()=>{});},[]);
+ useEffect(()=>{const s=io({transports:['websocket','polling']});socket.current=s;s.on('room:state',setRoom);s.on('room:closed',()=>{setRoom(null);setRoomCode('');setStage('welcome');setNotice('El presentador cerró la sala.');});return()=>s.disconnect();},[]);
+ useEffect(()=>{if(mode!=='host'||!socket.current)return;const s=socket.current;const create=()=>s.emit('host:create-room',{},r=>{if(r?.ok){setRoom(r.room);setRoomCode(r.room.code);}});if(s.connected)create();else s.once('connect',create);return()=>s.off('connect',create);},[mode]);
+ useEffect(()=>{const f=()=>setFull(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',f);return()=>document.removeEventListener('fullscreenchange',f);},[]);
+ useEffect(()=>{if(!running||stage!=='question')return;if(left<=0){setRunning(false);if(sound)tone(190,.6);return;}timer.current=setTimeout(()=>setLeft(v=>v-1),1000);return()=>clearTimeout(timer.current);},[running,left,stage,sound]);
+ useEffect(()=>{if(stage!=='reveal'||revealed>=4)return;revealTimer.current=setTimeout(()=>advanceReveal(),5000);return()=>clearTimeout(revealTimer.current);},[stage,revealed]);
+ useEffect(()=>{if(stage==='score'&&scoreSound&&audio.current)audio.current.play().catch(()=>{});},[stage,scoreSound]);
+ function changeStage(next,patch={}){setTransition(true);setTimeout(()=>{setStage(next);setTransition(false);},350);if(socket.current)socket.current.emit('host:update-room',{...patch,stage:next});}
+ function startQuestion(n){const q=gameQuestions[n-1];if(!q)return;setLeft(seconds);setRunning(true);setAnswer(null);setSent(false);setRevealed(0);changeStage('question',{questionNumber:n,question:q,secondsSetting:seconds,secondsLeft:seconds,revealedCount:0,pointsPerCorrect:points});if(sound)tone(740,.2);}
+ function startReveal(){setRunning(false);setRevealed(0);changeStage('reveal',{revealedCount:0,secondsLeft:0});if(sound)roll();}
+ function advanceReveal(){setRevealed(v=>{const n=Math.min(4,v+1);socket.current?.emit('host:update-room',{revealedCount:n});if(sound)tone(520+n*70,.16);return n;});}
+ function join(){socket.current?.emit('player:join',{code:joinCode.toUpperCase(),name,avatar},r=>{if(!r?.ok){setJoinError(r?.error||'No se pudo ingresar.');return;}setRoom(r.room);setMode('player');setStage('lobby');});}
+ function chooseAction(id){setAction(id);socket.current?.emit('player:action',{action:id});}
+ function sendAnswer(i){if(sent)return;setAnswer(i);socket.current?.emit('player:answer',{answer:i},r=>{if(r?.ok)setSent(true);else setJoinError(r?.error||'No se pudo enviar.');});}
+ function toggleFull(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();}
+ function uploadScoreSound(e){const file=e.target.files?.[0];if(!file)return;const body=new FormData();body.append('file',file);fetch('/api/upload',{method:'POST',body}).then(r=>r.json()).then(d=>{if(d.url){setScoreSound(d.url);setScoreSoundName(file.name);}});}
+ if(editor)return <div className="app-shell"><header className="topbar"><div className="brand"><span className="brand-mark"><Crown size={20}/></span><span><strong>NAVIDAD</strong><small>EDITOR DE TRIVIAS</small></span></div><button className="editor-open-button" onClick={()=>setEditor(false)}>VOLVER A LA SALA</button></header><main className="main-content editor-screen"><QuestionEditor onClose={()=>setEditor(false)}/></main></div>;
+ return <div className="app-shell game-shell">
+  <header className="topbar"><div className="brand"><span className="brand-mark"><Crown size={20}/></span><span><strong>NAVIDAD</strong><small>TRIVIA FAMILIAR EN VIVO</small></span></div><div className="topbar-right"><button className="editor-open-button" onClick={()=>setEditor(true)}>CREAR / EDITAR TRIVIAS</button><span className="live-pill"><i/>{roomCode?'SALA '+roomCode:'EN VIVO'}</span><button className="icon-button" onClick={()=>setSound(v=>!v)}>{sound?<Volume2 size={18}/>:<VolumeX size={18}/>}</button><button className="icon-button" onClick={toggleFull} title="Pantalla completa"><Maximize size={18}/></button></div></header>
+  <main className="main-content game-main">
+   {isHost?<><div className="host-heading"><div><span className="muted-label">PANEL DEL PRESENTADOR</span><h1>{stage==='welcome'?'La sala está abierta':stage==='question'?'¡A jugar!':stage==='reveal'?'La revelación':stage==='score'?'Así va el campeonato':'¡Gran final!'}</h1></div><div className="round-chip">RONDA <b>{room?.questionNumber||1}</b><span>/ {gameQuestions.length||'—'}</span></div></div><div className="progress-track"><span style={{width:((room?.questionNumber||1)/Math.max(gameQuestions.length,1))*100+'%'}}/></div>
+    {stage==='welcome'&&<section className="stage-card lobby-card"><div className="lobby-top"><div><p className="gold-kicker">SALA DE ESPERA · 20 CUPOS</p><h2>¡Que se arme<br/><em>la fiesta!</em></h2><p className="stage-description">Ingresan desde sus celulares. Mientras esperan, pueden bailar, saludar o mandar amor.</p></div><div className="room-ticket"><small>CÓDIGO DE SALA</small><strong>{roomCode||'······'}</strong><span>En los celulares: abrir la dirección de esta PC</span></div></div><div className="participant-grid">{Array.from({length:20},(_,i)=>{const p=players[i],a=ACTIONS.find(x=>x.id===p?.action)||ACTIONS[1];return <div className={'participant-slot '+(p?'occupied':'')} key={i}>{p?<><span className="participant-body">{p.avatar}</span><b>{p.name}</b><small>{a.emoji} {a.label}</small></>:<><span className="empty-person">＋</span><small>ESPERANDO</small></>}</div>;})}</div><div className="lobby-controls"><div className="quiz-picker"><label>ELEGÍ LA TRIVIA</label><div className="quiz-scroll"><button className="scroll-arrow" onClick={()=>document.querySelector('.quiz-scroll')?.scrollBy({left:-220,behavior:'smooth'})}><ChevronLeft/></button>{quizGroups.map(q=><button key={q.name} className={'quiz-choice '+(trivia===q.name?'selected':'')} onClick={()=>setTrivia(q.name)}><strong>{q.name}</strong><small>{q.questions.length} preguntas</small></button>)}<button className="scroll-arrow" onClick={()=>document.querySelector('.quiz-scroll')?.scrollBy({left:220,behavior:'smooth'})}><ChevronRight/></button></div></div><div className="game-settings"><label>PUNTAJE POR ACIERTO<select value={points} onChange={e=>setPoints(Number(e.target.value))}><option value="100">100 puntos</option><option value="200">200 puntos</option><option value="300">300 puntos</option><option value="500">500 puntos</option><option value="1000">1000 puntos</option></select></label><label>TIEMPO<select value={seconds} onChange={e=>setSeconds(Number(e.target.value))}><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></label></div></div><div className="lobby-bottom"><span className="waiting"><i/>{players.length} / 20 CONECTADOS</span><button className="primary-button" disabled={!chosenQuiz?.questions?.length} onClick={()=>{setGameQuestions(chosenQuiz.questions);startQuestion(1);}}>JUGAR <ArrowRight size={18}/></button></div>{notice&&<p className="notice">{notice}</p>}</section>}
+    {stage==='question'&&<section className="stage-card question-card"><div className="question-meta"><span><Sparkles size={15}/> PREGUNTA {room?.questionNumber}</span><span><Users size={15}/> {room?.answersReceived||0} / {players.length} RESPUESTAS</span></div>{current.image&&<img className="game-question-image" src={current.image} alt=""/>}<h2>{current.text}</h2><div className="timer-panel"><div className="timer-number"><Clock3 size={20}/><strong>{String(left).padStart(2,'0')}</strong><small>SEGUNDOS</small></div><div className="timer-copy"><strong>{left>0?'Tiempo para responder':'¡Tiempo terminado!'}</strong><span>Los participantes responden desde sus teléfonos.</span></div><div className={'timer-ring '+(left<=5?'urgent':'')}><span>{left}</span></div></div><div className="answer-grid">{(current.options||[]).map((o,i)=><div className="answer-tile" key={i}><b>{String.fromCharCode(65+i)}</b>{o.image&&<img src={o.image} alt=""/>}<span>{o.text}</span></div>)}</div><div className="host-footer"><span className="waiting"><i/>{room?.answersReceived||0} RESPUESTAS RECIBIDAS</span><button className="primary-button" onClick={startReveal}>REVELAR RESPUESTAS <ArrowRight size={18}/></button></div></section>}
+    {stage==='reveal'&&<section className="stage-card reveal-card"><div className="question-meta"><span><Sparkles size={15}/> REVELACIÓN</span><span>INCORRECTAS PRIMERO · CORRECTA AL FINAL</span></div><h2>{current.text}</h2><div className="suspense-banner"><strong>{revealed===0?'¡ATENCIÓN!':revealed===4?'¡LA ÚLTIMA ERA LA VERDADERA!':'REVELANDO…'}</strong><small>{revealed===0?'Redoble de 4 segundos de suspenso':'Una respuesta a la vez'}</small></div><div className="reveal-list">{order.map((idx,pos)=>{const shown=pos<revealed,ok=idx===correct,opt=current.options?.[idx]||{},voters=players.filter(p=>p.answer===idx);return <div className={'reveal-row '+(shown?'revealed':'hidden-answer')+(shown&&ok?' correct-answer':'')} key={idx}><span className="answer-letter">{String.fromCharCode(65+idx)}</span>{opt.image&&shown&&<img className="reveal-image" src={opt.image} alt=""/>}<span className="answer-name">{shown?opt.text:'Respuesta por revelar'}</span>{shown&&<strong className={'truth-label '+(ok?'truth':'false')}>{ok?'VERDADERO':'FALSO'}</strong>}{shown&&<span className="voter-count">{voters.length} VOTOS</span>}{shown&&<span className="voter-names">{voters.map(p=>p.name).join(', ')||'Sin votos'}</span>}</div>;})}</div><div className="reveal-status">{revealed} DE 4 REVELADAS</div><div className="host-footer"><span className="waiting">PODÉS AVANZAR MANUALMENTE</span><div className="host-actions">{revealed<4&&<button className="secondary-action" onClick={advanceReveal}>REVELAR SIGUIENTE</button>}<button className="primary-button" disabled={revealed<4} onClick={()=>changeStage('score')}>VER PUNTAJES <ArrowRight size={18}/></button></div></div></section>}
+    {stage==='score'&&<section className="stage-card score-card"><div className="question-meta"><span><Trophy size={15}/> TABLA DEL CAMPEONATO</span><span>RONDA {room?.questionNumber}</span></div><h2>Así va el campeonato</h2><div className="score-sound-control"><label>SONIDO DE LA TABLA <input type="file" accept="audio/*" onChange={uploadScoreSound}/></label><span>{scoreSoundName||'Sin sonido cargado'}</span><audio ref={audio} src={scoreSound}/></div><div className="score-podium">{sorted.slice(0,3).map((p,i)=><div className={'score-podium-place score-place-'+(i+1)} key={p.id}><span>{['👑','🥈','🥉'][i]}</span><b>{p.avatar}</b><strong>{p.name}</strong><small>{p.points||0} pts</small><em>{i+1}°</em></div>)}</div><div className="leaderboard">{sorted.slice(3).map((p,i)=><div className="leader-row" key={p.id}><span className="rank">{i+4}</span><span className="player-avatar">{p.avatar}</span><strong>{p.name}</strong><b>{p.points||0} pts</b></div>)}</div><div className="host-footer"><span className="waiting">PUNTAJE POR ACIERTO: {points}</span><button className="primary-button" onClick={()=>{const n=(room?.questionNumber||1)+1;if(n>gameQuestions.length)changeStage('final');else startQuestion(n);}}>SIGUIENTE <ArrowRight size={18}/></button></div></section>}
+    {stage==='final'&&<section className="stage-card final-card"><div className="welcome-icon"><Crown size={42}/></div><p className="gold-kicker">FIN DEL CONCURSO</p><h2>¡Así quedó<br/><em>el podio!</em></h2><div className="score-podium final-podium">{sorted.slice(0,3).map((p,i)=><div className={'score-podium-place score-place-'+(i+1)} key={p.id}><span>{['👑','🥈','🥉'][i]}</span><b>{p.avatar}</b><strong>{p.name}</strong><small>{p.points||0} pts</small><em>{i+1}°</em></div>)}</div><button className="primary-button" onClick={()=>{setStage('welcome');setGameQuestions([]);}}>VOLVER A LA SALA</button></section>}
+   </>:<section className="stage-card player-card"><div className="eyebrow">PARTICIPANTE</div>{stage==='welcome'?<><div className="welcome-icon"><Gamepad2 size={40}/></div><h2>Sumate a<br/><em>la trivia.</em></h2><label className="field-label">CÓDIGO DE SALA</label><input className="name-input" value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase())} placeholder="Código de 6 letras"/><label className="field-label">TU NOMBRE</label><input className="name-input" value={name} onChange={e=>setName(e.target.value)} placeholder="Escribí tu nombre"/><label className="field-label">ELEGÍ TU PERSONAJE</label><div className="avatar-grid">{AVATARS.map(a=><button key={a} className={'avatar-choice '+(avatar===a?'selected':'')} onClick={()=>setAvatar(a)}>{a}</button>)}</div>{joinError&&<p className="join-error">{joinError}</p>}<button className="primary-button" disabled={!joinCode||!name.trim()} onClick={join}>ENTRAR A LA SALA <ArrowRight size={18}/></button></>:stage==='lobby'?<><div className="player-avatar-large">{avatar}</div><h2>¡Hola, {name}!</h2><p className="stage-description">Elegí qué hacer mientras esperamos al resto.</p><div className="action-picker">{ACTIONS.map(a=><button className={action===a.id?'active':''} key={a.id} onClick={()=>chooseAction(a.id)}><span>{a.emoji}</span>{a.label}</button>)}</div><p className="waiting-note">{room?.players?.length||1} conectados · esperando que el presentador pulse JUGAR</p></>:stage==='question'?<><div className="player-avatar-large">{avatar}</div><p className="gold-kicker">PREGUNTA {room?.questionNumber}</p><h2>{room?.question?.text}</h2>{room?.question?.image&&<img className="game-question-image" src={room.question.image} alt=""/>}<div className="player-options">{(room?.question?.options||[]).map((o,i)=><button key={i} disabled={sent} className={'player-option '+(answer===i?'chosen':'')} onClick={()=>sendAnswer(i)}><b>{String.fromCharCode(65+i)}</b>{o.text}</button>)}</div><p className="waiting-note">{sent?'¡Respuesta registrada!':'Elegí una respuesta'}</p></>:stage==='reveal'?<><div className="player-avatar-large">{avatar}</div><h2>¡Veamos qué<br/><em>respondieron!</em></h2><p className="waiting-note">El presentador está revelando las respuestas.</p></>:<><h2>Así va el campeonato</h2><div className="leaderboard">{sorted.slice(0,5).map((p,i)=><div className="leader-row" key={p.id}><span className="rank">{i+1}</span><span className="player-avatar">{p.avatar}</span><strong>{p.name}</strong><b>{p.points||0}</b></div>)}</div></>}</section>}
+   {notice&&<p className="notice">{notice}</p>}
+  </main><footer className="footer"><span>NAVIDAD · TRIVIA FAMILIAR</span><span>HASTA 20 PARTICIPANTES</span></footer>{transition&&<div className="screen-transition"><div>✦</div><span>PREPARATE…</span></div>}
+ </div>;
 }
