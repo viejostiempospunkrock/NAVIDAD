@@ -1,9 +1,10 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs');
 
 let mainWindow;
+ipcMain.on('navidad:close-app', () => app.quit());
 
 async function waitForServer(url, attempts = 40) {
   for (let i = 0; i < attempts; i += 1) {
@@ -39,6 +40,7 @@ app.whenReady().then(async () => {
       backgroundColor: '#101018',
       autoHideMenuBar: true,
       webPreferences: {
+        preload: path.join(__dirname, 'preload.cjs'),
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true
