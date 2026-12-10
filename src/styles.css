@@ -544,3 +544,9 @@ body{background:#061b17;color:var(--cream)}
  .category-pill{padding:5px 7px}
  .category-pill strong{font-size:8px}
 }
+
+
+.slot-result-item{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:radial-gradient(circle,rgba(218,175,74,.3),transparent 65%);animation:slot-result-pop .75s cubic-bezier(.18,.9,.2,1.25) both;z-index:2}
+.slot-result-item>span{font-size:clamp(58px,9vw,100px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.slot-result-item>strong{color:#fff0bd;font-size:clamp(19px,2.6vw,31px);font-weight:1000;letter-spacing:.08em;text-shadow:0 3px 10px #000}
+@keyframes slot-result-pop{from{opacity:0;transform:scale(.45) rotate(-8deg);filter:blur(8px)}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
