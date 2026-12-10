@@ -489,3 +489,58 @@ body{background:#061b17;color:var(--cream)}
  .trivia-library-heading{align-items:flex-start;flex-direction:column;gap:8px}
  .trivia-library-grid{grid-template-columns:1fr}
 }
+
+
+/* SE RE PICÓ · selección de categorías */
+.category-stage{align-items:center;justify-content:center;text-align:center;gap:clamp(9px,1.5vh,18px);overflow:hidden}
+.category-stage>.stage-description{margin:0 auto;max-width:720px}
+.slot-stage{position:relative}
+.slot-machine{position:relative;width:min(560px,90%);height:clamp(210px,34vh,330px);margin:4px auto 0;padding:30px 24px 20px;border:3px solid #f3c85d;border-radius:24px;background:linear-gradient(145deg,#8f1f35,#4c142b 65%,#220f25);box-shadow:0 0 0 7px rgba(245,198,81,.12),0 20px 55px rgba(0,0,0,.45),inset 0 0 35px rgba(255,221,120,.13)}
+.slot-machine:before,.slot-machine:after{content:"";position:absolute;top:50%;width:17px;height:17px;border-radius:50%;background:#ffe7a2;box-shadow:0 0 18px #ffd35e;transform:translateY(-50%);z-index:4}
+.slot-machine:before{left:8px}.slot-machine:after{right:8px}
+.slot-frame-top{position:absolute;top:8px;left:0;right:0;color:#ffe8a2;font-size:9px;font-weight:900;letter-spacing:.24em;text-shadow:0 1px 7px #000}
+.slot-window{position:relative;height:100%;overflow:hidden;border:5px solid #f8d77b;border-radius:14px;background:linear-gradient(180deg,#071d1a,#123e31 50%,#071d1a);box-shadow:inset 0 0 28px rgba(0,0,0,.8),0 0 20px rgba(255,215,102,.18)}
+.slot-window:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,230,153,.9);box-shadow:0 0 16px #ffe69b;z-index:3}
+.slot-strip{display:flex;flex-direction:column;align-items:stretch;animation:slot-roll 4.2s cubic-bezier(.08,.68,.12,1) both;filter:blur(1px)}
+.slot-item{height:clamp(88px,14vh,120px);flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:18px;color:#fff4d5;border-bottom:1px solid rgba(255,255,255,.1)}
+.slot-item>span{font-size:clamp(42px,6vw,68px);filter:drop-shadow(0 5px 8px rgba(0,0,0,.5))}
+.slot-item>strong{font-size:clamp(17px,2.4vw,27px);font-weight:900;letter-spacing:.08em;text-shadow:0 3px 8px #000}
+.slot-glow{position:absolute;inset:-3px;border-radius:22px;pointer-events:none;box-shadow:inset 0 0 22px rgba(255,235,165,.25)}
+.slot-status{margin:0;color:#ffe49b;font-size:clamp(12px,1.5vw,16px);font-weight:900;letter-spacing:.25em;text-shadow:0 0 14px rgba(255,213,103,.6)}
+@keyframes slot-roll{0%{transform:translateY(0);filter:blur(4px)}12%{filter:blur(2px)}72%{transform:translateY(-68%);filter:blur(2px)}88%{transform:translateY(-77%);filter:blur(1px)}100%{transform:translateY(-80%);filter:blur(0)}}
+.category-board{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;width:min(900px,100%);max-height:22vh;overflow:auto;padding:3px}
+.category-board-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid rgba(244,205,111,.42);border-radius:999px;background:rgba(244,205,111,.09);color:#ffe8ad;font-size:clamp(9px,.85vw,12px);font-weight:800;letter-spacing:.04em}
+.category-board-chip.used{opacity:.38;text-decoration:line-through;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.035);color:#aab7b0}
+.chosen-player{display:flex;flex-direction:column;align-items:center;gap:5px}
+.chosen-player>span{font-size:clamp(64px,10vh,105px);filter:drop-shadow(0 8px 15px rgba(0,0,0,.4));animation:chosen-pop .65s cubic-bezier(.2,.9,.25,1.3) both}
+.chosen-player h2{font-size:clamp(27px,4vw,48px)}
+@keyframes chosen-pop{from{opacity:0;transform:scale(.4) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.category-trophy{font-size:clamp(48px,8vh,82px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));animation:chosen-pop .7s cubic-bezier(.2,.9,.25,1.3) both}
+.category-result h2{font-size:clamp(30px,5vw,58px);color:#ffe6a0;text-shadow:0 0 24px rgba(244,198,90,.3);animation:category-reveal .6s ease-out both}
+@keyframes category-reveal{from{opacity:0;transform:translateY(18px) scale(.86);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.vote-progress{display:flex;align-items:baseline;justify-content:center;gap:12px;padding:12px 25px;border:1px solid rgba(244,205,111,.3);border-radius:14px;background:rgba(0,0,0,.15)}
+.vote-progress strong,.vote-progress b{font-size:clamp(32px,5vw,52px);color:#ffe5a0}
+.vote-progress>span{font-size:26px;color:#aebdb1}
+.vote-progress small{align-self:center;margin-left:8px;color:#c3d0c3;font-size:9px;letter-spacing:.16em}
+.category-player-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(560px,100%);max-height:42vh;overflow:auto}
+.category-player-options button{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:62px;padding:13px 15px;border:1px solid rgba(241,204,115,.42);border-radius:11px;background:linear-gradient(145deg,rgba(151,40,55,.35),rgba(8,46,35,.9));color:#fff0c9;font-size:clamp(12px,1.5vw,16px);font-weight:850;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.category-player-options button:hover{transform:translateY(-2px);border-color:#ffe18d;background:rgba(153,46,58,.45)}
+.category-player-options button:active{transform:scale(.98)}
+.category-overview{min-width:0}
+.category-pills{display:flex;flex-wrap:wrap;gap:6px;max-height:70px;overflow:auto}
+.category-pill{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border:1px solid rgba(231,200,120,.3);border-radius:6px;background:rgba(231,200,120,.06);color:#ffe7a6}
+.category-pill strong{font-size:9px}.category-pill small{font-size:7px;color:#bdc9bd}
+@media(max-width:760px){
+ .category-stage{padding:12px!important;gap:8px}
+ .slot-machine{width:100%;height:clamp(170px,27vh,240px);padding:27px 16px 14px}
+ .slot-item{height:82px;gap:10px}.slot-item>span{font-size:42px}.slot-item>strong{font-size:15px}
+ .slot-frame-top{font-size:7px}
+ .category-board{max-height:18vh;gap:5px}
+ .category-board-chip{padding:6px 9px;font-size:8px}
+ .category-player-options{grid-template-columns:1fr;gap:7px;max-height:48vh}
+ .category-player-options button{min-height:52px;padding:10px 12px;font-size:12px}
+ .chosen-player>span{font-size:65px}
+ .vote-progress{padding:8px 15px}
+ .category-pill{padding:5px 7px}
+ .category-pill strong{font-size:8px}
+}
