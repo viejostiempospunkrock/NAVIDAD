@@ -451,3 +451,41 @@ body{background:#061b17;color:var(--cream)}
  .game-shell .score-card .score-podium{min-height:95px;max-height:125px}
  .game-shell .score-card .leaderboard{max-height:25vh}
 }
+
+/* Editor and participant views also stay inside one viewport */
+.app-shell:not(.game-shell){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+.app-shell:not(.game-shell)>.topbar{flex:0 0 62px}
+.app-shell:not(.game-shell)>.editor-screen{flex:1 1 0;min-height:0;height:auto;overflow:hidden;display:flex}
+.editor-wrap{display:flex;flex-direction:column;min-height:0;height:100%}
+.editor-heading{flex:0 0 auto;margin-bottom:10px}
+.trivia-library-home{flex:1 1 auto;min-height:0;overflow:auto}
+.editor-layout{flex:1 1 auto;min-height:0;overflow:hidden;align-items:stretch}
+.editor-library{min-height:0;overflow:auto}
+.editor-main{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.editor-card{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.editor-step-content{flex:1 1 auto;min-height:0;overflow:auto}
+.editor-navigation{flex:0 0 auto}
+.player-card{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:0;height:100%;overflow:hidden}
+.question-card{display:flex;flex-direction:column;gap:8px}
+.question-card .question-meta{margin-bottom:4px}
+.question-card h2{margin:0}
+.question-card .timer-panel{margin:5px 0}
+.question-card .answer-grid{flex:1 1 auto;min-height:0}
+.question-card .host-footer{margin-top:auto}
+@media(max-width:760px){
+ .app-shell:not(.game-shell)>.topbar{flex:0 0 48px}
+ .app-shell:not(.game-shell)>.editor-screen{flex:1 1 0;min-height:0;height:auto;padding:7px}
+ .editor-wrap{gap:6px}
+ .editor-heading{margin:0 0 5px}
+ .editor-heading h1{font-size:22px}
+ .editor-heading p{font-size:9px}
+ .editor-layout{grid-template-columns:1fr;overflow:auto}
+ .editor-library{max-height:22vh}
+ .editor-card{padding:10px}
+ .editor-step-content>p{margin-bottom:8px}
+ .editor-label{margin:8px 0 4px}
+ .question-textarea{min-height:65px}
+ .trivia-library-home{padding:12px}
+ .trivia-library-heading{align-items:flex-start;flex-direction:column;gap:8px}
+ .trivia-library-grid{grid-template-columns:1fr}
+}
