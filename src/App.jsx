@@ -10,18 +10,27 @@ const SAMPLE={id:'sample',trivia:'Trivia de muestra',text:'¿Cuál de estas opci
 function tone(freq=600,duration=.15){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type='triangle';g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.1,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.02);o.onended=()=>c.close();}catch{}}
 function roll(){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),filter=c.createBiquadFilter();filter.type='highpass';filter.frequency.value=850;filter.connect(c.destination);for(let i=0;i<32;i++){const length=Math.floor(c.sampleRate*.09),buffer=c.createBuffer(1,length,c.sampleRate),data=buffer.getChannelData(0);for(let n=0;n<length;n++)data[n]=(Math.random()*2-1)*Math.pow(1-n/length,2);const source=c.createBufferSource(),gain=c.createGain();source.buffer=buffer;gain.gain.setValueAtTime(.16,c.currentTime+i*.125);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.125+.09);source.connect(gain);gain.connect(filter);source.start(c.currentTime+i*.125);}window.setTimeout(()=>c.close(),4300);}catch{for(let i=0;i<32;i++)window.setTimeout(()=>tone(150+Math.random()*100,.075),i*125);}}
 function groups(list){const m=new Map();list.forEach(q=>{const k=q.trivia||'Trivia general';if(!m.has(k))m.set(k,[]);m.get(k).push(q);});return [...m].map(([name,questions])=>({name,questions}));}
+function getDeviceId(){try{let id=localStorage.getItem('navidad-device-id');if(!id){id=crypto.randomUUID();localStorage.setItem('navidad-device-id',id);}return id;}catch{return crypto.randomUUID();}}
+function getStoredSession(){try{return JSON.parse(localStorage.getItem('navidad-player-session')||'null');}catch{return null;}}
 
 export default function App(){
  const [mode,setMode]=useState(()=>/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?'player':'host'),[editor,setEditor]=useState(false),[stage,setStage]=useState('welcome');
+ const [deviceId]=useState(getDeviceId),[initialSession]=useState(getStoredSession),sessionRef=useRef(initialSession);
  const [questions,setQuestions]=useState([]),[trivia,setTrivia]=useState(''),[gameQuestions,setGameQuestions]=useState([]);
- const [room,setRoom]=useState(null),[roomCode,setRoomCode]=useState(''),[joinCode,setJoinCode]=useState(''),[lanAddress,setLanAddress]=useState('');
- const [name,setName]=useState(''),[avatar,setAvatar]=useState('🎅'),[action,setAction]=useState('wave');
+ const [room,setRoom]=useState(null),[roomCode,setRoomCode]=useState(''),[joinCode,setJoinCode]=useState(()=>new URLSearchParams(window.location.search).get('room')?.toUpperCase()||initialSession?.code||''),[lanAddress,setLanAddress]=useState('');
+ const [name,setName]=useState(initialSession?.name||''),[avatar,setAvatar]=useState(initialSession?.avatar||'🎅'),[action,setAction]=useState('wave');
  const [answer,setAnswer]=useState(null),[sent,setSent]=useState(false),[seconds,setSeconds]=useState(30),[left,setLeft]=useState(30);
- const [running,setRunning]=useState(false),[revealed,setRevealed]=useState(0),[points,setPoints]=useState(100),[sound,setSound]=useState(true);
+ const [running,setRunning]=useState(false),[revealed,setRevealed]=useState(0),[points,setPoints]=useState(100);
  const [qrData,setQrData]=useState(''),[notice,setNotice]=useState(''),[joinError,setJoinError]=useState('');
  const [transition,setTransition]=useState(false),[full,setFull]=useState(false);
  const socket=useRef(null),timer=useRef(null),revealTimer=useRef(null),audio=useRef(null),revealAudio=useRef(null);
- const isHost=mode==='host',players=room?.players||[],sorted=[...players].sort((a,b)=>(b.points||0)-(a.points||0));
+ const isHost=mode==='host',players=room?.players||[];
+ const tieBreakOrder=room?.tieBreakOrder||[];
+ const sorted=[...players].sort((a,b)=>{const score=(b.points||0)-(a.points||0);if(score)return score;const ai=tieBreakOrder.indexOf(a.id),bi=tieBreakOrder.indexOf(b.id);return ai<0||bi<0?0:ai-bi;});
+ const firstTieScore=sorted.find((p,i)=>sorted.some((q,j)=>j!==i&&(q.points||0)===(p.points||0)))?.points;
+ const tieGroup=firstTieScore===undefined?[]:sorted.filter(p=>(p.points||0)===(firstTieScore||0));
+ const tiePending=tieGroup.length>1&&!tieGroup.every(p=>tieBreakOrder.includes(p.id));
+ function rankFor(index){if(index===0)return 1;const p=sorted[index],prev=sorted[index-1];if((p.points||0)!==(prev.points||0))return index+1;const a=tieBreakOrder.indexOf(p.id),b=tieBreakOrder.indexOf(prev.id);if(a>=0&&b>=0)return index+1;return rankFor(index-1);}
  const quizGroups=useMemo(()=>groups(questions.length?questions:[SAMPLE]),[questions]);
  const chosenQuiz=quizGroups.find(q=>q.name===trivia)||quizGroups[0];
  const scoreSound=chosenQuiz?.questions?.find(q=>q.tournamentSound)?.tournamentSound||'';
@@ -30,23 +39,26 @@ export default function App(){
  const order=[0,1,2,3].filter(i=>i!==correct).concat(correct);
 
  useEffect(()=>{fetch('/api/health').then(r=>r.json()).then(d=>setLanAddress(d.addresses?.[0]||window.location.hostname)).catch(()=>setLanAddress(window.location.hostname));},[]);
- useEffect(()=>{const params=new URLSearchParams(window.location.search);const roomParam=params.get('room');if(roomParam)setJoinCode(roomParam.toUpperCase());},[]);
  useEffect(()=>{if(editor)return;fetch('/api/questions').then(r=>r.json()).then(data=>{setQuestions(Array.isArray(data)?data:[]);const g=groups(Array.isArray(data)?data:[]);if(g[0])setTrivia(current=>g.some(item=>item.name===current)?current:g[0].name);}).catch(()=>{});},[editor]);
  useEffect(()=>{if(!lanAddress||!roomCode)return;const url='http://'+lanAddress+':3001';QRCode.toDataURL(url+'/?room='+encodeURIComponent(roomCode),{width:180,margin:1,errorCorrectionLevel:'M'}).then(setQrData).catch(()=>setQrData(''));},[lanAddress,roomCode]);
- useEffect(()=>{const s=io({transports:['websocket','polling']});socket.current=s;s.on('room:state',setRoom);s.on('room:closed',()=>{setRoom(null);setRoomCode('');setStage('welcome');setNotice('El presentador cerró la sala.');});return()=>s.disconnect();},[]);
+ useEffect(()=>{const s=io({transports:['websocket','polling']});socket.current=s;s.on('room:state',setRoom);s.on('connect',()=>{const saved=sessionRef.current;if(mode==='player'&&saved){s.emit('player:join',{...saved,deviceId},r=>{if(r?.ok){setRoom(r.room);setStage(r.room.stage==='welcome'?'lobby':r.room.stage);}});}});s.on('disconnect',()=>{if(mode==='player')setNotice('Conexión interrumpida. Intentando volver a entrar…');});s.on('room:closed',()=>{localStorage.removeItem('navidad-player-session');sessionRef.current=null;setRoom(null);setRoomCode('');setStage('welcome');setNotice('El presentador cerró la sala.');});return()=>s.disconnect();},[deviceId,mode]);
+ useEffect(()=>{if(mode!=='player')return;const heartbeat=setInterval(()=>{if(socket.current?.connected&&sessionRef.current)socket.current.emit('player:heartbeat');},2000);return()=>clearInterval(heartbeat);},[mode]);
  useEffect(()=>{if(mode!=='host'||!socket.current)return;const s=socket.current;const create=()=>s.emit('host:create-room',{},r=>{if(r?.ok){setRoom(r.room);setRoomCode(r.room.code);}});if(s.connected)create();else s.once('connect',create);return()=>s.off('connect',create);},[mode]);
  useEffect(()=>{const f=()=>setFull(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',f);return()=>document.removeEventListener('fullscreenchange',f);},[]);
  useEffect(()=>{if(mode==='host'&&stage==='question')socket.current?.emit('host:update-room',{secondsLeft:left});},[left,mode,stage]);
- useEffect(()=>{if(!running||stage!=='question')return;if(left<=0){setRunning(false);if(sound)tone(190,.6);return;}timer.current=setTimeout(()=>setLeft(v=>v-1),1000);return()=>clearTimeout(timer.current);},[running,left,stage,sound]);
- useEffect(()=>{if(stage!=='reveal'||revealed>=4)return;revealTimer.current=setTimeout(()=>advanceReveal(),revealed===0?4000:5000);return()=>clearTimeout(revealTimer.current);},[stage,revealed]);
+ useEffect(()=>{if(!running||stage!=='question')return;if(left<=0){setRunning(false);tone(190,.6);return;}timer.current=setTimeout(()=>setLeft(v=>v-1),1000);return()=>clearTimeout(timer.current);},[running,left,stage,sound]);
+ useEffect(()=>{if(stage!=='reveal'||revealed>=4)return;revealTimer.current=setTimeout(()=>advanceReveal(),2000);return()=>clearTimeout(revealTimer.current);},[stage,revealed]);
  useEffect(()=>{if(stage==='score'&&scoreSound&&audio.current)audio.current.play().catch(()=>{});},[stage,scoreSound]);
  useEffect(()=>{if(stage!=='reveal'||revealed<1||!revealAudio.current)return;const idx=order[revealed-1],src=idx===correct?current.correctSound:current.options?.[idx]?.sound;if(src){revealAudio.current.src=src;revealAudio.current.currentTime=0;revealAudio.current.play().catch(()=>{});}},[stage,revealed]);
  useEffect(()=>{if(mode==='player'&&room?.stage){setStage(room.stage==='welcome'?'lobby':room.stage);if(room.stage==='question'){setSent(false);setAnswer(null);}}},[mode,room?.stage,room?.questionNumber]);
  function changeStage(next,patch={}){setTransition(true);setTimeout(()=>{setStage(next);setTransition(false);},350);if(socket.current)socket.current.emit('host:update-room',{...patch,stage:next});}
- function startQuestion(n,list=gameQuestions){const q=list[n-1];if(!q)return;setLeft(seconds);setRunning(true);setAnswer(null);setSent(false);setRevealed(0);changeStage('question',{questionNumber:n,question:q,secondsSetting:seconds,secondsLeft:seconds,revealedCount:0,pointsPerCorrect:points});if(sound)tone(740,.2);}
- function startReveal(){setRunning(false);setRevealed(0);changeStage('reveal',{revealedCount:0,secondsLeft:0});if(sound)roll();}
- function advanceReveal(){setRevealed(v=>{const n=Math.min(4,v+1);socket.current?.emit('host:update-room',{revealedCount:n});if(sound)tone(520+n*70,.16);return n;});}
- function join(){socket.current?.emit('player:join',{code:joinCode.toUpperCase(),name,avatar},r=>{if(!r?.ok){setJoinError(r?.error||'No se pudo ingresar.');return;}setRoom(r.room);setMode('player');setStage('lobby');});}
+ function startQuestion(n,list=gameQuestions){const q=list[n-1];if(!q)return;setLeft(seconds);setRunning(true);setAnswer(null);setSent(false);setRevealed(0);changeStage('question',{questionNumber:n,question:q,secondsSetting:seconds,secondsLeft:seconds,revealedCount:0,pointsPerCorrect:points});tone(740,.2);}
+ function startReveal(){setRunning(false);setRevealed(0);changeStage('reveal',{revealedCount:0,secondsLeft:0});roll();}
+ function advanceReveal(){setRevealed(v=>{const n=Math.min(4,v+1);socket.current?.emit('host:update-room',{revealedCount:n});tone(520+n*70,.16);return n;});}
+ function join(){const session={code:joinCode.toUpperCase(),name,avatar};socket.current?.emit('player:join',{...session,deviceId},r=>{if(!r?.ok){setJoinError(r?.error||'No se pudo ingresar.');return;}sessionRef.current=session;localStorage.setItem('navidad-player-session',JSON.stringify(session));setRoom(r.room);setMode('player');setStage(r.room.stage==='welcome'?'lobby':r.room.stage);setNotice('');});}
+ function chooseTie(choice){socket.current?.emit('player:tie-choice',{choice},r=>{if(!r?.ok)setJoinError(r?.error||'No se pudo enviar la jugada.');});}
+ function startTiebreaker(){socket.current?.emit('host:start-tiebreaker',{playerIds:tieGroup.map(p=>p.id)},r=>{if(!r?.ok)setNotice(r?.error||'No se pudo iniciar el desempate.');});}
+ function resolveTiebreaker(){socket.current?.emit('host:resolve-tiebreaker',{},r=>{if(!r?.ok)setNotice(r?.error||'Faltan jugadas para resolver.');});}
  function chooseAction(id){setAction(id);socket.current?.emit('player:action',{action:id});}
  function sendAnswer(i){if(sent)return;setAnswer(i);socket.current?.emit('player:answer',{answer:i},r=>{if(r?.ok)setSent(true);else setJoinError(r?.error||'No se pudo enviar.');});}
  function toggleFull(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();}
