@@ -1,5 +1,6 @@
 const { app, BrowserWindow, dialog } = require('electron');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const fs = require('node:fs');
 
 let mainWindow;
@@ -24,7 +25,8 @@ app.whenReady().then(async () => {
     process.env.PORT = '3001';
 
     // El servidor Express y Socket.IO se ejecutan dentro de la aplicación.
-    await import(path.join(app.getAppPath(), 'server', 'index.js'));
+    const serverEntry = path.join(app.getAppPath(), 'server', 'index.js');
+    await import(pathToFileURL(serverEntry).href);
     await waitForServer('http://127.0.0.1:3001/api/health');
 
     mainWindow = new BrowserWindow({
