@@ -32,6 +32,7 @@ app.whenReady().then(async () => {
     mainWindow = new BrowserWindow({
       width: 1440,
       height: 960,
+      fullscreen: true,
       minWidth: 980,
       minHeight: 700,
       title: 'NAVIDAD · Trivia familiar',
