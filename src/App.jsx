@@ -7,7 +7,7 @@ const AVATARS=['😀','😎','🤠','🥳','🦊','🐼','🐸','🦄','👑','�
 const ACTIONS=[{id:'dance',label:'Bailar',emoji:'💃'},{id:'wave',label:'Saludar',emoji:'👋'},{id:'jump',label:'Saltar',emoji:'🙌'},{id:'heart',label:'Mandar amor',emoji:'🫶'}];
 const SAMPLE={id:'sample',trivia:'Trivia de muestra',text:'¿Cuál de estas opciones elegiría la familia para unas vacaciones?',options:[{text:'La montaña'},{text:'La playa'},{text:'Un viaje por ruta'},{text:'Quedarse en casa'}],correct:1};
 function tone(freq=600,duration=.15){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type='triangle';g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.1,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.02);o.onended=()=>c.close();}catch{}}
-function roll(){for(let i=0;i<8;i++)window.setTimeout(()=>tone(150+Math.random()*100,.08),i*110);}
+function roll(){for(let i=0;i<32;i++)window.setTimeout(()=>tone(150+Math.random()*100,.075),i*125);}
 function groups(list){const m=new Map();list.forEach(q=>{const k=q.trivia||'Trivia general';if(!m.has(k))m.set(k,[]);m.get(k).push(q);});return [...m].map(([name,questions])=>({name,questions}));}
 
 export default function App(){
@@ -34,7 +34,7 @@ export default function App(){
  useEffect(()=>{if(!running||stage!=='question')return;if(left<=0){setRunning(false);if(sound)tone(190,.6);return;}timer.current=setTimeout(()=>setLeft(v=>v-1),1000);return()=>clearTimeout(timer.current);},[running,left,stage,sound]);
  useEffect(()=>{if(stage!=='reveal'||revealed>=4)return;revealTimer.current=setTimeout(()=>advanceReveal(),revealed===0?4000:5000);return()=>clearTimeout(revealTimer.current);},[stage,revealed]);
  useEffect(()=>{if(stage==='score'&&scoreSound&&audio.current)audio.current.play().catch(()=>{});},[stage,scoreSound]);
- useEffect(()=>{if(mode==='player'&&room?.stage){setStage(room.stage);if(room.stage==='question'){setSent(false);setAnswer(null);}}},[mode,room?.stage,room?.questionNumber]);
+ useEffect(()=>{if(mode==='player'&&room?.stage){setStage(room.stage==='welcome'?'lobby':room.stage);if(room.stage==='question'){setSent(false);setAnswer(null);}}},[mode,room?.stage,room?.questionNumber]);
  function changeStage(next,patch={}){setTransition(true);setTimeout(()=>{setStage(next);setTransition(false);},350);if(socket.current)socket.current.emit('host:update-room',{...patch,stage:next});}
  function startQuestion(n,list=gameQuestions){const q=list[n-1];if(!q)return;setLeft(seconds);setRunning(true);setAnswer(null);setSent(false);setRevealed(0);changeStage('question',{questionNumber:n,question:q,secondsSetting:seconds,secondsLeft:seconds,revealedCount:0,pointsPerCorrect:points});if(sound)tone(740,.2);}
  function startReveal(){setRunning(false);setRevealed(0);changeStage('reveal',{revealedCount:0,secondsLeft:0});if(sound)roll();}
