@@ -1,31 +1,27 @@
-# NAVIDAD · Trivia familiar local
+# NAVIDAD · Trivia familiar portable
 
-Aplicación para organizar un concurso familiar desde una computadora y permitir que los participantes respondan desde sus celulares conectados a la misma red Wi-Fi.
+Aplicación para crear trivias editables y organizar concursos familiares desde una computadora. Los participantes se conectan desde sus celulares por la misma red Wi-Fi.
 
-## Cómo funciona
-- La computadora ejecuta el servidor local y muestra el panel del presentador.
-- Los celulares se conectan a la dirección local de esa computadora.
-- La comunicación en vivo utiliza Socket.IO.
-- La sala y los participantes viven en memoria mientras el servidor está encendido. La persistencia de partidas se agregará en una etapa posterior.
-- No hace falta publicar el juego en Internet ni usar Vercel.
+## Crear y editar preguntas
+El botón **CREAR / EDITAR TRIVIA** abre un asistente de cuatro pasos:
+1. Escribir la pregunta y cargar una foto opcional.
+2. Escribir las cuatro respuestas y marcar la correcta.
+3. Cargar una imagen y un sonido para cada respuesta, más un sonido especial para revelar la correcta.
+4. Revisar y guardar.
 
-## Requisitos
-- Windows 10/11 (o macOS/Linux para desarrollo).
+Las preguntas y los archivos multimedia se guardan localmente en `data/questions.json` y `data/media/`. No se suben a Internet ni se guardan dentro de GitHub.
+
+## Requisitos actuales para ejecutar desde el código
+- Windows 10/11.
 - Node.js 20 o superior.
 - Todos los dispositivos conectados a la misma red Wi-Fi.
-
-## Preparar el proyecto
-1. Instalar Node.js desde https://nodejs.org/.
-2. Descargar o clonar este repositorio.
-3. Abrir una terminal dentro de la carpeta del proyecto.
-4. Ejecutar:
 
 ```bash
 npm install
 npm run dev
 ```
 
-En desarrollo, Vite abre el panel en `http://localhost:5173`; el servidor de sala escucha en el puerto 3001.
+El panel de edición se abre en la dirección local que informa Vite (habitualmente `http://localhost:5173`). El servidor local usa el puerto 3001.
 
 Para iniciar la versión compilada:
 
@@ -33,19 +29,24 @@ Para iniciar la versión compilada:
 npm start
 ```
 
-El servidor informa en la terminal las direcciones locales disponibles, por ejemplo `http://192.168.1.20:3001`. Esa dirección será la que se convierta en QR para los celulares.
+El servidor muestra las direcciones de red para que los celulares puedan conectarse, por ejemplo `http://192.168.1.20:3001`.
 
-## Red Wi-Fi
-La PC y los celulares deben estar en la misma red. Si Windows pregunta si se permite el acceso de Node.js a la red privada, permitirlo. No es necesario abrir puertos en el router ni exponer el juego a Internet.
+## Portabilidad
+El objetivo es entregar NAVIDAD como una carpeta portable para Windows, que pueda copiarse a otra PC o pendrive y abrirse sin instalar Node.js. El empaquetado portable todavía está pendiente; por ahora esta versión es ejecutable desde el proyecto con Node.js.
+
+**Importante:** conservar la carpeta `data` al copiar o mover la aplicación. Ahí están las trivias, imágenes y sonidos creados.
 
 ## Estado del desarrollo
 - [x] Base React + Vite.
-- [x] Servidor local Express.
-- [x] Comunicación en tiempo real con Socket.IO.
-- [x] Creación de salas con código y gestión básica de participantes.
-- [ ] Conectar el panel del presentador a la sala real.
-- [ ] QR dinámico y pantalla de ingreso para celulares.
-- [ ] Preguntas configurables, respuestas, puntajes y podio reales.
-- [ ] Música, sonidos y empaquetado como aplicación de Windows.
-
-La interfaz existente todavía contiene datos de demostración; la conexión de sus pantallas al servidor se implementará en el siguiente paso.
+- [x] Servidor local Express y comunicación Socket.IO.
+- [x] Asistente visual para crear y editar preguntas.
+- [x] Carga de foto para la pregunta.
+- [x] Cuatro respuestas y selección de la correcta.
+- [x] Imagen y sonido por respuesta.
+- [x] Sonido especial para la respuesta correcta.
+- [x] Guardado local de preguntas y archivos.
+- [ ] Conectar las preguntas creadas con el juego en vivo.
+- [ ] QR real y conexión de los celulares.
+- [ ] Puntajes reales, revelación de imágenes y sonidos en la partida.
+- [ ] Empaquetar como carpeta portable de Windows (sin instalar Node.js).
+- [ ] Importar y exportar trivias para hacer copias de seguridad.
