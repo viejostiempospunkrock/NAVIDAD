@@ -74,6 +74,8 @@ function publicRoom(room) {
       selectionType: category.selectionType,
       selectedPlayerId: category.selectedPlayerId,
       spinResult: category.spinResult,
+      spinId: category.spinId,
+      votedPlayerIds: Object.keys(category.votes),
       votesReceived: Object.keys(category.votes).length,
       eligibleVoters: [...room.players.values()].filter(player => player.online).length
     } : null,
@@ -93,6 +95,7 @@ function beginCategorySpin(room) {
   room.categoryState.selectedPlayerId = null;
   room.categoryState.votes = {};
   room.categoryState.spinResult = result;
+  room.categoryState.spinId = crypto.randomUUID();
   room.stage = 'category-spin';
 }
 function resolveCategoryVote(room) {
