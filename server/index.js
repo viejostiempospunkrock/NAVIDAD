@@ -10,7 +10,7 @@ import multer from 'multer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
-const dataDir = path.join(rootDir, 'data');
+const dataDir = process.env.NAVIDAD_DATA_DIR || path.join(rootDir, 'data');
 const mediaDir = path.join(dataDir, 'media');
 fs.mkdirSync(mediaDir, { recursive: true });
 const questionsFile = path.join(dataDir, 'questions.json');
