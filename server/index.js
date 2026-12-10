@@ -214,8 +214,8 @@ io.on('connection', socket => {
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('player:choose-category', ({ category: chosen }, callback) => {
-    const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), category = room?.categoryState;
-    if (!room || room.stage !== 'category-choice' || category?.selectedPlayerId !== id) return callback?.({ ok: false, error: 'No te toca elegir la categoría.' });
+    const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), category = room?.categoryState, player = room?.players.get(id);
+    if (!room || !player?.online || room.stage !== 'category-choice' || category?.selectedPlayerId !== id) return callback?.({ ok: false, error: 'No te toca elegir la categoría o estás desconectado.' });
     const available = category.categories.filter(name => !category.usedCategories.includes(name));
     if (!available.includes(chosen)) return callback?.({ ok: false, error: 'Esa categoría ya fue utilizada o no existe.' });
     category.selectedCategory = chosen; category.usedCategories.push(chosen); room.stage = 'category-result';
@@ -296,7 +296,7 @@ io.on('connection', socket => {
     const code = socketRooms.get(socket.id), playerId = socketPlayers.get(socket.id);
     socketRooms.delete(socket.id); socketPlayers.delete(socket.id);
     const room = rooms.get(code); if (!room) return;
-    if (room.hostId === socket.id) { io.to(code).emit('room:closed'); rooms.delete(code); return; }
+    if (room.hostId === socket.id) { if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer); io.to(code).emit('room:closed'); rooms.delete(code); return; }
     const player = room.players.get(playerId);
     if (player && player.socketId === socket.id) {
       player.online = false; player.socketId = null; player.lastSeen = Date.now();
