@@ -200,9 +200,9 @@ io.on('connection', socket => {
     beginCategorySpin(room);
     callback?.({ ok: true }); broadcast(room);
   });
-  socket.on('host:complete-category-spin', (_payload, callback) => {
+  socket.on('host:complete-category-spin', ({ spinId }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), category = room?.categoryState;
-    if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !category?.spinResult) return callback?.({ ok: false, error: 'No hay un sorteo en curso.' });
+    if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !category?.spinResult || category.spinId !== spinId) return callback?.({ ok: false, error: 'El sorteo cambió o ya terminó.' });
     if (category.spinResult.type === 'vote') {
       category.selectionType = 'vote'; category.votes = {}; room.stage = 'category-vote';
       category.voteTimer = setTimeout(() => { if (room.stage === 'category-vote' && room.categoryState === category) { resolveCategoryVote(room); broadcast(room); } }, 30000);
