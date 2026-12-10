@@ -48,6 +48,7 @@ export default function QuestionEditor({ onClose }) {
   const [message, setMessage] = useState('Cargando tus preguntas…');
   const [loading, setLoading] = useState(true);
   const [libraryHome, setLibraryHome] = useState(true);
+  const [selectedTrivia, setSelectedTrivia] = useState('');
   const steps = ['Tu pregunta', 'Las respuestas', 'Fotos y sonidos', 'Revisar y guardar'];
 
   useEffect(() => {
@@ -70,7 +71,7 @@ export default function QuestionEditor({ onClose }) {
     setSaved(false);
   }
   function startNew(triviaName) { setCurrent({...blankQuestion(),trivia:triviaName||'Trivia general'}); setEditingId(null); setStep(0); setSaved(false); setLibraryHome(false); }
-  function editQuestion(question) { const groupSound=questions.find(item=>item.trivia===(question.trivia||'Trivia general')&&item.tournamentSound)?.tournamentSound||''; setCurrent({ ...blankQuestion(), ...question, trivia: question.trivia || 'Trivia general', tournamentSound:question.tournamentSound||groupSound }); setEditingId(question.id); setStep(0); setSaved(false); setLibraryHome(false); }
+  function editQuestion(question) { setSelectedTrivia(question.trivia || 'Trivia general'); const groupSound=questions.find(item=>item.trivia===(question.trivia||'Trivia general')&&item.tournamentSound)?.tournamentSound||''; setCurrent({ ...blankQuestion(), ...question, trivia: question.trivia || 'Trivia general', tournamentSound:question.tournamentSound||groupSound }); setEditingId(question.id); setStep(0); setSaved(false); setLibraryHome(false); }
   async function saveQuestion() {
     if (!completed[3]) { setStep(1); return; }
     const inheritedSound = questions.find(item => item.trivia === current.trivia && item.tournamentSound)?.tournamentSound || '';
@@ -93,12 +94,12 @@ export default function QuestionEditor({ onClose }) {
   }
 
   return <section className="editor-wrap">
-    <div className="editor-heading"><div><span className="muted-label">TALLER DE CONTENIDO</span><h1>Crear tu trivia</h1><p>Te guiamos paso a paso. Podés guardar y volver a editar cuando quieras.</p></div><button className="editor-back" onClick={()=>libraryHome?onClose():setLibraryHome(true)}><ArrowLeft size={17}/> {libraryHome?"Volver al juego":"Volver a trivias"}</button></div>
+    <div className="editor-heading"><div><span className="muted-label">TALLER DE CONTENIDO</span><h1>Crear tu trivia</h1><p>Te guiamos paso a paso. Podés guardar y volver a editar cuando quieras.</p></div><button className="editor-back" onClick={()=>libraryHome?(selectedTrivia?setSelectedTrivia(''):onClose()):setLibraryHome(true)}><ArrowLeft size={17}/> {libraryHome?"Volver al juego":"Volver a trivias"}</button></div>
     {libraryHome ? <div className="trivia-library-home">
-      <div className="trivia-library-heading"><div><span className="muted-label">BIBLIOTECA</span><h2>¿Qué trivia querés editar?</h2><p>Elegí una pregunta existente o empezá a crear una nueva.</p></div><button className="primary-button" onClick={()=>startNew('Nueva trivia')}><Plus size={17}/> CREAR NUEVA TRIVIA</button></div>
+      <div className="trivia-library-heading"><div><span className="muted-label">BIBLIOTECA</span><h2>{selectedTrivia||'Mis trivias'}</h2><p>{selectedTrivia?'Elegí una pregunta para editar o agregá una nueva.':'Entrá a una trivia por su nombre para ver y editar sus preguntas.'}</p></div><button className="primary-button" onClick={()=>startNew(selectedTrivia||'Nueva trivia')}><Plus size={17}/> {selectedTrivia?'AGREGAR PREGUNTA':'CREAR NUEVA TRIVIA'}</button></div>
       {loading && <p className="editor-muted">Cargando tus trivias…</p>}
-      {!loading && questions.length===0 && <div className="trivia-empty">Todavía no hay preguntas guardadas. Creá la primera para armar tu trivia.</div>}
-      <div className="trivia-library-grid">{Object.entries(questions.reduce((acc,q)=>{const key=q.trivia||'Trivia general';(acc[key] ||= []).push(q);return acc;},{})).map(([group,items])=><article className="trivia-library-card" key={group}><div className="trivia-library-card-head"><span>✦</span><div><h3>{group}</h3><small>{items.length} {items.length===1?'pregunta':'preguntas'}</small></div></div>{items.map((q,i)=><button className="trivia-library-question" key={q.id} onClick={()=>editQuestion(q)}><span>{String(i+1).padStart(2,'0')}</span><strong>{q.text||'Pregunta sin título'}</strong><ArrowRight size={15}/></button>)}</article>)}</div>
+      {!loading && questions.length===0 && <div className="trivia-empty">Todavía no hay trivias guardadas. Creá la primera para empezar.</div>}
+      {!selectedTrivia ? <div className="trivia-library-grid">{Object.entries(questions.reduce((acc,q)=>{const key=q.trivia||'Trivia general';(acc[key] ||= []).push(q);return acc;},{})).map(([group,items])=><button className="trivia-library-card trivia-name-card" key={group} onClick={()=>setSelectedTrivia(group)}><div className="trivia-library-card-head"><span>🎄</span><div><h3>{group}</h3><small>{items.length} {items.length===1?'pregunta':'preguntas'}</small></div></div><strong>ENTRAR A LA TRIVIA <ArrowRight size={15}/></strong></button>)}</div> : <div className="trivia-question-list"><button className="editor-secondary" onClick={()=>setSelectedTrivia('')}><ArrowLeft size={15}/> VOLVER A MIS TRIVIAS</button>{questions.filter(q=>(q.trivia||'Trivia general')===selectedTrivia).map((q,i)=><button className="trivia-library-question" key={q.id} onClick={()=>editQuestion(q)}><span>{String(i+1).padStart(2,'0')}</span><strong>{q.text||'Pregunta sin título'}</strong><ArrowRight size={15}/></button>)}</div>}
     </div> : <div className="editor-layout">
       <aside className="editor-library">
         <div className="library-title"><strong>Mis preguntas</strong><button onClick={startNew}><Plus size={16}/> Nueva</button></div>
