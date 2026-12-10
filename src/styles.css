@@ -527,7 +527,7 @@ body{background:#061b17;color:var(--cream)}
 .category-player-options button:hover{transform:translateY(-2px);border-color:#ffe18d;background:rgba(153,46,58,.45)}
 .category-player-options button:active{transform:scale(.98)}
 .category-overview{min-width:0}
-.category-pills{display:flex;flex-wrap:wrap;gap:6px;max-height:70px;overflow:auto}
+.category-pills{display:flex;flex-wrap:wrap;gap:6px;max-height:none;overflow:visible}
 .category-pill{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border:1px solid rgba(231,200,120,.3);border-radius:6px;background:rgba(231,200,120,.06);color:#ffe7a6}
 .category-pill strong{font-size:9px}.category-pill small{font-size:7px;color:#bdc9bd}
 @media(max-width:760px){
