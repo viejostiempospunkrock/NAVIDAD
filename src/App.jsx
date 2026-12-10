@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import QuestionEditor from './QuestionEditor.jsx';
 import { ArrowRight, Check, Clock3, Crown, Gamepad2, Headphones, LockKeyhole, Music2, QrCode, Settings2, Sparkles, Trophy, Users, Volume2, VolumeX, Wifi } from 'lucide-react';
 
 const QUESTION = { text: '¿Cuál de estas opciones elegiría la familia para unas vacaciones?', options: ['La montaña', 'La playa', 'Un viaje por ruta', 'Quedarse en casa'], correct: 1 };
@@ -29,6 +30,7 @@ function playTone(frequency = 660, duration = 0.16, type = 'sine') {
 
 export default function App() {
   const [mode, setMode] = useState('host');
+  const [showEditor, setShowEditor] = useState(false);
   const [stage, setStage] = useState('welcome');
   const [questionNumber, setQuestionNumber] = useState(1);
   const [secondsSetting, setSecondsSetting] = useState(30);
@@ -86,10 +88,10 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar">
       <a className="brand" href="#" onClick={event => event.preventDefault()}><span className="brand-mark"><Crown size={20}/></span><span><strong>TRIVIA</strong><small>NAVIDAD · EN VIVO</small></span></a>
-      <div className="topbar-right"><span className="live-pill"><i/> MODO DEMOSTRACIÓN</span><button className="icon-button" onClick={() => setSoundOn(value => !value)} aria-label="Activar o silenciar efectos">{soundOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button><button className="icon-button" onClick={() => setMode(value => value === 'host' ? 'player' : 'host')} title="Cambiar vista"><Users size={18}/></button></div>
+      <div className="topbar-right"><button className="editor-open-button" onClick={() => setShowEditor(value => !value)}>{showEditor ? "VOLVER AL JUEGO" : "CREAR / EDITAR TRIVIA"}</button><span className="live-pill"><i/> MODO DEMOSTRACIÓN</span><button className="icon-button" onClick={() => setSoundOn(value => !value)} aria-label="Activar o silenciar efectos">{soundOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button><button className="icon-button" onClick={() => setMode(value => value === 'host' ? 'player' : 'host')} title="Cambiar vista"><Users size={18}/></button></div>
     </header>
     <main className="main-content">
-      {mode === 'host' ? <>
+      {showEditor ? <QuestionEditor onClose={() => setShowEditor(false)} /> : mode === 'host' ? <>
         <div className="eyebrow"><span className="eyebrow-line"/> EL GRAN CONCURSO FAMILIAR <span className="eyebrow-line"/></div>
         <div className="host-heading"><div><span className="muted-label">PANEL DEL PRESENTADOR</span><h1>{stage === 'welcome' ? '¿Están preparados?' : stage === 'question' ? 'La pregunta' : stage === 'reveal' ? 'La revelación' : stage === 'score' ? 'Puntajes acumulados' : 'Tenemos un ganador'}</h1></div><div className="round-chip">RONDA <b>{String(questionNumber).padStart(2,'0')}</b><span>/ 10</span></div></div>
         <div className="progress-track"><span style={{width: progress + '%'}}/></div>
