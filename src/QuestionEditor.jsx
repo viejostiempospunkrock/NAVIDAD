@@ -73,14 +73,17 @@ export default function QuestionEditor({ onClose }) {
   function editQuestion(question) { const groupSound=questions.find(item=>item.trivia===(question.trivia||'Trivia general')&&item.tournamentSound)?.tournamentSound||''; setCurrent({ ...blankQuestion(), ...question, trivia: question.trivia || 'Trivia general', tournamentSound:question.tournamentSound||groupSound }); setEditingId(question.id); setStep(0); setSaved(false); setLibraryHome(false); }
   async function saveQuestion() {
     if (!completed[3]) { setStep(1); return; }
-    const base = editingId ? questions.map(item => item.id === editingId ? current : item) : [...questions, current];
-    const next = base.map(item => item.trivia === current.trivia ? {...item,tournamentSound:current.tournamentSound||''} : item);
+    const inheritedSound = questions.find(item => item.trivia === current.trivia && item.tournamentSound)?.tournamentSound || '';
+    const triviaSound = current.tournamentSound || inheritedSound;
+    const normalizedCurrent = {...current, tournamentSound: triviaSound};
+    const base = editingId ? questions.map(item => item.id === editingId ? normalizedCurrent : item) : [...questions, normalizedCurrent];
+    const next = base.map(item => item.trivia === current.trivia ? {...item,tournamentSound:triviaSound} : item);
     const response = await fetch('/api/questions', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ questions: next })
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'No se pudo guardar.');
-    setQuestions(next); setEditingId(current.id); setSaved(true); setMessage('Pregunta guardada en esta computadora.');
+    setQuestions(next); setCurrent(normalizedCurrent); setEditingId(current.id); setSaved(true); setMessage('Pregunta guardada en esta computadora.');
   }
   function removeQuestion(id) {
     const next = questions.filter(item => item.id !== id);
