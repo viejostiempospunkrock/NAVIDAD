@@ -111,7 +111,7 @@ function resolveCategoryVote(room) {
   category.selectionType = 'vote';
   room.stage = 'category-result';
 }
-function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
+
 
 app.use(express.json({ limit: '2mb' }));
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'NAVIDAD', addresses: getAddresses(), port: PORT }));
