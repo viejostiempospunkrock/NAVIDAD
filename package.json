@@ -7,7 +7,9 @@
     "dev": "concurrently \"node server/index.js\" \"vite --host 0.0.0.0\"",
     "build": "vite build",
     "start": "npm run build && node server/index.js",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "desktop": "electron .",
+    "dist:portable": "npm run build && electron-builder --win portable"
   },
   "dependencies": {
     "express": "^4.21.2",
@@ -22,6 +24,36 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.viejostiempospunkrock.navidad",
+    "productName": "NAVIDAD",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "server/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "NAVIDAD-Portable-${version}.${ext}"
+    }
   }
 }
