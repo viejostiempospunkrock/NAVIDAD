@@ -30,8 +30,9 @@ export default function App(){
  const order=[0,1,2,3].filter(i=>i!==correct).concat(correct);
 
  useEffect(()=>{fetch('/api/health').then(r=>r.json()).then(d=>setLanAddress(d.addresses?.[0]||window.location.hostname)).catch(()=>setLanAddress(window.location.hostname));},[]);
- useEffect(()=>{fetch('/api/questions').then(r=>r.json()).then(data=>{setQuestions(Array.isArray(data)?data:[]);const g=groups(Array.isArray(data)?data:[]);if(g[0])setTrivia(g[0].name);}).catch(()=>{});},[]);
- useEffect(()=>{if(!lanAddress||!roomCode)return;const url='http://'+lanAddress+':3001';QRCode.toDataURL(url,{width:180,margin:1,errorCorrectionLevel:'M'}).then(setQrData).catch(()=>setQrData(''));},[lanAddress,roomCode]);
+ useEffect(()=>{const params=new URLSearchParams(window.location.search);const roomParam=params.get('room');if(roomParam)setJoinCode(roomParam.toUpperCase());},[]);
+ useEffect(()=>{if(editor)return;fetch('/api/questions').then(r=>r.json()).then(data=>{setQuestions(Array.isArray(data)?data:[]);const g=groups(Array.isArray(data)?data:[]);if(g[0])setTrivia(current=>g.some(item=>item.name===current)?current:g[0].name);}).catch(()=>{});},[editor]);
+ useEffect(()=>{if(!lanAddress||!roomCode)return;const url='http://'+lanAddress+':3001';QRCode.toDataURL(url+'/?room='+encodeURIComponent(roomCode),{width:180,margin:1,errorCorrectionLevel:'M'}).then(setQrData).catch(()=>setQrData(''));},[lanAddress,roomCode]);
  useEffect(()=>{const s=io({transports:['websocket','polling']});socket.current=s;s.on('room:state',setRoom);s.on('room:closed',()=>{setRoom(null);setRoomCode('');setStage('welcome');setNotice('El presentador cerró la sala.');});return()=>s.disconnect();},[]);
  useEffect(()=>{if(mode!=='host'||!socket.current)return;const s=socket.current;const create=()=>s.emit('host:create-room',{},r=>{if(r?.ok){setRoom(r.room);setRoomCode(r.room.code);}});if(s.connected)create();else s.once('connect',create);return()=>s.off('connect',create);},[mode]);
  useEffect(()=>{const f=()=>setFull(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',f);return()=>document.removeEventListener('fullscreenchange',f);},[]);
