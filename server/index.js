@@ -315,6 +315,14 @@ setInterval(() => {
   for (const room of rooms.values()) {
     let changed = false;
     for (const player of room.players.values()) if (player.online && now - player.lastSeen > 4500) { player.online = false; player.socketId = null; changed = true; }
+    if (changed && room.stage === 'category-choice' && room.categoryState?.selectedPlayerId) {
+      const selected = room.players.get(room.categoryState.selectedPlayerId);
+      if (!selected?.online) beginCategorySpin(room);
+    }
+    if (changed && room.stage === 'category-vote' && room.categoryState) {
+      const onlineIds = [...room.players.values()].filter(player => player.online).map(player => player.id);
+      if (onlineIds.length && onlineIds.every(id => Object.hasOwn(room.categoryState.votes, id))) resolveCategoryVote(room);
+    }
     if (changed) broadcast(room);
   }
 }, 2000);
