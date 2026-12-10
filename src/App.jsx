@@ -11,7 +11,7 @@ function roll(){for(let i=0;i<32;i++)window.setTimeout(()=>tone(150+Math.random(
 function groups(list){const m=new Map();list.forEach(q=>{const k=q.trivia||'Trivia general';if(!m.has(k))m.set(k,[]);m.get(k).push(q);});return [...m].map(([name,questions])=>({name,questions}));}
 
 export default function App(){
- const [mode,setMode]=useState('host'),[editor,setEditor]=useState(false),[stage,setStage]=useState('welcome');
+ const [mode,setMode]=useState(()=>/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?'player':'host'),[editor,setEditor]=useState(false),[stage,setStage]=useState('welcome');
  const [questions,setQuestions]=useState([]),[trivia,setTrivia]=useState(''),[gameQuestions,setGameQuestions]=useState([]);
  const [room,setRoom]=useState(null),[roomCode,setRoomCode]=useState(''),[joinCode,setJoinCode]=useState(''),[lanAddress,setLanAddress]=useState('');
  const [name,setName]=useState(''),[avatar,setAvatar]=useState('🎅'),[action,setAction]=useState('wave');
