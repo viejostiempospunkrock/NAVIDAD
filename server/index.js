@@ -241,7 +241,7 @@ io.on('connection', socket => {
     const room = rooms.get(socketRooms.get(socket.id));
     if (!room || room.hostId !== socket.id || room.stage !== 'score' || !room.categoryState) return callback?.({ ok: false, error: 'La ronda actual todavía no terminó.' });
     if (!room.categoryState.categories.some(name => !room.categoryState.usedCategories.includes(name))) { room.stage = 'final'; }
-    else beginCategorySpin(room);
+    else { room.scoredQuestionNumber = 0; room.questionNumber = 1; room.question = null; room.revealedCount = 0; beginCategorySpin(room); }
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:update-room', (patch, callback) => {
