@@ -202,7 +202,7 @@ setInterval(() => {
   const now = Date.now();
   for (const room of rooms.values()) {
     let changed = false;
-    for (const player of room.players.values()) if (player.online && now - player.lastSeen > 7000) { player.online = false; player.socketId = null; changed = true; }
+    for (const player of room.players.values()) if (player.online && now - player.lastSeen > 4500) { player.online = false; player.socketId = null; changed = true; }
     if (changed) broadcast(room);
   }
 }, 2000);
