@@ -433,3 +433,21 @@ body{background:#061b17;color:var(--cream)}
  .tie-choice-buttons button span{font-size:30px}
  .game-shell .footer{height:26px;flex-basis:26px;padding:0 10px;font-size:7px}
 }
+
+/* Final viewport fit: the app frame owns the available screen height */
+.game-shell{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+.game-shell>.topbar{flex:0 0 62px}
+.game-shell>.game-main{flex:1 1 0;height:auto;min-height:0;margin:8px auto;width:min(1500px,calc(100% - 40px))}
+.game-shell>.footer{flex:0 0 36px}
+.game-shell .score-card .score-podium{flex:0 0 auto;min-height:125px;max-height:185px}
+.game-shell .score-card .leaderboard{flex:1 1 auto;min-height:0;max-height:none;overflow:auto}
+.game-shell .lobby-card .participant-grid{flex:0 0 auto}
+.game-shell .lobby-card .lobby-controls{flex:0 0 auto}
+.game-shell .lobby-card .lobby-bottom{flex:0 0 auto}
+@media(max-width:760px){
+ .game-shell>.topbar{flex:0 0 48px}
+ .game-shell>.game-main{flex:1 1 0;height:auto;min-height:0;margin:5px auto 3px;width:calc(100% - 14px)}
+ .game-shell>.footer{flex:0 0 26px}
+ .game-shell .score-card .score-podium{min-height:95px;max-height:125px}
+ .game-shell .score-card .leaderboard{max-height:25vh}
+}
