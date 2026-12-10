@@ -88,7 +88,7 @@ export default function QuestionEditor({ onClose }) {
   }
 
   return <section className="editor-wrap">
-    <div className="editor-heading"><div><span className="muted-label">TALLER DE CONTENIDO</span><h1>Crear tu trivia</h1><p>Te guiamos paso a paso. Podés guardar y volver a editar cuando quieras.</p></div><button className="editor-back" onClick={onClose}><ArrowLeft size={17}/> Volver al juego</button></div>
+    <div className="editor-heading"><div><span className="muted-label">TALLER DE CONTENIDO</span><h1>Crear tu trivia</h1><p>Te guiamos paso a paso. Podés guardar y volver a editar cuando quieras.</p></div><button className="editor-back" onClick={()=>libraryHome?onClose():setLibraryHome(true)}><ArrowLeft size={17}/> {libraryHome?"Volver al juego":"Volver a trivias"}</button></div>
     {libraryHome ? <div className="trivia-library-home">
       <div className="trivia-library-heading"><div><span className="muted-label">BIBLIOTECA</span><h2>¿Qué trivia querés editar?</h2><p>Elegí una pregunta existente o empezá a crear una nueva.</p></div><button className="primary-button" onClick={startNew}><Plus size={17}/> CREAR PREGUNTA</button></div>
       {loading && <p className="editor-muted">Cargando tus trivias…</p>}
