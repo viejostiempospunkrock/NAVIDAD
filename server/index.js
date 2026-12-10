@@ -128,6 +128,10 @@ io.on('connection', socket => {
       if (Object.hasOwn(patch || {}, key)) room[key] = patch[key];
     }
     if (patch?.stage === 'question') for (const player of room.players.values()) player.answer = null;
+    if (patch?.stage === 'welcome' && patch?.questionNumber === 1) {
+      room.scoredQuestionNumber = 0;
+      for (const player of room.players.values()) { player.points = 0; player.answer = null; }
+    }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
       for (const player of room.players.values()) if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);
       room.scoredQuestionNumber = room.questionNumber;
