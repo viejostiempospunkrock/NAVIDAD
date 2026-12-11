@@ -198,7 +198,7 @@ io.on('connection', socket => {
     if (!clean.length) return callback?.({ ok: false, error: 'No hay categorías disponibles para jugar.' });
     if (![...room.players.values()].some(player => player.online)) return callback?.({ ok: false, error: 'Tiene que haber al menos un jugador conectado.' });
     room.categoryState = { categories: clean, usedCategories: [], selectedCategory: null, selectionType: null, selectedPlayerId: null, spinResult: null, votes: {} };
-    room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = [];
+    room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = []; room.tieBreakResult = null;
     for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     beginCategorySpin(room);
     callback?.({ ok: true }); broadcast(room);
@@ -271,6 +271,7 @@ io.on('connection', socket => {
     if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede iniciar el desempate.' });
     const ids = [...new Set((playerIds || []).filter(id => room.players.has(id)))];
     if (ids.length < 2) return callback?.({ ok: false, error: 'Se necesitan dos participantes.' });
+    room.tieBreakResult = null;
     room.tieBreaker = { playerIds: ids, choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: 'Elijan piedra, papel o tijera.' };
     room.stage = 'tiebreaker'; callback?.({ ok: true }); broadcast(room);
   });
