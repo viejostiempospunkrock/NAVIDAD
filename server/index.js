@@ -91,7 +91,7 @@ function publicRoom(room) {
     } : null,
     tieBreaker: tie ? { id: tie.id, playerIds: tie.playerIds, submittedPlayerIds: Object.keys(tie.choices), round: tie.round, message: tie.message, returnStage: tie.returnStage } : null,
     tieBreakResult: room.tieBreakResult || null, tieBreakOrder: room.tieBreakOrder || [],
-    duel: room.duel ? { id: room.duel.id, challenge: room.duel.challenge, playerIds: room.duel.playerIds, startAt: room.duel.startAt, durationMs: room.duel.durationMs, round: room.duel.round, rolls: room.duel.rolls, holderId: room.duel.holderId, signalAt: room.duel.signalAt, signalActive: room.duel.signalActive, cycleMs: room.duel.cycleMs, targetPhase: room.duel.targetPhase, attempts: room.duel.attempts } : null,
+    duel: room.duel ? { id: room.duel.id, challenge: room.duel.challenge, playerIds: room.duel.playerIds, startAt: room.duel.startAt, durationMs: room.duel.durationMs, round: room.duel.round, rolls: room.duel.rolls, holderId: room.duel.holderId, signalAt: room.duel.signalAt, signalActive: room.duel.signalActive, cycleMs: room.duel.cycleMs, targetPhase: room.duel.targetPhase, attempts: room.duel.attempts, locked: Boolean(room.duel.pendingFinish) } : null,
     duelResult: room.duelResult || null, duelUsed: Boolean(room.duelUsed)
   };
 }
@@ -103,7 +103,7 @@ function shuffle(items) {
   return result;
 }
 function clearDuelTimers(room) {
-  for(const key of ['duelTimer','duelReturnTimer','duelSignalTimer','duelTieTimer']) {
+  for(const key of ['duelTimer','duelReturnTimer','duelSignalTimer','duelTieTimer','duelFinishTimer']) {
     if(room[key]) clearTimeout(room[key]);
     room[key]=null;
   }
@@ -111,6 +111,13 @@ function clearDuelTimers(room) {
 function finishSurpriseDuel(room,winnerId,reason='') {
   const duel=room?.duel;
   if(!duel||room.stage!=='duel')return;
+  const elapsed=Date.now()-duel.startAt;
+  if(elapsed<5000){
+    if(duel.pendingFinish)return;
+    duel.pendingFinish={winnerId,reason};
+    room.duelFinishTimer=setTimeout(()=>finishSurpriseDuel(room,winnerId,reason),5000-elapsed);
+    broadcast(room);return;
+  }
   clearDuelTimers(room);
   const winner=winnerId?room.players.get(winnerId):null;
   const bonusPoints=winner?Math.max(1,Number(room.pointsPerCorrect??100)):0;
@@ -145,6 +152,7 @@ function startSurpriseDuel(room) {
   if(challenge==='reflex')room.duelSignalTimer=setTimeout(()=>{if(room.duel?.id!==duel.id||room.stage!=='duel')return;room.duel.signalActive=true;room.duelSignalTimer=null;broadcast(room);},Math.max(0,duel.signalAt-Date.now()));
   room.duelTimer=setTimeout(()=>{
     if(room.duel?.id!==duel.id||room.stage!=='duel')return;
+    if(room.duel.pendingFinish){finishSurpriseDuel(room,room.duel.pendingFinish.winnerId,room.duel.pendingFinish.reason);return;}
     let winnerId=null,reason='Se terminó el tiempo.';
     if(duel.challenge==='bomb')winnerId=room.duel.holderId===playerIds[0]?playerIds[1]:playerIds[0];
     if(duel.challenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1)winnerId=entries[0][0];else if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
@@ -209,7 +217,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -256,6 +264,7 @@ io.on('connection', socket => {
   socket.on('player:duel-action', ({ action }, callback) => {
     const room=rooms.get(socketRooms.get(socket.id)),id=socketPlayers.get(socket.id),duel=room?.duel;
     if(!room||room.stage!=='duel'||!duel||!duel.playerIds.includes(id))return callback?.({ok:false,error:'No participás de este duelo.'});
+    if(duel.pendingFinish)return callback?.({ok:false,error:'El resultado ya está definido.'});
     if(action==='roll'&&duel.challenge==='dice'){
       if(Object.hasOwn(duel.rolls,id))return callback?.({ok:false,error:'Ya lanzaste el dado.'});
       duel.rolls[id]=crypto.randomInt(1,7);const entries=Object.entries(duel.rolls);
