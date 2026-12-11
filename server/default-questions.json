@@ -1,0 +1,1770 @@
+[
+  {
+    "id": "seed-videojuegos-1",
+    "trivia": "Videojuegos",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Qué elementos podés personalizar en Avatar World?",
+    "image": "",
+    "options": [
+      {
+        "text": "Color de pelo y ojos.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Peinado, ropa, rosácea y esmalte dental",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Peinado, nombre y ropa.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Color de piel, ropa, cara y peinado.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-2",
+    "trivia": "Videojuegos",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Cómo se llama la moneda virtual que se utiliza para comprar accesorios, ropa y mejoras dentro de Roblox?",
+    "image": "",
+    "options": [
+      {
+        "text": "Minecoins",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "V-Bucks",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Robux",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Gemas",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-3",
+    "trivia": "Videojuegos",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "En Minecraft, ¿qué necesitás para construir un portal al Nether?",
+    "image": "",
+    "options": [
+      {
+        "text": "Piedra y agua",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Obsidiana y fuego",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Madera y lava",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Hierro y carbón",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-4",
+    "trivia": "Videojuegos",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "En Fortnite, ¿cómo se llama el vehículo volador desde el que saltan los jugadores al comienzo de una partida?",
+    "image": "",
+    "options": [
+      {
+        "text": "Avión de combate",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Autobús de batalla",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Nave espacial",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Helicóptero",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-5",
+    "trivia": "Videojuegos",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "En GTA 6, ¿cómo se llaman los dos protagonistas principales?",
+    "image": "",
+    "options": [
+      {
+        "text": "Tommy y CJ",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Michael y Trevor",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Lucía y Jason",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Franklin y Lamar",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-6",
+    "trivia": "Videojuegos",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "En League of Legends, ¿cómo se llama el mapa principal donde se juega el modo competitivo clásico?",
+    "image": "",
+    "options": [
+      {
+        "text": "Bosque Retorcido",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Abismo de los Lamentos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Grieta del Invocador",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Cañón de Cristal",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-7",
+    "trivia": "Videojuegos",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "En Counter-Strike, ¿qué equipo debe impedir que se concrete la bomba?",
+    "image": "",
+    "options": [
+      {
+        "text": "Los terroristas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Los antiterroristas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Los mercenarios",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Los infiltrados",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-8",
+    "trivia": "Videojuegos",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "En Pokémon, ¿qué sucede si usás una Piedra Agua en Pikachu?",
+    "image": "",
+    "options": [
+      {
+        "text": "Evoluciona a Raichu",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Evoluciona a Vaporeon",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "No evoluciona",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Se convierte en Pichu",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-9",
+    "trivia": "Videojuegos",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "En God of War (2018), ¿cómo se llama el hijo de Kratos?",
+    "image": "",
+    "options": [
+      {
+        "text": "Baldur",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Atreus",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Mimir",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ares",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-10",
+    "trivia": "Videojuegos",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿En qué ciudad ficticia transcurre Resident Evil 2?",
+    "image": "",
+    "options": [
+      {
+        "text": "Silent Hill",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Raccoon City",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Liberty City",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Vice City",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-11",
+    "trivia": "Videojuegos",
+    "questionNumber": 11,
+    "triviaImage": "",
+    "text": "En Mario Bros, ¿cómo se llama el dinosaurio verde que acompaña a Mario?",
+    "image": "",
+    "options": [
+      {
+        "text": "Bowser",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Toad",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Yoshi",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Luigi",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-12",
+    "trivia": "Videojuegos",
+    "questionNumber": 12,
+    "triviaImage": "",
+    "text": "¿Qué frase famosa dice Scorpion en Mortal Kombat?",
+    "image": "",
+    "options": [
+      {
+        "text": "Finish him!",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Fatality!",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Get over here!",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Round one!",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-13",
+    "trivia": "Videojuegos",
+    "questionNumber": 13,
+    "triviaImage": "",
+    "text": "En los juegos clásicos de PC, ¿cuál de estos venía instalado en muchas computadoras con Windows?",
+    "image": "",
+    "options": [
+      {
+        "text": "Fortnite",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Solitario",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Minecraft",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Roblox",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-14",
+    "trivia": "Videojuegos",
+    "questionNumber": 14,
+    "triviaImage": "",
+    "text": "En Los Sims 2, ¿qué situación podía provocar que un Sim muriera ahogado?",
+    "image": "",
+    "options": [
+      {
+        "text": "Que se quedara sin dormir",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Que no pueda salir de la piscina",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Que comiera demasiado",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Que se mojara bajo la lluvia",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-videojuegos-15",
+    "trivia": "Videojuegos",
+    "questionNumber": 15,
+    "triviaImage": "",
+    "text": "En Sonic, ¿qué necesitás para transformarte en Super Sonic?",
+    "image": "",
+    "options": [
+      {
+        "text": "Juntar 100 anillos y pasar un nivel",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Juntar las 7 Esmeraldas del Caos y tener al menos 50 anillos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Encontrar una estrella dorada",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ganar todas las carreras",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-1",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Qué es un Pocky?",
+    "image": "",
+    "options": [
+      {
+        "text": "Un caramelo japonés relleno de chocolate.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un palito de galletita cubierto de chocolate u otros sabores.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una gomita con forma de animal.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una galletita salada con queso.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-2",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Para qué se utiliza principalmente CapCut?",
+    "image": "",
+    "options": [
+      {
+        "text": "Para editar videos y agregar efectos.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Para fotos de Instagram",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Para edición de audios musicales",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Para ver videos con IA",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-3",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Cómo se llama el juguete de silicona que tiene burbujitas para apretar una y otra vez?",
+    "image": "",
+    "options": [
+      {
+        "text": "Burble kit",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pop It.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Slime.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Squishy.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-4",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Cuáles son los colores más característicos de Kuromi?",
+    "image": "",
+    "options": [
+      {
+        "text": "Rosa, gris, amarillo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Negro, blanco y rosa.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Violeta, rosa y negro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Celeste, rojo, azul",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-5",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Cuál de estos grupos NO pertenece al K-pop?",
+    "image": "",
+    "options": [
+      {
+        "text": "BLACKPINK.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "BTS.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "KATSEYE.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "KUDAI.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-6",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Qué youtuber es famoso por organizar desafíos gigantes, competencias y regalar grandes premios?",
+    "image": "",
+    "options": [
+      {
+        "text": "MrBeast.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ibai.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Germán Garmendia.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Luisito Comunica.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-7",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Cómo se llaman los muñecos coleccionables que vienen en cajas sorpresa y no sabés cuál te va a tocar?",
+    "image": "",
+    "options": [
+      {
+        "text": "Funko Pop.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Blind boxes.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Barbie Fashionistas.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Unboxing game",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-8",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Cómo se llama la hermana menor de Bluey?",
+    "image": "",
+    "options": [
+      {
+        "text": "Bingo.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Coco.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Muffin.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Chilli.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-9",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿Cuántos hermanos tiene Peppa?",
+    "image": "",
+    "options": [
+      {
+        "text": "1",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "2",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "3",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "0",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-10",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Cómo se llama la emoción de color amarillo?",
+    "image": "",
+    "options": [
+      {
+        "text": "Asustado",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Nerviosismo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Frustración",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ansiedad",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-11",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 11,
+    "triviaImage": "",
+    "text": "¿Cómo se llaman las protagonistas de la película Guerreras K-pop?",
+    "image": "",
+    "options": [
+      {
+        "text": "BLACKPINK.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "HUNTR/X.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "TWICE.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "K/DA.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-12",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 12,
+    "triviaImage": "",
+    "text": "¿Quién es Melina Vallejos?",
+    "image": "",
+    "options": [
+      {
+        "text": "Una youtuber y gamer, hermana de Lyna.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una gamer, youtuber y prima de Lyna.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La mejor amiga de Lyna.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Personaje robot que vive con Lyna.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-13",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 13,
+    "triviaImage": "",
+    "text": "¿Cuál de estos libros fue escrito por Lyna Vallejos?",
+    "image": "",
+    "options": [
+      {
+        "text": "Una familia anormal.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El diario de la abuela Rita.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Las aventuras de Peppa Pig.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El mundo de Lina.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-14",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 14,
+    "triviaImage": "",
+    "text": "En Stumble Guys, ¿qué tenés que hacer para ganar una partida?",
+    "image": "",
+    "options": [
+      {
+        "text": "Construir una casa.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Llegar a la meta sin quedar eliminado.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Juntar diamantes.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Encontrar una mascota.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-pop-juguetes-y-dibujos-15",
+    "trivia": "Cultura pop, juguetes y dibujos",
+    "questionNumber": 15,
+    "triviaImage": "",
+    "text": "Películas 2025 y 2026: ¿cuál de estas películas NO se estrenó en 2026?",
+    "image": "",
+    "options": [
+      {
+        "text": "Toy Story 5.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Super Mario Galaxy: La película.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Hoppers.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Zootopia 2.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-1",
+    "trivia": "Cine y series",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Qué dos actores protagonizan la película Seven (1995) como los detectives Somerset y Mills?",
+    "image": "",
+    "options": [
+      {
+        "text": "Lenny Lenford y Carlton Carlson",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Morgan Freeman y Brad Pitt",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Samuel L. Jackson y Matt Damon",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Will Smith y Edward Norton",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-2",
+    "trivia": "Cine y series",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "En Breaking Bad, ¿cómo se llama el abogado criminalista de Walter White y Jesse Pinkman?",
+    "image": "",
+    "options": [
+      {
+        "text": "Benjamin Esposito",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Hank Schrader",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Saul Goodman",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Mike Ehrmantraut",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-3",
+    "trivia": "Cine y series",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Qué actor interpretó a Travis Bickle en Taxi Driver?",
+    "image": "",
+    "options": [
+      {
+        "text": "Al Pacino",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Luca Langoni",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Robert De Niro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Jack Nicholson",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-4",
+    "trivia": "Cine y series",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "En El origen (Inception), ¿qué objeto utiliza Cobb como tótem personal?",
+    "image": "",
+    "options": [
+      {
+        "text": "Un reloj",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una peonza",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una moneda",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un anillo",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-5",
+    "trivia": "Cine y series",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿De qué película es el personaje Gabriel Pasternak?",
+    "image": "",
+    "options": [
+      {
+        "text": "9 reinas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El secreto de sus ojos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Relato salvaje",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un crimen argentino",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-6",
+    "trivia": "Cine y series",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "En Casados con hijos (Argentina), ¿qué camiseta histórica de Racing guarda Pepe Argento como su reliquia más valiosa?",
+    "image": "",
+    "options": [
+      {
+        "text": "La 10 de Rubén Paz",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La 10 de Mago Capria",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La 10 de Juan Carlos Cárdenas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La 10 de Carlos Valderrama",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-7",
+    "trivia": "Cine y series",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "En Game of Thrones, ¿cuál es el verdadero nombre de “El Perro”?",
+    "image": "",
+    "options": [
+      {
+        "text": "Jaime Lannister",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Sandor Clegane",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Gregor Clegane",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Jorah Mormont",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-8",
+    "trivia": "Cine y series",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "En Matrix, ¿quién es el líder de la resistencia que libera a Neo?",
+    "image": "",
+    "options": [
+      {
+        "text": "Agente Smith",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Morpheus",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Cypher",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El Arquitecto",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-9",
+    "trivia": "Cine y series",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿Cuál fue el primer largometraje de animación completamente en 3D producido por Disney?",
+    "image": "",
+    "options": [
+      {
+        "text": "Buscando a Nemo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Toy Story",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Dinosaurio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Akira",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-10",
+    "trivia": "Cine y series",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Quién dice la frase “Yo soy tu padre” en Star Wars?",
+    "image": "",
+    "options": [
+      {
+        "text": "Obi-Wan Kenobi",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Han Solo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Luke Skywalker",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Darth Vader",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-11",
+    "trivia": "Cine y series",
+    "questionNumber": 11,
+    "triviaImage": "",
+    "text": "¿Quién es el líder de la familia Shelby en Peaky Blinders?",
+    "image": "",
+    "options": [
+      {
+        "text": "Arthur Shelby",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Alfie Solomons",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Thomas Shelby",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "John Shelby",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-12",
+    "trivia": "Cine y series",
+    "questionNumber": 12,
+    "triviaImage": "",
+    "text": "¿Quién dirigió Pulp Fiction, Kill Bill y Bastardos sin gloria?",
+    "image": "",
+    "options": [
+      {
+        "text": "Martin Scorsese",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Quentin Tarantino",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Christopher Nolan",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "David Fincher",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-13",
+    "trivia": "Cine y series",
+    "questionNumber": 13,
+    "triviaImage": "",
+    "text": "¿Cómo se llama el café donde se reúnen habitualmente los protagonistas de Friends?",
+    "image": "",
+    "options": [
+      {
+        "text": "Monk's Café",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "MacLaren's Pub",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Central Perk",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "The Peach Pit",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-14",
+    "trivia": "Cine y series",
+    "questionNumber": 14,
+    "triviaImage": "",
+    "text": "¿En qué país transcurre principalmente la serie Dark?",
+    "image": "",
+    "options": [
+      {
+        "text": "Austria",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Alemania",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Suiza",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Suecia",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cine-y-series-15",
+    "trivia": "Cine y series",
+    "questionNumber": 15,
+    "triviaImage": "",
+    "text": "¿Qué película surcoreana ganó el Óscar a mejor película en 2020?",
+    "image": "",
+    "options": [
+      {
+        "text": "Oldboy",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Minari",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tren a Busan",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Parasite",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-1",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Qué función cumple la levadura en una masa de pan tradicional?",
+    "image": "",
+    "options": [
+      {
+        "text": "Endurecer la corteza.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Aportar color.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Producir dióxido de carbono mediante fermentación.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Evitar que se forme gluten.",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-2",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Cuántos años dura la miel pura bien guardada?",
+    "image": "",
+    "options": [
+      {
+        "text": "1 año",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "2 años",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "10 años",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "No vence",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-3",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Qué le da la textura firme a una gelatina común de frutilla?",
+    "image": "",
+    "options": [
+      {
+        "text": "Pulpa de frutilla concentrada",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Almidón de maíz",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Colágeno animal (piel y huesos)",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pectina artificial",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-4",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Qué sostiene de verdad la crema del tiramisú clásico?",
+    "image": "",
+    "options": [
+      {
+        "text": "Crema chantilly bien firme",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Merengue italiano",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Queso mascarpone",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ricota procesada",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-5",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Qué es de verdad el líquido rojo que sale al cortar un bife jugoso?",
+    "image": "",
+    "options": [
+      {
+        "text": "Sangre porque quedó sin cocinar",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Jugo de tomate con el que se alimentó el animal",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Agua con la proteína mioglobina",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Grasa derretida teñida por la carne",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-6",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Qué hace de verdad un café bien cargado cuando ya estás borracho?",
+    "image": "",
+    "options": [
+      {
+        "text": "Te baja el alcohol en sangre más rápido",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Acelera la oxidación del etanol en el hígado",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Te despabila, pero seguís igual de borracho",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Estabiliza la hidratación y frena la resaca",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-7",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Qué pesa más: 1 kilo de milanesas o 1 kilo de ensalada?",
+    "image": "",
+    "options": [
+      {
+        "text": "Las milanesas, por densidad",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La ensalada, por retención hídrica",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pesan exactamente lo mismo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La carne, porque es más pesada por kilo",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  }
+]
