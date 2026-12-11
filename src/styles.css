@@ -602,3 +602,24 @@ body{background:#061b17;color:var(--cream)}
  .tie-choice-buttons button{min-width:78px;min-height:84px}
  .tie-choice-buttons button span{font-size:32px}
 }
+
+
+/* Personajes compuestos: ilustración completa y rostro ovalado */
+.body-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:190px;overflow:auto;padding:2px;margin-bottom:10px}
+.body-choice,.face-choice{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:#09182a;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#dfe7ef;cursor:pointer}
+.body-choice.selected,.face-choice.selected{border-color:var(--gold);background:rgba(215,180,104,.13);box-shadow:0 0 0 1px var(--gold)}
+.body-choice img{width:100%;height:72px;object-fit:contain}.body-choice small,.face-choice small{font-size:8px;letter-spacing:.08em}
+.face-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.face-choice img{width:44px;height:50px;object-fit:cover;border-radius:50%}
+.portrait-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.portrait-button{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid rgba(218,183,108,.45);border-radius:7px;background:rgba(215,180,104,.08);color:#f2dfb2;font-size:9px;font-weight:800;cursor:pointer}
+.portrait-button input{display:none}
+.character-preview{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 14px;color:#aebdca;font-size:9px;letter-spacing:.16em}
+.custom-character{position:relative;display:inline-block;width:58px;height:76px;vertical-align:middle;flex:none}
+.character-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.character-face{position:absolute;left:33%;top:8%;width:34%;height:25%;object-fit:cover;border-radius:48% 48% 45% 45%;clip-path:ellipse(48% 49% at 50% 50%);z-index:2}
+.player-avatar-large .custom-character{width:92px;height:116px}
+.participant-body .custom-character,.slot-item .custom-character,.slot-result-item .custom-character,.chosen-player .custom-character{width:54px;height:70px}
+.score-podium-place .custom-character{width:58px;height:75px}
+.leader-row .custom-character,.tie-player .custom-character,.voter-badge .custom-character{width:34px;height:44px}
+@media(max-width:760px){.body-picker{grid-template-columns:repeat(4,minmax(0,1fr));max-height:135px}.body-choice img{height:54px}.player-avatar-large .custom-character{width:74px;height:94px}.participant-body .custom-character{width:32px;height:42px}}
