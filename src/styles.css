@@ -919,3 +919,5 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .reflex-button{border-color:rgba(93,255,174,.65);background:linear-gradient(110deg,#087d55,#11c783 55%,#16a9a1)}
 @media(max-width:650px){.duel-host-arena{min-height:220px;padding:10px 2%;gap:5px}.duel-host-character{height:155px}.duel-host-character .custom-character{height:155px;width:105px}.duel-host-fighter strong{font-size:15px}.duel-host-challenge{gap:8px}.duel-host-challenge>span{font-size:25px}.surprise-duel-host h2,.surprise-duel-result h2{font-size:34px!important}.duel-result-player .custom-character{width:76px;height:98px}}
 @media(prefers-reduced-motion:reduce){.duel-vs,.duel-host-fighter,.duel-bomb-status.has-bomb,.duel-reflex-signal.signal-active,.duel-meter-marker{animation:none!important}}
+
+.duel-host-fighter.fighter-side-1 .duel-host-character .custom-character{transform:scaleX(-1)}
