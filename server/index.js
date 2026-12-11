@@ -14,7 +14,19 @@ const dataDir = process.env.NAVIDAD_DATA_DIR || path.join(rootDir, 'data');
 const mediaDir = path.join(dataDir, 'media');
 fs.mkdirSync(mediaDir, { recursive: true });
 const questionsFile = path.join(dataDir, 'questions.json');
-if (!fs.existsSync(questionsFile)) fs.writeFileSync(questionsFile, '[]', 'utf8');
+const defaultQuestionsFile = path.join(__dirname, 'default-questions.json');
+if (!fs.existsSync(questionsFile)) {
+  fs.writeFileSync(questionsFile, fs.existsSync(defaultQuestionsFile) ? fs.readFileSync(defaultQuestionsFile, 'utf8') : '[]', 'utf8');
+} else {
+  try {
+    const savedQuestions = JSON.parse(fs.readFileSync(questionsFile, 'utf8'));
+    if (Array.isArray(savedQuestions) && savedQuestions.length === 0 && fs.existsSync(defaultQuestionsFile)) {
+      fs.writeFileSync(questionsFile, fs.readFileSync(defaultQuestionsFile, 'utf8'), 'utf8');
+    }
+  } catch {
+    // Preserve the existing file if it cannot be parsed; the editor can repair it.
+  }
+}
 
 const app = express();
 const httpServer = createServer(app);
