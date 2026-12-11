@@ -557,7 +557,7 @@ body{background:#061b17;color:var(--cream)}
 .action-picker button span{display:inline-grid;place-items:center;min-width:25px;min-height:25px}
 .slot-machine{width:min(760px,94%);height:clamp(240px,39vh,370px);padding:30px 25px 18px;border-width:4px;background:linear-gradient(145deg,#b82e45 0%,#68172d 42%,#260d25 100%);box-shadow:0 0 0 8px rgba(245,198,81,.1),0 24px 65px rgba(0,0,0,.5),inset 0 0 45px rgba(255,221,120,.17)}
 .slot-window{border-width:6px;background:linear-gradient(180deg,#061b19,#14503e 50%,#061b19);box-shadow:inset 0 0 34px rgba(0,0,0,.9),0 0 24px rgba(255,215,102,.23)}
-.slot-strip{height:100%;filter:blur(1.5px);animation:slot-reel-run 5.5s cubic-bezier(.06,.72,.09,1) both}
+.slot-strip{height:max-content;filter:blur(1.5px);animation:slot-reel-run 5.5s cubic-bezier(.06,.72,.09,1) both}
 .slot-item{height:100px;min-height:100px;flex:0 0 100px;gap:24px}
 .slot-item>span{font-size:clamp(52px,7vw,82px)}
 .slot-item>strong{font-size:clamp(18px,2.6vw,30px)}
