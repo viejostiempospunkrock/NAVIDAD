@@ -60,6 +60,7 @@ function makeCode() {
 }
 function publicRoom(room) {
   const category = room.categoryState;
+  const tie = room.tieBreaker;
   return {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
@@ -79,7 +80,8 @@ function publicRoom(room) {
       votesReceived: Object.keys(category.votes).length,
       eligibleVoters: [...room.players.values()].filter(player => player.online).length
     } : null,
-    tieBreaker: room.tieBreaker || null, tieBreakOrder: room.tieBreakOrder || []
+    tieBreaker: tie ? { playerIds: tie.playerIds, submittedPlayerIds: Object.keys(tie.choices), round: tie.round, message: tie.message, returnStage: tie.returnStage } : null,
+    tieBreakResult: room.tieBreakResult || null, tieBreakOrder: room.tieBreakOrder || []
   };
 }
 function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
@@ -186,6 +188,7 @@ io.on('connection', socket => {
     const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), tie = room?.tieBreaker;
     if (!tie || room.stage !== 'tiebreaker' || !tie.playerIds.includes(id)) return callback?.({ ok: false, error: 'No participás de este desempate.' });
     if (!['piedra', 'papel', 'tijera'].includes(choice)) return callback?.({ ok: false, error: 'Opción inválida.' });
+    if (Object.hasOwn(tie.choices, id)) return callback?.({ ok: false, error: 'Ya registraste tu elección.' });
     tie.choices[id] = choice; tie.message = ''; callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:start-category-game', ({ categories }, callback) => {
@@ -285,12 +288,18 @@ io.on('connection', socket => {
       tie.eliminatedGroups.unshift(tie.playerIds.filter(id => tie.choices[id] !== winning));
       if (winners.length === 1) {
         room.tieBreakOrder = [winners[0], ...tie.eliminatedGroups.flat()];
-        room.stage = tie.returnStage; room.tieBreaker = null;
+        room.tieBreakResult = { winnerId: winners[0], playerIds: [...tie.playerIds], choices: { ...tie.choices }, round: tie.round, returnStage: tie.returnStage };
+        room.stage = 'tiebreaker-result'; room.tieBreaker = null;
       } else {
         tie.playerIds = winners; tie.choices = {}; tie.round++; tie.message = 'Se repite entre quienes siguen empatados.';
       }
     }
     callback?.({ ok: true, finished: !room.tieBreaker }); broadcast(room);
+  });
+  socket.on('host:continue-after-tiebreaker', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), result = room?.tieBreakResult;
+    if (!room || room.hostId !== socket.id || room.stage !== 'tiebreaker-result' || !result) return callback?.({ ok: false, error: 'No hay un resultado de desempate pendiente.' });
+    room.stage = result.returnStage || 'score'; room.tieBreakResult = null; callback?.({ ok: true }); broadcast(room);
   });
   socket.on('disconnect', () => {
     const code = socketRooms.get(socket.id), playerId = socketPlayers.get(socket.id);
