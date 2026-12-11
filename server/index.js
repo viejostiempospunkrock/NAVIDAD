@@ -289,7 +289,7 @@ io.on('connection', socket => {
       tie.eliminatedGroups.unshift(tie.playerIds.filter(id => tie.choices[id] !== winning));
       if (winners.length === 1) {
         room.tieBreakOrder = [winners[0], ...tie.eliminatedGroups.flat()];
-        room.tieBreakResult = { winnerId: winners[0], playerIds: [...tie.playerIds], choices: { ...tie.choices }, round: tie.round, returnStage: tie.returnStage };
+        room.tieBreakResult = { winnerId: winners[0], playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
         room.stage = 'tiebreaker-result'; room.tieBreaker = null;
       } else {
         tie.playerIds = winners; tie.choices = {}; tie.round++; tie.message = 'Se repite entre quienes siguen empatados.';
