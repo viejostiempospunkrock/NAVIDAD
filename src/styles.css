@@ -623,3 +623,59 @@ body{background:#061b17;color:var(--cream)}
 .score-podium-place .custom-character{width:58px;height:75px}
 .leader-row .custom-character,.tie-player .custom-character,.voter-badge .custom-character{width:34px;height:44px}
 @media(max-width:760px){.body-picker{grid-template-columns:repeat(4,minmax(0,1fr));max-height:135px}.body-choice img{height:54px}.player-avatar-large .custom-character{width:74px;height:94px}.participant-body .custom-character{width:32px;height:42px}}
+
+
+/* Lobby optimizado: controles arriba, personajes destacados y cupos vacantes compactos */
+.game-shell .lobby-card{gap:clamp(6px,1vh,11px);padding:clamp(10px,1.3vh,18px) clamp(12px,1.6vw,24px)}
+.game-shell .lobby-card .lobby-top{gap:12px}
+.game-shell .lobby-card .lobby-top h2{font-size:clamp(20px,2.2vw,29px);margin:2px 0}
+.game-shell .lobby-card .lobby-top .stage-description{font-size:10px;line-height:1.35;margin:3px 0 0}
+.game-shell .lobby-card .room-ticket{padding:5px 9px;gap:9px}
+.game-shell .lobby-card .room-qr{width:76px;height:76px;flex-basis:76px}
+.game-shell .lobby-card .lobby-controls{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.game-shell .lobby-card .category-overview>label,.game-shell .lobby-card .game-settings>label{font-size:8px}
+.game-shell .lobby-card .category-pills{display:flex;flex-wrap:wrap;gap:4px;max-height:48px;overflow:auto}
+.game-shell .lobby-card .category-pill{padding:4px 7px;min-height:0}
+.game-shell .lobby-card .category-pill strong{font-size:8px}
+.game-shell .lobby-card .category-pill small{font-size:7px}
+.game-shell .lobby-card .game-settings{gap:7px}
+.game-shell .lobby-card .game-settings label{font-size:8px;gap:4px}
+.game-shell .lobby-card .game-settings select{padding:6px 7px;font-size:9px;min-width:80px}
+.game-shell .lobby-card .lobby-bottom{padding-top:6px}
+.game-shell .lobby-card .lobby-bottom .primary-button{padding:9px 16px;min-width:135px}
+.game-shell .lobby-card .participant-grid{flex:1 1 0;min-height:0;overflow-y:auto;align-content:start;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(26px,4.1vh,38px);grid-auto-flow:row dense;gap:5px;padding:2px}
+.game-shell .lobby-card .participant-slot{height:auto;min-height:0;padding:2px;gap:1px;overflow:hidden}
+.game-shell .lobby-card .participant-slot.occupied{grid-row:span 3;justify-content:center;padding:5px 3px;gap:3px}
+.game-shell .lobby-card .participant-slot:not(.occupied){min-height:0;justify-content:center;flex-direction:row;gap:5px;border-style:dotted;opacity:.58}
+.game-shell .lobby-card .participant-slot .participant-body{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;font-size:0;line-height:1}
+.game-shell .lobby-card .participant-slot.occupied .custom-character{width:clamp(58px,6vw,82px);height:clamp(72px,10vh,104px)}
+.game-shell .lobby-card .participant-slot b{font-size:clamp(9px,.9vw,12px);max-width:96%;line-height:1.1}
+.game-shell .lobby-card .participant-slot small{font-size:clamp(7px,.62vw,8px);line-height:1}
+.game-shell .lobby-card .participant-slot:not(.occupied) .empty-person{font-size:12px}
+.game-shell .lobby-card .participant-slot:not(.occupied) small{font-size:7px;letter-spacing:.04em}
+@media(max-width:900px){
+ .game-shell .lobby-card .participant-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(24px,3.6vh,34px)}
+ .game-shell .lobby-card .participant-slot.occupied .custom-character{width:clamp(54px,10vw,72px);height:clamp(66px,9vh,88px)}
+}
+@media(max-width:600px){
+ .game-shell .lobby-card{padding:9px;gap:7px}
+ .game-shell .lobby-card .lobby-top{flex-direction:row;align-items:center;gap:7px}
+ .game-shell .lobby-card .lobby-top>div:first-child{flex:1;min-width:0}
+ .game-shell .lobby-card .lobby-top h2{font-size:19px}
+ .game-shell .lobby-card .lobby-top .stage-description{display:none}
+ .game-shell .lobby-card .room-ticket{width:auto;align-self:center;padding:4px;gap:5px}
+ .game-shell .lobby-card .room-qr{width:56px;height:56px;flex-basis:56px}
+ .game-shell .lobby-card .room-code-block strong{font-size:17px;margin:2px 0}
+ .game-shell .lobby-card .room-code-block small,.game-shell .lobby-card .room-code-block span{font-size:6px}
+ .game-shell .lobby-card .lobby-controls{grid-template-columns:1fr;gap:5px}
+ .game-shell .lobby-card .category-pills{max-height:34px}
+ .game-shell .lobby-card .game-settings{display:flex;justify-content:flex-start;gap:8px}
+ .game-shell .lobby-card .game-settings label{flex:0 1 auto}
+ .game-shell .lobby-card .game-settings select{min-width:72px;width:auto;padding:5px}
+ .game-shell .lobby-card .lobby-bottom{padding-top:5px}
+ .game-shell .lobby-card .lobby-bottom .primary-button{min-width:108px;padding:8px 12px}
+ .game-shell .lobby-card .participant-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(23px,3.4vh,30px);gap:4px}
+ .game-shell .lobby-card .participant-slot.occupied .custom-character{width:clamp(48px,14vw,64px);height:clamp(58px,8vh,76px)}
+ .game-shell .lobby-card .participant-slot b{font-size:8px}
+ .game-shell .lobby-card .participant-slot small{font-size:6px}
+}
