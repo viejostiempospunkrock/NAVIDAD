@@ -739,3 +739,63 @@ body{background:#061b17;color:var(--cream)}
  .game-shell .lobby-card .participant-slot.occupied{padding:2px}
  .game-shell .lobby-card .participant-slot.occupied b{font-size:7px}
 }
+
+
+/* NAVIDAD · FUTURISMO TECNOLÓGICO INMERSIVO */
+:root{--gold:#36cfff;--gold-light:#b8f2ff;--accent:#38cfff;--accent-soft:rgba(32,174,255,.16);--stroke:rgba(69,190,255,.24);--surface-0:#06102c;--surface-1:#0a1b43;--surface-2:#10295e;--text-main:#eff9ff;--text-muted:#91b5d2;--line:rgba(62,190,255,.22)}
+html,body{background:#06102b;color:#eff9ff}
+body{background:radial-gradient(ellipse at 50% 110%,rgba(13,77,190,.34),transparent 52%),radial-gradient(ellipse at 12% 12%,rgba(0,194,255,.17),transparent 36%),radial-gradient(ellipse at 88% 22%,rgba(55,76,255,.2),transparent 34%),linear-gradient(135deg,#07132f 0%,#0d256e 48%,#071638 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.52;background:radial-gradient(circle at 18% 30%,rgba(74,220,255,.95) 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,rgba(74,220,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 72% 76%,rgba(115,150,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 34% 84%,rgba(74,220,255,.8) 0 1px,transparent 2px),repeating-linear-gradient(0deg,transparent 0 54px,rgba(91,181,255,.035) 55px 56px),repeating-linear-gradient(90deg,transparent 0 54px,rgba(91,181,255,.035) 55px 56px)}
+body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.48;background:radial-gradient(ellipse at 48% 42%,transparent 0 26%,rgba(0,190,255,.09) 27%,transparent 28%),radial-gradient(ellipse at 48% 42%,transparent 0 34%,rgba(0,190,255,.06) 34.2%,transparent 35%),conic-gradient(from 210deg at 48% 42%,transparent 0 22%,rgba(32,192,255,.11) 23%,transparent 24% 68%,rgba(52,91,255,.13) 69%,transparent 70%);filter:blur(22px)}
+.app-shell{position:relative;isolation:isolate;background:transparent}
+.topbar,.footer{background:rgba(3,12,37,.56);border-color:rgba(67,190,255,.18);backdrop-filter:blur(18px)}
+.brand-mark{border-color:rgba(62,207,255,.65);color:#68dcff;box-shadow:0 0 22px rgba(0,180,255,.18)}
+.brand small,.muted-label,.gold-kicker,.field-label,.editor-label,.editor-card-top{color:#64dfff}
+.live-pill{color:#b9eaff;border-color:rgba(75,205,255,.35);background:rgba(5,43,94,.35)}
+.live-pill i,.waiting i{background:#43e6ff;box-shadow:0 0 12px #20cfff}
+.icon-button{border-color:rgba(72,194,255,.3);background:rgba(8,37,83,.38);color:#c7f3ff}
+.host-heading h1,.lobby-host-heading h1{color:#f2fbff;text-shadow:0 0 28px rgba(27,173,255,.25)}
+.round-chip{border-color:rgba(68,196,255,.3);background:rgba(4,25,66,.42);color:#b9dff5}
+.round-chip b,.room-code-block b,.room-code-block small{color:#78e3ff}
+.progress-track{background:rgba(47,107,165,.25)}
+.progress-track span{background:linear-gradient(90deg,#1465ff,#25dcff);box-shadow:0 0 14px rgba(28,197,255,.65)}
+.stage-card,.game-main>.stage-card,.editor-library,.editor-card,.trivia-library-home{background:linear-gradient(145deg,rgba(9,31,79,.82),rgba(4,17,49,.9));border:1px solid rgba(74,190,255,.28);box-shadow:0 24px 70px rgba(0,4,24,.4),inset 0 1px rgba(194,245,255,.08);backdrop-filter:blur(18px)}
+.stage-card:before{background:linear-gradient(90deg,transparent,rgba(76,220,255,.75),transparent)}
+.stage-card h2,.editor-step-content h2,.question-preview h3{color:#f2fbff}
+.stage-card h2 em,.lobby-top h2 em,.player-card h2 em,.final-card h2 em{color:#70e5ff}
+.stage-description,.editor-step-content>p{color:#a7c7e1}
+.room-ticket,.timer-panel,.score-sound-control,.trivia-tournament-sound{background:rgba(2,15,48,.58);border-color:rgba(72,191,255,.3)}
+.room-ticket{box-shadow:inset 0 0 26px rgba(0,139,255,.09)}
+.room-qr{box-shadow:0 0 24px rgba(27,184,255,.2)}
+.primary-button{color:#04152f;background:linear-gradient(110deg,#22aaff 0%,#42e3ff 55%,#9af3ff 100%);box-shadow:0 0 24px rgba(26,178,255,.22),inset 0 1px rgba(255,255,255,.55);border:1px solid rgba(174,246,255,.65)}
+.primary-button:hover:not(:disabled){filter:brightness(1.12);box-shadow:0 0 30px rgba(28,193,255,.38)}
+.editor-open-button,.editor-secondary,.editor-back,.secondary-action{color:#c5f3ff;border-color:rgba(74,196,255,.38);background:rgba(11,61,119,.28)}
+.answer-tile,.reveal-row,.player-option,.leader-row,.score-podium-place,.participant-slot{background:rgba(8,31,74,.62);border-color:rgba(80,181,245,.22)}
+.answer-tile b,.answer-letter,.editor-letter,.preview-options b,.player-option b{background:rgba(24,158,255,.16);color:#82eaff}
+.answer-tile,.reveal-row,.player-option,.leader-row{color:#e8f7ff}
+.answer-tile span,.reveal-card-copy h3{color:#eaf8ff}
+.reveal-row.revealed{background:rgba(12,66,116,.35);border-color:rgba(74,190,255,.32)}
+.reveal-row.correct-answer,.answer-editor.is-correct,.answer-media-card.is-correct{background:rgba(26,139,111,.16);border-color:rgba(83,232,184,.58)}
+.correct-tag,.truth-label.truth{color:#7df0c1}
+.timer-number,.timer-ring,.rank,.leader-row>b,.score-podium-place b{color:#85eaff}
+.timer-ring{border-color:rgba(67,211,255,.62)}
+.timer-ring.urgent{border-color:#ff8b9a;color:#ff9aa8}
+.category-board-chip,.quiz-choice,.category-player-options button{border-color:rgba(66,190,255,.3);background:rgba(13,57,113,.35);color:#d9f5ff}
+.category-board-chip.used{opacity:.45}
+.participant-slot.occupied{border-color:rgba(62,202,255,.45)!important;background:linear-gradient(135deg,rgba(15,65,116,.88),rgba(5,24,64,.94))!important;box-shadow:0 8px 22px rgba(0,5,30,.25),inset 0 1px rgba(190,246,255,.08)!important}
+.participant-slot:not(.occupied){border-color:rgba(83,184,255,.2)!important;background:rgba(8,30,75,.22)!important}
+.participant-slot.occupied b{color:#effaff}.participant-slot.occupied small{color:#73dfff}
+.name-input,.question-textarea,.answer-editor>input,.game-settings select,.settings-strip select{color:#effaff;background:rgba(2,15,46,.78);border-color:rgba(72,190,255,.28)}
+.name-input:focus,.question-textarea:focus,.answer-editor input:focus{border-color:#4edbff;box-shadow:0 0 0 3px rgba(45,187,255,.12)}
+.avatar-choice,.body-choice,.face-choice,.portrait-button,.action-picker button,.tie-choice-buttons button{background:rgba(8,34,81,.72);border-color:rgba(74,184,255,.25);color:#e9faff}
+.avatar-choice.selected,.body-choice.selected,.face-choice.selected,.action-picker button.active,.tie-choice-buttons button.selected{border-color:#48d8ff;background:rgba(22,155,255,.22);box-shadow:0 0 18px rgba(34,187,255,.18)}
+.editor-library,.editor-card{border-color:rgba(74,190,255,.25)}
+.library-item.active,.editor-steps button.active{border-color:rgba(68,207,255,.6);background:rgba(22,145,255,.14);color:#a8edff}
+.library-open small,.library-title button,.editor-steps button.active,.editor-card-top{color:#77e3ff}
+.library-title button,.media-pick-button{border-color:rgba(70,195,255,.4);background:rgba(14,112,184,.16);color:#bcefff}
+.editor-steps button,.library-item,.answer-editor,.answer-media-card,.question-preview,.media-question-row{border-color:rgba(76,179,242,.2);background:rgba(3,20,56,.42)}
+.editor-step-content>p,.editor-muted,.library-tip,.editor-footnote{color:#9bbbd4}
+.footer{color:#7199b9}
+.screen-transition{background:rgba(3,12,38,.92);backdrop-filter:blur(20px)}
+@media(prefers-reduced-motion:no-preference){.stage-card{animation:navidadPanelIn .45s ease both}@keyframes navidadPanelIn{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:800px){body:before,body:after{opacity:.28}.stage-card,.game-main>.stage-card,.editor-card,.editor-library{backdrop-filter:blur(12px)}}
