@@ -937,3 +937,39 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .game-shell.selection-media-active .fighter-stage{background:linear-gradient(155deg,rgba(14,33,67,.38),rgba(2,8,23,.48))}
 .game-shell.selection-media-active .fighter-field .name-input{background:rgba(2,8,22,.54)}
 @media(prefers-reduced-motion:reduce){.selection-video-background video{display:none}}
+
+
+/* Ajuste móvil: selección de personaje totalmente desplazable y adaptable */
+@media(max-width:820px){
+  html,body,#root{min-height:100%;height:auto}
+  body{overflow-x:hidden;overflow-y:auto}
+  .game-shell:has(.fighter-select-screen){height:auto!important;min-height:100svh!important;overflow:visible!important}
+  .game-shell:has(.fighter-select-screen) .game-main,
+  .game-main:has(.fighter-select-screen){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:10px auto 20px!important;width:calc(100% - 20px)!important}
+  .game-main:has(.fighter-select-screen)>.stage-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  .player-card:has(.fighter-select-screen){height:auto!important;min-height:0!important;overflow:visible!important}
+  .fighter-select-screen{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:14px 12px 16px!important}
+  .fighter-select-layout{display:flex!important;flex-direction:column!important;gap:14px!important;padding:0!important}
+  .fighter-select-main{order:1;width:100%}
+  .fighter-stage{order:2!important;width:100%;min-height:0!important;padding:8px!important}
+  .fighter-stage-arena{min-height:190px!important;height:190px!important;flex:none!important}
+  .fighter-stage-character{height:90%!important}
+  .fighter-large-character{height:180px!important;width:135px!important}
+  .fighter-fields{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-bottom:13px!important}
+  .fighter-body-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:none!important;overflow:visible!important;gap:7px!important;margin-bottom:14px!important}
+  .fighter-body-choice{height:88px!important;min-height:88px!important}
+  .fighter-body-choice img{height:62px!important;max-width:100%}
+  .fighter-face-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  .fighter-face-choice{height:58px!important;min-width:0!important;flex-direction:column!important;gap:1px!important}
+  .fighter-face-choice img{width:31px!important;height:35px!important}
+  .fighter-face-choice small{font-size:7px!important}
+  .fighter-photo-row{flex-direction:row!important;align-items:center!important;gap:8px!important}
+  .fighter-photo-row>span{font-size:7px!important}
+  .fighter-bottom{position:sticky;bottom:0;z-index:5;background:rgba(3,12,29,.96);padding:10px 0 max(8px,env(safe-area-inset-bottom))!important;margin-top:12px!important}
+  .fighter-bottom .fighter-confirm{width:100%!important;min-height:46px!important}
+}
+@media(max-width:380px){
+  .fighter-fields{grid-template-columns:1fr!important}
+  .fighter-body-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .fighter-select-screen{padding-left:9px!important;padding-right:9px!important}
+}
