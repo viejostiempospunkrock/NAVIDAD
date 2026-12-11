@@ -80,7 +80,7 @@ function publicRoom(room) {
       votesReceived: Object.keys(category.votes).length,
       eligibleVoters: [...room.players.values()].filter(player => player.online).length
     } : null,
-    tieBreaker: tie ? { playerIds: tie.playerIds, submittedPlayerIds: Object.keys(tie.choices), round: tie.round, message: tie.message, returnStage: tie.returnStage } : null,
+    tieBreaker: tie ? { id: tie.id, playerIds: tie.playerIds, submittedPlayerIds: Object.keys(tie.choices), round: tie.round, message: tie.message, returnStage: tie.returnStage } : null,
     tieBreakResult: room.tieBreakResult || null, tieBreakOrder: room.tieBreakOrder || []
   };
 }
@@ -272,7 +272,7 @@ io.on('connection', socket => {
     const ids = [...new Set((playerIds || []).filter(id => room.players.has(id)))];
     if (ids.length < 2) return callback?.({ ok: false, error: 'Se necesitan dos participantes.' });
     room.tieBreakResult = null;
-    room.tieBreaker = { playerIds: ids, choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: 'Elijan piedra, papel o tijera.' };
+    room.tieBreaker = { id: crypto.randomUUID(), playerIds: ids, choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: 'Elijan piedra, papel o tijera.' };
     room.stage = 'tiebreaker'; callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:resolve-tiebreaker', (_payload, callback) => {
