@@ -921,3 +921,19 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 @media(prefers-reduced-motion:reduce){.duel-vs,.duel-host-fighter,.duel-bomb-status.has-bomb,.duel-reflex-signal.signal-active,.duel-meter-marker{animation:none!important}}
 
 .duel-host-fighter.fighter-side-1 .duel-host-character .custom-character{transform:scaleX(-1)}
+
+
+/* SE RE PICO — video y música de la pantalla de selección */
+.game-shell.selection-media-active{position:relative;isolation:isolate;background:#020817}
+.game-shell.selection-media-active>.selection-video-background{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#020817}
+.selection-video-background video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.48) saturate(1.12)}
+.selection-video-background:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,24,.42),rgba(2,8,24,.24) 42%,rgba(2,8,24,.72)),linear-gradient(90deg,rgba(3,12,32,.36),transparent 48%,rgba(3,12,32,.36))}
+.game-shell.selection-media-active>:not(.selection-video-background){position:relative;z-index:1}
+.game-shell.selection-media-active .lobby-card{background:rgba(4,13,31,.56)!important;border-color:rgba(93,177,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 18px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)}
+.game-shell.selection-media-active .room-ticket{background:rgba(2,10,27,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.game-shell.selection-media-active .participant-slot{background:rgba(2,10,27,.28)}
+.game-shell.selection-media-active .participant-slot.occupied{background:rgba(10,37,67,.46)}
+.game-shell.selection-media-active .fighter-select-screen{background:linear-gradient(130deg,rgba(5,13,31,.72),rgba(7,19,43,.62) 55%,rgba(8,11,30,.72))!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 90px rgba(0,0,0,.38),inset 0 0 60px rgba(29,116,255,.08)}
+.game-shell.selection-media-active .fighter-stage{background:linear-gradient(155deg,rgba(14,33,67,.38),rgba(2,8,23,.48))}
+.game-shell.selection-media-active .fighter-field .name-input{background:rgba(2,8,22,.54)}
+@media(prefers-reduced-motion:reduce){.selection-video-background video{display:none}}
