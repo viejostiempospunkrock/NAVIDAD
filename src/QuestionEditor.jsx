@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, FileAudio, FileImage, Plus, Save, Trash2, Upload, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileAudio, FileImage, Plus, Save, Volume2 } from 'lucide-react';
 
 const blankQuestion = (trivia = 'Trivia general', questionNumber = 1, triviaImage = '') => ({
   id: crypto.randomUUID(), trivia, questionNumber, triviaImage,
@@ -89,7 +89,7 @@ export default function QuestionEditor({ onClose }) {
     const group = questions.filter(item => item.trivia === question.trivia);
     const groupSound = group.find(item => item.tournamentSound)?.tournamentSound || '';
     const groupMusic = group.find(item => item.triviaMusic)?.triviaMusic || '';
-    setCurrent({ ...blankQuestion(question.trivia, question.questionNumber || 1, question.triviaImage || ''), ...question,
+    setCurrent({ ...blankQuestion(question.trivia, question.questionNumber || (group.indexOf(question) + 1), question.triviaImage || ''), ...question,
       tournamentSound: question.tournamentSound || groupSound, triviaMusic: question.triviaMusic || groupMusic });
     setEditingId(question.id); setStep(0); setSaved(false); setLibraryHome(false);
   }
@@ -140,7 +140,7 @@ export default function QuestionEditor({ onClose }) {
       <aside className="editor-library">
         <div className="library-title"><strong>{selectedTrivia}</strong><button onClick={() => setLibraryHome(true)}><ArrowLeft size={15}/> Trivia</button></div>
         <div className="library-tip">Estás editando la pregunta {current.questionNumber} de 10.</div>
-        {selectedQuestions.map((question, index) => <div className={'library-item ' + (editingId === question.id ? 'active' : '')} key={question.id}><button className="library-open" onClick={() => editQuestion(question)}><small>PREGUNTA {String(question.questionNumber || index + 1).padStart(2, '0')}</small><span>{question.text || 'Sin completar'}</span></button><button className="delete-question" title="Limpiar pregunta" onClick={() => setCurrent(blankQuestion(selectedTrivia, question.questionNumber || index + 1, triviaImage))}><Trash2 size={15}/></button></div>)}
+        {selectedQuestions.map((question, index) => <div className={'library-item ' + (editingId === question.id ? 'active' : '')} key={question.id}><button className="library-open" onClick={() => editQuestion(question)}><small>PREGUNTA {String(question.questionNumber || index + 1).padStart(2, '0')}</small><span>{question.text || 'Sin completar'}</span></button><span className="question-slot-status">{question.text?.trim() ? 'CARGADA' : 'PENDIENTE'}</span></div>)}
       </aside>
       <div className="editor-main">
         <div className="editor-steps">{steps.map((label, index) => <button key={label} className={step === index ? 'active' : step > index ? 'done' : ''} onClick={() => setStep(index)}><span>{index < step ? <Check size={13}/> : index + 1}</span>{label}</button>)}</div>
