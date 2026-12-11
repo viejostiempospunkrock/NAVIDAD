@@ -90,11 +90,70 @@ function publicRoom(room) {
       eligibleVoters: [...room.players.values()].filter(player => player.online).length
     } : null,
     tieBreaker: tie ? { id: tie.id, playerIds: tie.playerIds, submittedPlayerIds: Object.keys(tie.choices), round: tie.round, message: tie.message, returnStage: tie.returnStage } : null,
-    tieBreakResult: room.tieBreakResult || null, tieBreakOrder: room.tieBreakOrder || []
+    tieBreakResult: room.tieBreakResult || null, tieBreakOrder: room.tieBreakOrder || [],
+    duel: room.duel ? { id: room.duel.id, challenge: room.duel.challenge, playerIds: room.duel.playerIds, startAt: room.duel.startAt, durationMs: room.duel.durationMs, round: room.duel.round, rolls: room.duel.rolls, holderId: room.duel.holderId, signalAt: room.duel.signalAt, signalActive: room.duel.signalActive, cycleMs: room.duel.cycleMs, targetPhase: room.duel.targetPhase, attempts: room.duel.attempts } : null,
+    duelResult: room.duelResult || null, duelUsed: Boolean(room.duelUsed)
   };
 }
 function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
 function randomItem(items) { return items[crypto.randomInt(items.length)]; }
+function shuffle(items) {
+  const result=[...items];
+  for(let i=result.length-1;i>0;i--){const j=crypto.randomInt(i+1);[result[i],result[j]]=[result[j],result[i]];}
+  return result;
+}
+function clearDuelTimers(room) {
+  for(const key of ['duelTimer','duelReturnTimer','duelSignalTimer','duelTieTimer']) {
+    if(room[key]) clearTimeout(room[key]);
+    room[key]=null;
+  }
+}
+function finishSurpriseDuel(room,winnerId,reason='') {
+  const duel=room?.duel;
+  if(!duel||room.stage!=='duel')return;
+  clearDuelTimers(room);
+  const winner=winnerId?room.players.get(winnerId):null;
+  const bonusPoints=winner?Math.max(1,Number(room.pointsPerCorrect??100)):0;
+  if(winner)winner.points=(Number(winner.points)||0)+bonusPoints;
+  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,bonusPoints,reason,returnStage:'score'};
+  room.duel=null;room.stage='duel-result';broadcast(room);
+  const resultId=room.duelResult.id;
+  room.duelReturnTimer=setTimeout(()=>{
+    if(room.stage==='duel-result'&&room.duelResult?.id===resultId){
+      room.duelResult=null;room.stage='score';room.duelReturnTimer=null;broadcast(room);
+    }
+  },5500);
+}
+function startSurpriseDuel(room) {
+  if(room.duelUsed||room.duel||room.stage!=='score')return false;
+  const tieOrder=room.tieBreakOrder||[];
+  const ranked=[...room.players.values()].sort((a,b)=>{
+    const score=(Number(b.points)||0)-(Number(a.points)||0);
+    if(score)return score;
+    const ai=tieOrder.indexOf(a.id),bi=tieOrder.indexOf(b.id);
+    if(ai<0&&bi<0)return 0;if(ai<0)return 1;if(bi<0)return -1;return ai-bi;
+  });
+  if(ranked.length<4)return false;
+  const middle=ranked.slice(1,-1).filter(player=>player.online),byScore=new Map();
+  for(const player of middle){const score=Number(player.points)||0;if(!byScore.has(score))byScore.set(score,[]);byScore.get(score).push(player);}
+  const tiedGroups=[...byScore.values()].filter(group=>group.length>=2);
+  if(!tiedGroups.length)return false;
+  const playerIds=shuffle(randomItem(tiedGroups)).slice(0,2).map(player=>player.id);
+  const challenge=randomItem(['dice','bomb','precision','reflex']),startAt=Date.now(),durationMs=crypto.randomInt(5000,15001);
+  const duel={id:crypto.randomUUID(),challenge,playerIds,startAt,durationMs,round:1,rolls:{},attempts:{},bestAttempts:{},holderId:challenge==='bomb'?randomItem(playerIds):null,signalAt:challenge==='reflex'?startAt+crypto.randomInt(1800,Math.max(1801,Math.min(4500,durationMs-500))):null,signalActive:false,cycleMs:1800,targetPhase:.72};
+  room.duelUsed=true;room.duel=duel;room.duelResult=null;room.stage='duel';
+  if(challenge==='reflex')room.duelSignalTimer=setTimeout(()=>{if(room.duel?.id!==duel.id||room.stage!=='duel')return;room.duel.signalActive=true;room.duelSignalTimer=null;broadcast(room);},Math.max(0,duel.signalAt-Date.now()));
+  room.duelTimer=setTimeout(()=>{
+    if(room.duel?.id!==duel.id||room.stage!=='duel')return;
+    let winnerId=null,reason='Se terminó el tiempo.';
+    if(duel.challenge==='bomb')winnerId=room.duel.holderId===playerIds[0]?playerIds[1]:playerIds[0];
+    if(duel.challenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1)winnerId=entries[0][0];else if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
+    if(duel.challenge==='precision'){const attempts=playerIds.map(id=>({id,delta:room.duel.bestAttempts?.[id]?.delta??Infinity})).sort((a,b)=>a.delta-b.delta);if(Number.isFinite(attempts[0]?.delta)&&attempts[0].delta!==(attempts[1]?.delta??Infinity))winnerId=attempts[0].id;}
+    if(duel.challenge==='reflex'&&room.duel.falseStartId)winnerId=playerIds.find(id=>id!==room.duel.falseStartId)||null;
+    finishSurpriseDuel(room,winnerId,reason);
+  },durationMs);
+  broadcast(room);return true;
+}
 function beginCategorySpin(room) {
   const available = room.categoryState.categories.filter(name => !room.categoryState.usedCategories.includes(name));
   if (!available.length) { room.stage = 'final'; return; }
@@ -150,7 +209,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -194,6 +253,35 @@ io.on('connection', socket => {
     if (!Number.isInteger(answer) || answer < 0 || answer > 3) return callback?.({ ok: false, error: 'Respuesta inválida.' });
     player.answer = answer; callback?.({ ok: true }); broadcast(room);
   });
+  socket.on('player:duel-action', ({ action }, callback) => {
+    const room=rooms.get(socketRooms.get(socket.id)),id=socketPlayers.get(socket.id),duel=room?.duel;
+    if(!room||room.stage!=='duel'||!duel||!duel.playerIds.includes(id))return callback?.({ok:false,error:'No participás de este duelo.'});
+    if(action==='roll'&&duel.challenge==='dice'){
+      if(Object.hasOwn(duel.rolls,id))return callback?.({ok:false,error:'Ya lanzaste el dado.'});
+      duel.rolls[id]=crypto.randomInt(1,7);const entries=Object.entries(duel.rolls);
+      if(entries.length===2){
+        if(entries[0][1]!==entries[1][1]){const winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];callback?.({ok:true});finishSurpriseDuel(room,winnerId,'El dado más alto gana.');return;}
+        duel.round++;duel.rolls={};
+        room.duelTieTimer=setTimeout(()=>{if(room.duel?.id===duel.id){room.duelTieTimer=null;broadcast(room);}},650);
+      }
+      callback?.({ok:true});broadcast(room);return;
+    }
+    if(action==='pass'&&duel.challenge==='bomb'){
+      if(duel.holderId!==id)return callback?.({ok:false,error:'La bomba no está en tus manos.'});
+      duel.holderId=duel.playerIds.find(playerId=>playerId!==id);callback?.({ok:true});broadcast(room);return;
+    }
+    if(action==='tap'&&duel.challenge==='precision'){
+      const elapsed=Math.max(0,Date.now()-duel.startAt),phase=(elapsed%duel.cycleMs)/duel.cycleMs,raw=Math.abs(phase-duel.targetPhase),delta=Math.min(raw,1-raw);
+      duel.attempts[id]=(duel.attempts[id]||0)+1;
+      if(!duel.bestAttempts[id]||delta<duel.bestAttempts[id].delta)duel.bestAttempts[id]={delta};
+      callback?.({ok:true,delta});if(delta<=.035){finishSurpriseDuel(room,id,'¡Precisión perfecta!');return;}broadcast(room);return;
+    }
+    if(action==='tap'&&duel.challenge==='reflex'){
+      if(!duel.signalActive){duel.falseStartId=id;callback?.({ok:true,early:true});finishSurpriseDuel(room,duel.playerIds.find(playerId=>playerId!==id)||null,'Salida en falso.');return;}
+      callback?.({ok:true});finishSurpriseDuel(room,id,'¡Reflejos más rápidos!');return;
+    }
+    callback?.({ok:false,error:'Acción no válida para este desafío.'});
+  });
   socket.on('player:tie-choice', ({ choice }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), id = socketPlayers.get(socket.id), tie = room?.tieBreaker;
     if (!tie || room.stage !== 'tiebreaker' || !tie.playerIds.includes(id)) return callback?.({ ok: false, error: 'No participás de este desempate.' });
@@ -208,6 +296,7 @@ io.on('connection', socket => {
     if (!clean.length) return callback?.({ ok: false, error: 'No hay categorías disponibles para jugar.' });
     if (![...room.players.values()].some(player => player.online)) return callback?.({ ok: false, error: 'Tiene que haber al menos un jugador conectado.' });
     room.categoryState = { categories: clean, usedCategories: [], selectedCategory: null, selectionType: null, selectedPlayerId: null, spinResult: null, votes: {} };
+    clearDuelTimers(room); room.duel=null; room.duelResult=null; room.duelUsed=false;
     room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = []; room.tieBreakResult = null;
     for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     beginCategorySpin(room);
@@ -267,6 +356,7 @@ io.on('connection', socket => {
     }
     if (patch?.stage === 'question') { room.tieBreakOrder = []; for (const player of room.players.values()) player.answer = null; }
     if (patch?.stage === 'welcome' && patch?.questionNumber === 1) {
+      clearDuelTimers(room); room.duel=null; room.duelResult=null; room.duelUsed=false;
       room.scoredQuestionNumber = 0; room.tieBreakOrder = [];
       for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     }
@@ -274,6 +364,7 @@ io.on('connection', socket => {
       for (const player of room.players.values()) if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);
       room.scoredQuestionNumber = room.questionNumber;
     }
+    if(patch?.stage==='score'&&room.scoredQuestionNumber===room.questionNumber&&!room.duelUsed&&!room.duel)startSurpriseDuel(room);
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:start-tiebreaker', ({ playerIds }, callback) => {
@@ -316,7 +407,7 @@ io.on('connection', socket => {
     const code = socketRooms.get(socket.id), playerId = socketPlayers.get(socket.id);
     socketRooms.delete(socket.id); socketPlayers.delete(socket.id);
     const room = rooms.get(code); if (!room) return;
-    if (room.hostId === socket.id) { if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer); io.to(code).emit('room:closed'); rooms.delete(code); return; }
+    if (room.hostId === socket.id) { if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer); clearDuelTimers(room); io.to(code).emit('room:closed'); rooms.delete(code); return; }
     const player = room.players.get(playerId);
     if (player && player.socketId === socket.id) {
       player.online = false; player.socketId = null; player.lastSeen = Date.now();
