@@ -49,7 +49,17 @@ export default function QuestionEditor({ onClose }) {
 
   useEffect(() => {
     fetch('/api/questions').then(response => response.json())
-      .then(data => { setQuestions(Array.isArray(data) ? data : []); setMessage(''); })
+      .then(data => {
+        const source = Array.isArray(data) ? data : [];
+        const grouped = new Map();
+        source.forEach(question => { const name = question.trivia || 'Trivia general'; if (!grouped.has(name)) grouped.set(name, []); grouped.get(name).push(question); });
+        const normalized = [...grouped.entries()].flatMap(([name, items]) => {
+          items.sort((a, b) => (a.questionNumber || 0) - (b.questionNumber || 0));
+          const numbered = items.map((item, index) => ({ ...item, questionNumber: item.questionNumber || index + 1 }));
+          return [...numbered, ...Array.from({ length: Math.max(0, 10 - numbered.length) }, (_, index) => blankQuestion(name, numbered.length + index + 1, numbered.find(item => item.triviaImage)?.triviaImage || ''))];
+        });
+        setQuestions(normalized); setMessage('');
+      })
       .catch(() => setMessage('No se pudo conectar con el servidor local.'))
       .finally(() => setLoading(false));
   }, []);
