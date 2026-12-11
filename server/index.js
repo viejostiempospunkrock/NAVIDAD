@@ -39,6 +39,15 @@ const upload = multer({
   }
 });
 
+function validCharacter(value) {
+ if (!value || typeof value !== 'object') return null;
+ const bodies = new Set(["BOSTERO","COCINA","DARK","ENFERMERA","GALLINA","GOKU","HIPPIE","MAESTRA","MUJER","ROCK","ROSADA","SCORPION"]);
+ const faces = new Set(["ALFA","BETA","GAMA","OMEGA"]);
+ const body = bodies.has(value.body) ? value.body : null;
+ const face = faces.has(value.face) ? value.face : null;
+ const photo = typeof value.photo === 'string' && /^data:image\/(jpeg|webp|png);base64,/i.test(value.photo) && value.photo.length <= 220000 ? value.photo : null;
+ return body ? { body, face: photo ? null : (face || 'ALFA'), photo } : null;
+}
 function readQuestions() {
   try { return JSON.parse(fs.readFileSync(questionsFile, 'utf8')); }
   catch { return []; }
@@ -65,7 +74,7 @@ function publicRoom(room) {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
-    players: [...room.players.values()].map(({ id, name, avatar, answer, points, action, online, actionAt }) => ({ id, name, avatar, answer, points, action, online, actionAt })),
+    players: [...room.players.values()].map(({ id, name, avatar, character, answer, points, action, online, actionAt }) => ({ id, name, avatar, character, answer, points, action, online, actionAt })),
     answersReceived: [...room.players.values()].filter(player => player.answer !== null).length,
     categoryState: category ? {
       categories: category.categories,
@@ -145,7 +154,7 @@ io.on('connection', socket => {
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
-  socket.on('player:join', ({ code, name, avatar, deviceId }, callback) => {
+  socket.on('player:join', ({ code, name, avatar, character, deviceId }, callback) => {
     const room = rooms.get(String(code || '').toUpperCase());
     if (!room) return callback?.({ ok: false, error: 'No encontramos esa sala. Revisá el código o el QR.' });
     const cleanName = String(name || '').trim().slice(0, 24);
@@ -161,14 +170,15 @@ io.on('connection', socket => {
     const sameIpPlayer = ip ? [...room.players.values()].find(item => item.ip === ip && item.id !== stableId) : null;
     if (sameIpPlayer) return callback?.({ ok: false, error: 'Este teléfono ya ocupa un lugar en esta sala. Volvé a entrar desde el navegador donde te registraste.' });
     if (!player) {
-      player = { id: stableId, name: cleanName, avatar: String(avatar || '😀'), answer: null, points: 0, action: 'wave', actionAt: 0, online: true, lastSeen: Date.now(), ip, socketId: socket.id };
+      player = { id: stableId, name: cleanName, avatar: String(avatar || '😀'), character: validCharacter(character), answer: null, points: 0, action: 'wave', actionAt: 0, online: true, lastSeen: Date.now(), ip, socketId: socket.id };
       room.players.set(stableId, player);
     } else {
-      Object.assign(player, { name: cleanName, avatar: String(avatar || player.avatar), online: true, lastSeen: Date.now(), ip, socketId: socket.id });
+      Object.assign(player, { name: cleanName, avatar: String(avatar || player.avatar), character: validCharacter(character) || player.character, online: true, lastSeen: Date.now(), ip, socketId: socket.id });
     }
     socket.join(room.code); socketRooms.set(socket.id, room.code); socketPlayers.set(socket.id, stableId);
     callback?.({ ok: true, playerId: stableId, room: publicRoom(room) }); broadcast(room);
   });
+  socket.on('player:customize', ({ character }, callback) => { const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id)); if (!player?.online) return callback?.({ ok: false, error: 'No estás conectado a una sala.' }); const clean = validCharacter(character); if (!clean) return callback?.({ ok: false, error: 'La personalización no es válida.' }); player.character = clean; callback?.({ ok: true }); broadcast(room); });
   socket.on('player:heartbeat', () => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
     if (player) { player.lastSeen = Date.now(); if (!player.online) { player.online = true; broadcast(room); } }
