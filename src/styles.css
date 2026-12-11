@@ -846,3 +846,15 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 /* Layout fix: give the fighter select the full desktop stage */
 .game-main:has(.fighter-select-screen){width:min(1320px,calc(100% - 32px))}
 .player-card:has(.fighter-select-screen){display:block;height:auto;min-height:0;overflow:visible;justify-content:initial}
+
+
+/* Ajustes de la sala: biblioteca visible, estados verdes y acción principal roja */
+.game-shell:has(.lobby-card)>.topbar{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:20}
+.game-shell:has(.lobby-card) .library-top-button{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:38px;padding:9px 14px;color:#f1fbff;border:1px solid rgba(112,190,255,.48);background:linear-gradient(135deg,rgba(17,66,119,.92),rgba(7,29,67,.96));box-shadow:0 0 18px rgba(28,135,255,.16);font-size:10px;font-weight:900;letter-spacing:.08em}
+.game-shell .live-pill{color:#c9ffe0;border-color:rgba(63,255,145,.52);background:rgba(5,73,42,.28);box-shadow:0 0 15px rgba(32,255,125,.1)}
+.game-shell .live-pill i,.game-shell .waiting i{background:#35f58a!important;box-shadow:0 0 5px #35f58a,0 0 13px rgba(53,245,138,.9)!important}
+.game-shell .waiting{color:#c9ffe0}
+.game-shell .start-game-button{color:#fff!important;background:linear-gradient(110deg,#a90920 0%,#e01832 52%,#ff4053 100%)!important;border:1px solid rgba(255,151,163,.8)!important;box-shadow:0 0 22px rgba(235,20,52,.32),inset 0 1px rgba(255,255,255,.28)!important;font-weight:1000;letter-spacing:.16em}
+.game-shell .start-game-button:hover:not(:disabled){filter:brightness(1.14);box-shadow:0 0 30px rgba(255,35,65,.55)!important;transform:translateY(-1px)}
+.game-shell .start-game-button:disabled{opacity:.48;filter:saturate(.55)}
+@media(max-width:520px){.game-shell:has(.lobby-card)>.topbar{gap:7px;flex-wrap:wrap}.game-shell:has(.lobby-card) .library-top-button{font-size:8px;padding:8px 9px}.game-shell:has(.lobby-card) .topbar-right{gap:6px}}
