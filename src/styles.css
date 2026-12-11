@@ -973,3 +973,14 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   .fighter-body-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .fighter-select-screen{padding-left:9px!important;padding-right:9px!important}
 }
+
+
+/* Ajuste de encastre del rostro sobre el cuerpo: más grande y ligeramente más abajo */
+.custom-character > .character-face{
+  left:30% !important;
+  top:11% !important;
+  width:40% !important;
+  height:30% !important;
+  object-fit:cover !important;
+  object-position:center 42% !important;
+}
