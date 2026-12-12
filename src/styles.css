@@ -1204,7 +1204,7 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 /* En ajuste de selfie se elimina el resto de la interfaz para dejar solo el encuadre y sus controles. */
 .phone-setup-screen.is-adjusting-photo .phone-setup-progress,
 .phone-setup-screen.is-adjusting-photo .phone-setup-heading{display:none!important}
-.phone-default-face-preview{width:55%!important;height:85%!important}
+.phone-default-face-preview{width:55%!important;height:91%!important}
 @media(max-width:820px){
  .phone-setup-screen.is-adjusting-photo{padding-top:4px!important}
  .phone-adjust-photo-stage{margin-top:-4px!important}
