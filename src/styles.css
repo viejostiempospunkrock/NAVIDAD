@@ -1330,3 +1330,42 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   -webkit-clip-path: none !important;
   transform-origin: center !important;
 }
+
+
+/* Presentador: avatar, nombre y estado agrupados y centrados. */
+.participant-grid-dynamic .participant-slot.occupied{
+  justify-content:center!important;
+  gap:3px!important;
+}
+.participant-grid-dynamic .participant-slot.occupied .participant-body{
+  flex:0 1 auto!important;
+  height:clamp(125px,30vh,245px)!important;
+  min-height:0!important;
+  width:100%!important;
+  margin:0 0 2px!important;
+}
+.participant-grid-dynamic .participant-slot.occupied>b{
+  display:block!important;
+  flex:none!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  line-height:1.15!important;
+}
+.participant-grid-dynamic .participant-slot.occupied>small{
+  display:block!important;
+  flex:none!important;
+  margin:1px 0 0!important;
+  padding:0!important;
+  color:#43ef91!important;
+  text-align:center!important;
+  line-height:1.1!important;
+  font-weight:800!important;
+  letter-spacing:.08em!important;
+}
+@media(max-width:760px){
+  .participant-grid-dynamic .participant-slot.occupied .participant-body{
+    height:clamp(105px,25vh,185px)!important;
+  }
+}
