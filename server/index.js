@@ -262,6 +262,13 @@ io.on('connection', socket => {
     socket.join(room.code); socketRooms.set(socket.id, room.code); socketPlayers.set(socket.id, stableId);
     callback?.({ ok: true, playerId: stableId, room: publicRoom(room) }); broadcast(room);
   });
+  socket.on('player:leave', (_payload, callback) => {
+    const code = socketRooms.get(socket.id), playerId = socketPlayers.get(socket.id), room = rooms.get(code);
+    if (room && playerId) { room.players.delete(playerId); broadcast(room); }
+    socketRooms.delete(socket.id); socketPlayers.delete(socket.id);
+    socket.leave(code);
+    callback?.({ ok: true });
+  });
   socket.on('player:customize', ({ character }, callback) => { const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id)); if (!player?.online) return callback?.({ ok: false, error: 'No estás conectado a una sala.' }); const clean = validCharacter(character); if (!clean) return callback?.({ ok: false, error: 'La personalización no es válida.' }); player.character = clean; callback?.({ ok: true }); broadcast(room); });
   socket.on('player:heartbeat', () => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
