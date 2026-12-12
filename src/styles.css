@@ -1423,3 +1423,12 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 @media(max-width:760px){
  .end-trivia-button{min-height:34px!important;padding:0 9px!important;font-size:9px!important;gap:4px!important}
 }
+
+
+/* Selector de cuerpo integrado en la vista principal del paso 2 móvil */
+.phone-character-preview-picker{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(8px,3vw,18px)!important;width:min(100%,430px)!important;}
+.phone-character-preview-picker>button{width:48px;height:54px;min-width:48px;flex:none;display:grid;place-items:center;border:1px solid rgba(93,211,255,.58);border-radius:13px;background:rgba(20,75,125,.68);color:#e7f8ff;box-shadow:0 0 14px rgba(45,177,255,.12);}
+.phone-character-preview-picker>button:active{transform:scale(.94);background:rgba(30,110,175,.85);}
+.phone-character-preview-picker .phone-preview-character{flex:0 1 auto!important;min-width:0!important;}
+@media(max-width:820px){.phone-character-preview-picker{width:100%!important;gap:clamp(5px,2vw,12px)!important}.phone-character-preview-picker>button{width:44px;height:48px;min-width:44px}.phone-character-preview-picker .phone-preview-character{width:min(189px,calc(100vw - 150px))!important;height:252px!important}}
+@media(max-width:420px){.phone-character-preview-picker{gap:4px!important}.phone-character-preview-picker>button{width:40px;height:44px;min-width:40px}.phone-character-preview-picker .phone-preview-character{width:calc(100vw - 132px)!important;height:225px!important}}
