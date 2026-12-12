@@ -1396,3 +1396,16 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   72%{opacity:1;transform:translate(-50%,-105%) scale(1)!important}
   100%{opacity:0;transform:translate(-50%,-145%) scale(.9)!important}
 }
+
+
+/* Botón del presentador para retirar a un participante desde su tarjeta. */
+.participant-grid-dynamic .participant-slot.occupied{position:relative!important}
+.participant-grid-dynamic .participant-kick-button{
+  position:absolute!important;top:6px!important;right:6px!important;z-index:12!important;
+  width:27px!important;height:27px!important;display:grid!important;place-items:center!important;
+  padding:0!important;border:1px solid rgba(255,105,105,.75)!important;border-radius:50%!important;
+  color:#fff!important;background:rgba(177,35,48,.94)!important;cursor:pointer!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.35)!important;transition:transform .15s,filter .15s!important;
+}
+.participant-grid-dynamic .participant-kick-button:hover{transform:scale(1.12)!important;filter:brightness(1.2)!important}
+.participant-grid-dynamic .participant-kick-button:focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
