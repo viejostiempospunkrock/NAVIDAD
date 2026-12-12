@@ -1210,3 +1210,7 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
  .phone-adjust-photo-stage{margin-top:-4px!important}
  .phone-setup-step .fighter-face-choice img{width:40px!important;height:42px!important}
 }
+
+/* Controles de pantalla completa y modo ventana */
+.window-mode-button:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.45)}
+.window-mode-button:not(:disabled):hover{border-color:rgba(231,200,120,.7);background:rgba(231,200,120,.12)}
