@@ -1409,3 +1409,17 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 }
 .participant-grid-dynamic .participant-kick-button:hover{transform:scale(1.12)!important;filter:brightness(1.2)!important}
 .participant-grid-dynamic .participant-kick-button:focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
+
+
+/* Acción permanente del presentador para abandonar una trivia y volver a la sala de espera. */
+.end-trivia-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  min-height:38px!important;padding:0 13px!important;border:1px solid rgba(255,111,111,.72)!important;
+  border-radius:10px!important;background:linear-gradient(135deg,#a92535,#741b2b)!important;
+  color:#fff!important;font-size:11px!important;font-weight:900!important;letter-spacing:.045em!important;
+  cursor:pointer!important;box-shadow:0 3px 12px rgba(120,18,35,.25)!important;
+}
+.end-trivia-button:hover{filter:brightness(1.14)!important;transform:translateY(-1px)!important}
+@media(max-width:760px){
+ .end-trivia-button{min-height:34px!important;padding:0 9px!important;font-size:9px!important;gap:4px!important}
+}
