@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, FileAudio, FileImage, Plus, Save, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileAudio, FileImage, Plus, Save, Trash2, Volume2 } from 'lucide-react';
 
 const blankQuestion = (trivia = 'Trivia general', questionNumber = 1, triviaImage = '') => ({
   id: crypto.randomUUID(), trivia, questionNumber, triviaImage,
