@@ -1113,3 +1113,53 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .participant-grid-dynamic .participant-slot small{font-size:clamp(8px,.75vw,11px)!important}
 .selection-music-toggle{flex:none}
 @media(max-width:760px){.participant-grid-dynamic{height:clamp(220px,48vh,480px)}.participant-grid-dynamic .participant-body .custom-character{width:min(24vw,120px)!important;height:min(32vw,160px)!important}}
+
+
+/* Ajustes móviles: controles accesibles y pantallas compactas */
+.player-top-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:8px}
+.player-leave-button{border:1px solid rgba(255,115,115,.55);background:rgba(130,25,35,.22);color:#ffd1d1;border-radius:9px;padding:9px 11px;font-size:9px;font-weight:900;letter-spacing:.06em;min-height:38px}
+.phone-setup-screen{padding:8px 10px 10px!important}
+.phone-setup-progress{margin-bottom:7px!important;gap:7px!important}
+.phone-setup-progress span{width:23px!important;height:23px!important;font-size:10px!important}
+.phone-setup-progress i{width:32px!important}
+.phone-setup-heading{margin:0 auto 7px!important}
+.phone-setup-heading h2{font-size:clamp(23px,6vw,32px)!important;margin:3px 0!important}
+.phone-setup-heading>small{font-size:8px!important}
+.phone-name-step{margin:8px auto 12px!important}
+.phone-name-step .fighter-field{gap:5px!important}
+.phone-name-step .name-input{min-height:44px!important}
+.phone-character-preview{height:150px!important;min-height:150px!important;margin:0 auto 4px!important}
+.phone-preview-character{width:150px!important;height:200px!important}
+.phone-body-carousel{margin:2px auto 4px!important;padding:3px!important}
+.phone-body-current img{width:72px!important;height:92px!important}
+.phone-camera-frame{width:min(100%,210px)!important;height:148px!important;aspect-ratio:auto!important;margin:0 auto 5px!important;border-radius:10px!important}
+.phone-face-guide,.phone-selfie-oval-preview{width:42%!important;height:70%!important;top:47%!important}
+.phone-camera-actions{gap:6px!important;margin:4px auto!important}
+.phone-camera-actions .portrait-button{min-height:34px!important;padding:7px 10px!important;font-size:9px!important}
+.phone-camera-message,.phone-setup-heading p{display:none!important}
+.phone-setup-step .fighter-picker-heading{margin:5px 0 4px!important}
+.phone-setup-step .fighter-face-picker{gap:4px!important;margin:3px auto 5px!important}
+.phone-setup-step .fighter-face-choice{height:55px!important;min-height:55px!important;padding:2px!important}
+.phone-setup-step .fighter-face-choice img{width:30px!important;height:32px!important}
+.phone-setup-step .fighter-face-choice small{font-size:7px!important}
+.phone-photo-adjust{width:100%!important;margin:5px auto!important;padding:6px!important;gap:5px!important}
+.phone-adjust-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.phone-adjust-arrows{display:flex;flex-direction:column;align-items:center;gap:2px}
+.phone-adjust-arrows>div{display:flex;gap:3px}
+.phone-adjust-arrows button,.phone-adjust-zoom button{width:35px;height:30px;min-height:30px;border:1px solid rgba(111,222,255,.55);border-radius:7px;background:rgba(17,76,125,.65);color:#effbff;font-size:18px;font-weight:900;line-height:1}
+.phone-adjust-zoom{display:flex;align-items:center;gap:7px}
+.phone-adjust-zoom strong{font-size:8px;color:#bdeeff;letter-spacing:.1em}
+.phone-photo-adjust .secondary-action{font-size:8px!important;min-height:30px!important;padding:5px 8px!important}
+.phone-final-preview{display:none!important}
+.phone-setup-navigation{position:sticky!important;bottom:0!important;margin:5px auto 0!important;padding:5px 0 max(5px,env(safe-area-inset-bottom))!important}
+.phone-setup-navigation button{min-height:40px!important}
+@media(max-width:520px){
+ .game-shell:has(.player-card){min-height:100svh!important;height:auto!important}
+ .game-main:has(.player-card){padding:4px 8px 8px!important;overflow:visible!important}
+ .player-card{padding:8px 9px!important;min-height:0!important}
+ .player-avatar-large{margin:4px auto!important}
+ .action-picker{gap:5px!important;margin:5px auto!important}
+ .action-picker button{min-height:42px!important;padding:6px!important}
+ .player-options{gap:7px!important}
+ .player-option{min-height:54px!important;padding:9px!important}
+}
