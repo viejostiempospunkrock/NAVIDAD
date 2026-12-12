@@ -1046,3 +1046,30 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 @media(max-width:380px){.phone-setup-screen{padding-left:10px!important;padding-right:10px!important}.phone-setup-step .fighter-body-choice{height:94px!important;min-height:94px!important}}
 /* Escala solicitada: cuerpo completo +40%; rostro +30% y 10% más abajo */
 .custom-character>.character-face{left:24%!important;top:21%!important;width:52%!important;height:39%!important;object-fit:cover!important;object-position:center 42%!important}
+
+
+/* Ajustes finales del creador de personajes móvil */
+.phone-body-carousel{display:flex;align-items:center;justify-content:center;gap:clamp(18px,7vw,42px);width:min(100%,430px);margin:10px auto 18px;padding:12px 8px;border:1px solid rgba(104,214,255,.24);border-radius:18px;background:rgba(5,18,42,.55)}
+.phone-body-carousel>button{width:54px;height:62px;flex:none;display:grid;place-items:center;border:1px solid rgba(93,211,255,.55);border-radius:14px;background:rgba(20,75,125,.6);color:#e7f8ff}
+.phone-body-current{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.phone-body-current img{width:112px;height:150px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(45,190,255,.22))}
+.phone-body-current strong{font-size:12px;letter-spacing:.14em;color:#d8f5ff}
+.phone-body-arrow-heading{margin-bottom:0!important}
+.phone-setup-step .fighter-body-picker{display:none!important}
+.phone-selfie-oval-preview{position:absolute;left:50%;top:43%;width:56%;height:56%;transform:translate(-50%,-50%);overflow:hidden;clip-path:ellipse(48% 49% at 50% 50%);border:2px solid rgba(151,239,255,.95);border-radius:50%;z-index:3;pointer-events:none}
+.phone-selfie-oval-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.phone-photo-adjust{width:min(100%,440px);margin:16px auto;padding:14px;border:1px solid rgba(92,207,255,.32);border-radius:16px;background:rgba(5,18,42,.72);display:flex;flex-direction:column;gap:12px}
+.phone-final-preview{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:260px;overflow:hidden}
+.phone-final-preview>span{font-size:10px;font-weight:800;letter-spacing:.15em;color:#9bdff5}
+.phone-final-preview .phone-preview-character{width:264.6px!important;height:352.8px!important;transform:scale(.78);transform-origin:top center;margin-bottom:-70px}
+.phone-photo-adjust label{display:flex;flex-direction:column;gap:7px;text-align:left;color:#c9e8f5;font-size:10px;font-weight:800;letter-spacing:.08em}
+.phone-photo-adjust input[type=range]{width:100%;accent-color:#43c9ff}
+.phone-photo-adjust .secondary-action{align-self:center}
+.phone-setup-navigation .phone-exit-setup{border-color:rgba(255,111,111,.55);color:#ffc1c1}
+/* La cabeza queda dentro de una ventana ovalada fija; la foto se mueve y escala sin deformar el óvalo. */
+.custom-character>.character-photo-window{position:absolute;left:24%;top:21%;width:52%;height:39%;overflow:hidden;clip-path:ellipse(48% 49% at 50% 50%);border-radius:50%;z-index:3}
+.custom-character>.character-photo-window .character-face{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;clip-path:none!important;transform-origin:center!important}
+/* Personaje completo 40% más grande en la sala y en el tutorial de creación. */
+.player-avatar-large .custom-character{transform:scale(1.4);transform-origin:center}
+.phone-preview-character{width:264.6px!important;height:352.8px!important}
+@media(max-width:760px){.phone-body-current img{width:100px;height:136px}.phone-final-preview{min-height:245px}.phone-final-preview .phone-preview-character{transform:scale(.7);margin-bottom:-105px}.player-avatar-large .custom-character{transform:scale(1.4)}}
