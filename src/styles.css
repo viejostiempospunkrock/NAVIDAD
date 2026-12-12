@@ -1299,3 +1299,34 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     height: 252px !important;
   }
 }
+
+
+/* Recorte real de la selfie sobre el cuerpo: óvalo cerrado y simétrico. */
+.custom-character > .character-photo-window {
+  position: absolute !important;
+  left: 27% !important;
+  top: 15% !important;
+  width: 46% !important;
+  height: 55% !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  clip-path: ellipse(50% 50% at 50% 50%) !important;
+  -webkit-clip-path: ellipse(50% 50% at 50% 50%) !important;
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 99.5%, transparent 100%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 99.5%, transparent 100%) !important;
+  z-index: 3 !important;
+}
+.custom-character > .character-photo-window > .character-face {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  transform-origin: center !important;
+}
