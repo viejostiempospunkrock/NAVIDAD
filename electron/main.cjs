@@ -8,6 +8,7 @@ ipcMain.on('navidad:close-app', () => app.quit());
 ipcMain.on('navidad:set-fullscreen', (_event, value) => {
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setFullScreen(Boolean(value));
 });
+ipcMain.handle('navidad:get-fullscreen', () => Boolean(mainWindow && !mainWindow.isDestroyed() && mainWindow.isFullScreen()));
 
 async function waitForServer(url, attempts = 40) {
   for (let i = 0; i < attempts; i += 1) {
