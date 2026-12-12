@@ -1369,3 +1369,30 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     height:clamp(105px,25vh,185px)!important;
   }
 }
+
+
+/* Las reacciones nacen sobre el avatar del jugador que las envió. */
+.participant-grid-dynamic .participant-slot .participant-body{
+  position:relative!important;
+  overflow:visible!important;
+}
+.participant-grid-dynamic .participant-slot .action-float{
+  position:absolute!important;
+  left:50%!important;
+  top:4%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:8!important;
+  font-size:clamp(28px,3.8vw,48px)!important;
+  line-height:1!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))!important;
+  animation:reaction-from-avatar 1.8s cubic-bezier(.15,.7,.2,1) both!important;
+}
+@keyframes reaction-from-avatar{
+  0%{opacity:0;transform:translate(-50%,15%) scale(.45)!important}
+  18%{opacity:1;transform:translate(-50%,-65%) scale(1.18)!important}
+  72%{opacity:1;transform:translate(-50%,-105%) scale(1)!important}
+  100%{opacity:0;transform:translate(-50%,-145%) scale(.9)!important}
+}
