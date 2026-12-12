@@ -5,6 +5,9 @@ const fs = require('node:fs');
 
 let mainWindow;
 ipcMain.on('navidad:close-app', () => app.quit());
+ipcMain.on('navidad:set-fullscreen', (_event, value) => {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setFullScreen(Boolean(value));
+});
 
 async function waitForServer(url, attempts = 40) {
   for (let i = 0; i < attempts; i += 1) {
@@ -46,7 +49,10 @@ app.whenReady().then(async () => {
         sandbox: true
       }
     });
+    mainWindow.on('enter-full-screen', () => mainWindow?.webContents.send('navidad:fullscreen-change', true));
+    mainWindow.on('leave-full-screen', () => mainWindow?.webContents.send('navidad:fullscreen-change', false));
     await mainWindow.loadURL('http://127.0.0.1:3001');
+    mainWindow.webContents.send('navidad:fullscreen-change', mainWindow.isFullScreen());
     mainWindow.on('closed', () => { mainWindow = null; });
   } catch (error) {
     dialog.showErrorBox('No se pudo iniciar NAVIDAD', error.message || String(error));
