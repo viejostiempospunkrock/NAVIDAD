@@ -6,10 +6,10 @@ import { ArrowRight, Check, Clock3, Crown, Gamepad2, Maximize, Minimize, Setting
 
 const AVATARS=['😀','😎','🤠','🥳','🦊','🐼','🐸','🦄','👑','🎅','👩🏻','🧔🏻','🐯','🐵','🐨','🦁','🐧','🐙','🐻','🐰'];
 const CHARACTER_BODIES=["BOSTERO","COCINA","DARK","ENFERMERA","GALLINA","GOKU","HIPPIE","MAESTRA","MUJER","ROCK","ROSADA","SCORPION"];
-const CHARACTER_FACES=["ALFA","BETA","GAMA","OMEGA"];
+const CHARACTER_FACES=["ALFA","BETA","GAMA","OMEGA","DELTA"];
 function Character({character,fallback='😀',className=''}) {
  if (!character?.body) return <span className={className}>{fallback}</span>;
- return <span className={'custom-character '+className}><img className="character-body" src={'/personajes/'+character.body+'.png'} alt=""/>{character.photo ? <img className="character-face" src={character.photo} alt=""/> : character.face ? <img className="character-face" src={'/personajes/'+character.face+'.png'} alt=""/> : null}</span>;
+ return <span className={'custom-character '+className}><img className="character-body" src={'/personajes/'+character.body+'.png'} alt=""/>{character.photo ? <img className="character-face" src={character.photo} alt=""/> : character.face==='DELTA' ? <span className="character-face character-face-emoji">🙂</span> : character.face ? <img className="character-face" src={'/personajes/'+character.face+'.png'} alt=""/> : null}</span>;
 }
 async function preparePortrait(file) {
  if (!file || !file.type.startsWith('image/')) throw new Error('Elegí una imagen válida.');
@@ -125,7 +125,7 @@ export default function App(){
     <label className="fighter-field"><span>NOMBRE DE JUGADOR</span><input className="name-input" value={name} onChange={e=>setName(e.target.value)} placeholder="TU NOMBRE"/></label>
    </div>
    <div className="fighter-picker-heading"><span>CUERPO</span><small>{character.body||'—'}</small></div>
-   <div className="body-picker fighter-body-picker">{CHARACTER_BODIES.map((id,i)=><button type="button" key={id} aria-label={'Elegir '+id} className={'body-choice fighter-body-choice '+(character.body===id?'selected':'')} onClick={()=>{setCharacter(v=>({...v,body:id}));tone(520+i*34,.09);}}><img src={'/personajes/'+id+'.png'} alt={id}/><small>{id}</small></button>)}</div>
+   <div className="body-picker fighter-body-picker">{CHARACTER_BODIES.map((id,i)=><button type="button" key={id} aria-label={'Elegir '+id} className={'body-choice fighter-body-choice '+(character.body===id?'selected':'')} onClick={()=>{setCharacter(v=>({...v,body:id}));tone(520+i*34,.09);}}>{id==='DELTA'?<span className="face-emoji">🙂</span>:<img src={'/personajes/'+id+'.png'} alt={id}/>}<small>{id}</small></button>)}</div>
    <div className="fighter-picker-heading face-heading"><span>ROSTRO</span><small>{character.photo?'PERSONALIZADO':character.face||'—'}</small></div>
    <div className="face-picker fighter-face-picker">{CHARACTER_FACES.map((id,i)=><button type="button" key={id} className={'face-choice fighter-face-choice '+(character.face===id&&!character.photo?'selected':'')} onClick={()=>{setCharacter(v=>({...v,face:id,photo:null}));tone(680+i*55,.1);}}><img src={'/personajes/'+id+'.png'} alt={id}/><small>{id}</small></button>)}</div>
    <div className="fighter-photo-row"><span>O PERSONALIZÁ CON TU FOTO</span><div className="portrait-actions"><label className="portrait-button">CÁMARA<input type="file" accept="image/*" capture="user" onChange={async e=>{try{setPortraitError('');const photo=await preparePortrait(e.target.files?.[0]);setCharacter(v=>({...v,photo}));}catch(err){setPortraitError(err.message||'No se pudo usar la foto.');}}}/></label><label className="portrait-button">GALERÍA<input type="file" accept="image/*" onChange={async e=>{try{setPortraitError('');const photo=await preparePortrait(e.target.files?.[0]);setCharacter(v=>({...v,photo}));}catch(err){setPortraitError(err.message||'No se pudo usar la foto.');}}}/></label>{character.photo&&<button type="button" className="portrait-button" onClick={()=>setCharacter(v=>({...v,photo:null}))}>ROSTRO ORIGINAL</button>}</div></div>
