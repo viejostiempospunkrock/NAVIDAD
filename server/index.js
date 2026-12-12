@@ -262,6 +262,24 @@ io.on('connection', socket => {
     socket.join(room.code); socketRooms.set(socket.id, room.code); socketPlayers.set(socket.id, stableId);
     callback?.({ ok: true, playerId: stableId, room: publicRoom(room) }); broadcast(room);
   });
+  socket.on('host:kick-player', ({ playerId }, callback) => {
+    const code = socketRooms.get(socket.id), room = rooms.get(code);
+    if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede quitar participantes.' });
+    if (room.stage !== 'welcome') return callback?.({ ok: false, error: 'Solo se pueden quitar participantes desde la pantalla de selección.' });
+    const id = String(playerId || '');
+    const player = room.players.get(id);
+    if (!player) return callback?.({ ok: false, error: 'Ese participante ya no está en la sala.' });
+    room.players.delete(id);
+    const playerSocket = player.socketId && io.sockets.sockets.get(player.socketId);
+    if (playerSocket) {
+      playerSocket.emit('player:kicked');
+      socketRooms.delete(playerSocket.id);
+      socketPlayers.delete(playerSocket.id);
+      playerSocket.leave(room.code);
+    }
+    callback?.({ ok: true });
+    broadcast(room);
+  });
   socket.on('player:leave', (_payload, callback) => {
     const code = socketRooms.get(socket.id), playerId = socketPlayers.get(socket.id), room = rooms.get(code);
     if (room && playerId) { room.players.delete(playerId); broadcast(room); }
