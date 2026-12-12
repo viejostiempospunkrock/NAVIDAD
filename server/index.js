@@ -58,7 +58,10 @@ function validCharacter(value) {
  const body = bodies.has(value.body) ? value.body : null;
  const face = faces.has(value.face) ? value.face : null;
  const photo = typeof value.photo === 'string' && /^data:image\/(jpeg|webp|png);base64,/i.test(value.photo) && value.photo.length <= 220000 ? value.photo : null;
- return body ? { body, face: photo ? null : (face || 'ALFA'), photo } : null;
+ const photoX = Number.isFinite(Number(value.photoX)) ? Math.max(-45,Math.min(45,Number(value.photoX))) : 0;
+ const photoY = Number.isFinite(Number(value.photoY)) ? Math.max(-45,Math.min(45,Number(value.photoY))) : 0;
+ const photoScale = Number.isFinite(Number(value.photoScale)) ? Math.max(.75,Math.min(2.2,Number(value.photoScale))) : 1;
+ return body ? { body, face: photo ? null : (face || 'ALFA'), photo, photoX, photoY, photoScale } : null;
 }
 function readQuestions() {
   try { return JSON.parse(fs.readFileSync(questionsFile, 'utf8')); }
@@ -234,8 +237,10 @@ io.on('connection', socket => {
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
   socket.on('player:join', ({ code, name, avatar, character, deviceId }, callback) => {
-    const room = rooms.get(String(code || '').toUpperCase());
-    if (!room) return callback?.({ ok: false, error: 'No encontramos esa sala. Revisá el código o el QR.' });
+    const requestedCode = String(code || '').toUpperCase();
+    const openRooms = [...rooms.values()].filter(item => item.stage === 'welcome');
+    const room = rooms.get(requestedCode) || (!requestedCode && openRooms.length === 1 ? openRooms[0] : null);
+    if (!room) return callback?.({ ok: false, error: requestedCode ? 'No encontramos esa sala. Volvé a escanear el QR del presentador.' : 'No se pudo identificar una única sala. Escaneá el QR del presentador para ingresar.' });
     const cleanName = String(name || '').trim().slice(0, 24);
     const stableId = String(deviceId || '').trim().slice(0, 100);
     if (!cleanName || !stableId) return callback?.({ ok: false, error: 'Falta el nombre o la identificación del dispositivo.' });
