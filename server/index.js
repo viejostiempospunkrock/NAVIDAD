@@ -57,7 +57,7 @@ function validCharacter(value) {
  const faces = new Set(["ALFA","BETA","GAMA","OMEGA"]);
  const body = bodies.has(value.body) ? value.body : null;
  const face = faces.has(value.face) ? value.face : null;
- const photo = typeof value.photo === 'string' && /^data:image\/(jpeg|webp|png);base64,/i.test(value.photo) && value.photo.length <= 220000 ? value.photo : null;
+ const photo = typeof value.photo === 'string' && /^data:image\/(jpeg|webp|png);base64,/i.test(value.photo) && value.photo.length <= 450000 ? value.photo : null;
  const photoX = Number.isFinite(Number(value.photoX)) ? Math.max(-45,Math.min(45,Number(value.photoX))) : 0;
  const photoY = Number.isFinite(Number(value.photoY)) ? Math.max(-45,Math.min(45,Number(value.photoY))) : 0;
  const photoScale = Number.isFinite(Number(value.photoScale)) ? Math.max(.75,Math.min(2.2,Number(value.photoScale))) : 1;
