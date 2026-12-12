@@ -407,8 +407,13 @@ io.on('connection', socket => {
     }
     if (patch?.stage === 'question') { room.tieBreakOrder = []; for (const player of room.players.values()) player.answer = null; }
     if (patch?.stage === 'welcome' && patch?.questionNumber === 1) {
-      clearDuelTimers(room); room.duel=null; room.duelResult=null; room.duelUsed=false;
-      room.scoredQuestionNumber = 0; room.tieBreakOrder = [];
+      clearDuelTimers(room);
+      if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer);
+      room.categoryState = null;
+      room.duel=null; room.duelResult=null; room.duelUsed=false;
+      room.tieBreaker=null; room.tieBreakResult=null; room.tieBreakOrder=[];
+      room.question=null; room.revealedCount=0; room.secondsLeft=room.secondsSetting;
+      room.scoredQuestionNumber = 0;
       for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
