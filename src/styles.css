@@ -1432,3 +1432,114 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .phone-character-preview-picker .phone-preview-character{flex:0 1 auto!important;min-width:0!important;}
 @media(max-width:820px){.phone-character-preview-picker{width:100%!important;gap:clamp(5px,2vw,12px)!important}.phone-character-preview-picker>button{width:44px;height:48px;min-width:44px}.phone-character-preview-picker .phone-preview-character{width:min(189px,calc(100vw - 150px))!important;height:252px!important}}
 @media(max-width:420px){.phone-character-preview-picker{gap:4px!important}.phone-character-preview-picker>button{width:40px;height:44px;min-width:40px}.phone-character-preview-picker .phone-preview-character{width:calc(100vw - 132px)!important;height:225px!important}}
+
+
+/* Corrección definitiva del recorte ovalado de selfies en móvil y presentador. */
+.custom-character > .character-photo-window {
+  position: absolute !important;
+  left: 27% !important;
+  top: 15% !important;
+  width: 46% !important;
+  height: 55% !important;
+  display: block !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  clip-path: ellipse(49.5% 49.5% at 50% 50%) !important;
+  -webkit-clip-path: ellipse(49.5% 49.5% at 50% 50%) !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  isolation: isolate !important;
+  z-index: 3 !important;
+}
+.custom-character > .character-photo-window > .character-face {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  transform-origin: center center !important;
+}
+
+/* Vista final del personaje: crecer el dibujo 20% sin agrandar su marco. */
+.phone-character-final-stage {
+  overflow: visible !important;
+}
+.phone-character-final-stage .phone-preview-character {
+  transform: scale(1.2) !important;
+  transform-origin: center center !important;
+}
+
+/* Panel del presentador: avatar, nombre y conectado en una sola columna compacta. */
+.participant-grid-dynamic .participant-slot.occupied {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 2px !important;
+  padding: 7px 5px 8px !important;
+  overflow: hidden !important;
+}
+.participant-grid-dynamic .participant-slot.occupied .participant-body {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: clamp(100px, 25vh, 205px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.participant-grid-dynamic .participant-slot.occupied .participant-body .custom-character {
+  width: min(18vw, 170px) !important;
+  height: min(24vw, 220px) !important;
+  max-width: 92% !important;
+  max-height: 100% !important;
+  transform: scale(1.2) !important;
+  transform-origin: center bottom !important;
+}
+.participant-grid-dynamic .participant-slot.occupied > b {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 96% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  line-height: 1.05 !important;
+  overflow-wrap: anywhere !important;
+}
+.participant-grid-dynamic .participant-slot.occupied > small {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 1px 0 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  color: #43ef91 !important;
+  font-size: clamp(8px, .75vw, 11px) !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  line-height: 1 !important;
+}
+@media (max-width: 760px) {
+  .participant-grid-dynamic .participant-slot.occupied .participant-body {
+    height: clamp(92px, 23vh, 155px) !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied .participant-body .custom-character {
+    width: min(24vw, 120px) !important;
+    height: min(32vw, 160px) !important;
+  }
+}
