@@ -238,8 +238,8 @@ io.on('connection', socket => {
   });
   socket.on('player:join', ({ code, name, avatar, character, deviceId }, callback) => {
     const requestedCode = String(code || '').toUpperCase();
-    const openRooms = [...rooms.values()].filter(item => item.stage === 'welcome');
-    const room = rooms.get(requestedCode) || (!requestedCode && openRooms.length === 1 ? openRooms[0] : null);
+    const activeRooms = [...rooms.values()];
+    const room = rooms.get(requestedCode) || (!requestedCode && activeRooms.length === 1 ? activeRooms[0] : null);
     if (!room) return callback?.({ ok: false, error: requestedCode ? 'No encontramos esa sala. Volvé a escanear el QR del presentador.' : 'No se pudo identificar una única sala. Escaneá el QR del presentador para ingresar.' });
     const cleanName = String(name || '').trim().slice(0, 24);
     const stableId = String(deviceId || '').trim().slice(0, 100);
