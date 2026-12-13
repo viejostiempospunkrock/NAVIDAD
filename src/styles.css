@@ -1652,3 +1652,98 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   .category-announcement-player h2 { font-size: clamp(38px, 10vw, 58px); }
   .category-start-button { width: 100%; min-width: 0; }
 }
+
+
+/* Podio ilustrado: personajes protagonistas y escalones visibles por posición. */
+.score-card .score-podium,
+.final-card .score-podium {
+  align-items: flex-end;
+  gap: clamp(8px, 2vw, 22px);
+  min-height: clamp(260px, 39vh, 390px);
+  padding: 20px 12px 0;
+  overflow: visible;
+}
+.score-podium-place {
+  position: relative;
+  isolation: isolate;
+  width: min(29%, 230px);
+  height: auto;
+  min-height: 245px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 10px 9px 16px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(180deg,rgba(255,255,255,.12),rgba(10,20,38,.92));
+  box-shadow: 0 12px 28px rgba(0,0,0,.28);
+}
+.score-podium-place::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -3px;
+  right: -3px;
+  bottom: -42px;
+  height: 42px;
+  border: 2px solid rgba(255,255,255,.22);
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg,#52657d,#26364d);
+  box-shadow: inset 0 5px 10px rgba(255,255,255,.12),0 8px 16px rgba(0,0,0,.3);
+}
+.score-place-1::after { height: 82px; bottom: -82px; background: linear-gradient(180deg,#d7ad45,#78521c); border-color:#f8d879; }
+.score-place-2::after { height: 62px; bottom: -62px; background: linear-gradient(180deg,#aebdca,#566879); border-color:#dce8f1; }
+.score-place-3::after { height: 46px; bottom: -46px; background: linear-gradient(180deg,#b77b4b,#704326); border-color:#e5ad78; }
+.score-podium-place > span { font-size: clamp(24px,3vw,38px); }
+.score-podium-place > b {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:clamp(105px,17vh,165px);
+  font-size:clamp(65px,10vh,105px);
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));
+}
+.score-podium-place > b .custom-character {
+  width:clamp(88px,10vw,130px);
+  height:clamp(115px,14vh,175px);
+}
+.score-podium-place > strong {
+  display:block;
+  width:100%;
+  padding:9px 6px;
+  border:1px solid rgba(255,224,153,.5);
+  border-radius:6px;
+  background:linear-gradient(90deg,rgba(121,79,25,.9),rgba(180,132,48,.85),rgba(121,79,25,.9));
+  color:#fff8e5;
+  font-size:clamp(12px,1.25vw,17px);
+  line-height:1.15;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.score-podium-place > small { font-size:clamp(11px,1vw,14px); }
+.score-podium-place > em { font-size:clamp(25px,3vw,38px); }
+.score-place-1 { min-height:295px; border-color:#f4d477; }
+.score-place-2 { min-height:265px; }
+.score-place-3 { min-height:245px; }
+.final-card { overflow-y:auto; }
+.final-podium { margin-bottom:clamp(55px,9vh,90px); }
+.final-leaderboard { width:min(720px,100%); margin:10px auto 18px; }
+@media(max-width:760px) {
+  .score-card .score-podium,.final-card .score-podium {
+    gap:6px;
+    min-height:245px;
+    padding:12px 2px 0;
+  }
+  .score-podium-place { width:32%; min-height:205px; padding:7px 4px 12px; gap:6px; }
+  .score-place-1 { min-height:245px; }
+  .score-place-2 { min-height:220px; }
+  .score-place-3 { min-height:205px; }
+  .score-podium-place > b { min-height:95px; }
+  .score-podium-place > b .custom-character { width:66px; height:90px; }
+  .score-podium-place > strong { font-size:10px; padding:7px 3px; }
+  .score-podium-place::after { bottom:-32px; height:32px; }
+  .score-place-1::after { bottom:-62px; height:62px; }
+  .score-place-2::after { bottom:-46px; height:46px; }
+  .score-place-3::after { bottom:-34px; height:34px; }
+  .final-podium { margin-bottom:58px; }
+}
