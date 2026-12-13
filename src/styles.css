@@ -1543,3 +1543,43 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     height: min(32vw, 160px) !important;
   }
 }
+
+
+/* Presentación destacada: participante que debe elegir la trivia. */
+.category-stage .chooser-player-display {
+  gap: 7px;
+  margin: 4px auto 8px;
+}
+.category-stage .chooser-player-display > span {
+  font-size: clamp(96px, 15vh, 158px);
+}
+.category-stage .chooser-player-display .custom-character {
+  width: 81px;
+  height: 105px;
+}
+.category-stage .chooser-turn-label {
+  margin: 0;
+  color: #ffe6a0;
+  font-size: clamp(18px, 2.1vw, 27px);
+  line-height: 1.1;
+  font-weight: 1000;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 12px rgba(244,198,90,.28);
+}
+.category-stage .chooser-player-display h2 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.02;
+  font-weight: 1000;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+@media(max-width:760px) {
+  .category-stage .chooser-player-display > span { font-size: 98px; }
+  .category-stage .chooser-player-display .custom-character {
+    width: 81px;
+    height: 105px;
+  }
+  .category-stage .chooser-turn-label { font-size: clamp(16px, 4.5vw, 21px); }
+  .category-stage .chooser-player-display h2 { font-size: clamp(34px, 9vw, 48px); }
+}
