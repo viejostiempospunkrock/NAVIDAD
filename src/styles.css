@@ -1794,3 +1794,23 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     height: 132px;
   }
 }
+
+
+/* Paso 3: mismo carrusel, marco, tamaño y flechas que el selector de cuerpo. */
+.phone-face-preview-frame {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+}
+.phone-face-preview-frame > img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
