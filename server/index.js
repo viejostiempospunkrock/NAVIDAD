@@ -56,12 +56,8 @@ function validCharacter(value) {
  const bodies = new Set(["BOSTERO","COCINA","DARK","ENFERMERA","GALLINA","GOKU","HIPPIE","MAESTRA","MUJER","ROCK","ROSADA","SCORPION"]);
  const faces = new Set(["ALFA","BETA","GAMA","OMEGA"]);
  const body = bodies.has(value.body) ? value.body : null;
- const face = faces.has(value.face) ? value.face : null;
- const photo = typeof value.photo === 'string' && /^data:image\/(jpeg|webp|png);base64,/i.test(value.photo) && value.photo.length <= 450000 ? value.photo : null;
- const photoX = Number.isFinite(Number(value.photoX)) ? Math.max(-45,Math.min(45,Number(value.photoX))) : 0;
- const photoY = Number.isFinite(Number(value.photoY)) ? Math.max(-45,Math.min(45,Number(value.photoY))) : 0;
- const photoScale = Number.isFinite(Number(value.photoScale)) ? Math.max(.75,Math.min(2.2,Number(value.photoScale))) : 1;
- return body ? { body, face: photo ? null : (face || 'ALFA'), photo, photoX, photoY, photoScale } : null;
+ const face = faces.has(value.face) ? value.face : 'ALFA';
+ return body ? { body, face } : null;
 }
 function readQuestions() {
   try { return JSON.parse(fs.readFileSync(questionsFile, 'utf8')); }
