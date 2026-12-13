@@ -1814,3 +1814,13 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   object-fit: contain !important;
   object-position: center !important;
 }
+
+
+/* Paso 3: el carrusel ocupa el espacio principal; selfie y galería quedan debajo. */
+.phone-face-carousel-stage {
+  width: min(100%, 390px);
+  margin: 0 auto 6px;
+}
+.phone-face-carousel-stage .phone-character-preview-picker {
+  margin: 0 auto !important;
+}
