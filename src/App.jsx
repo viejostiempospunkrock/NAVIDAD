@@ -37,7 +37,7 @@ export default function App(){
  const [qrData,setQrData]=useState(''),[notice,setNotice]=useState(''),[joinError,setJoinError]=useState('');
  const [transition,setTransition]=useState(false),[full,setFull]=useState(false),[categorySpinFinished,setCategorySpinFinished]=useState(false),[votedCategory,setVotedCategory]=useState(''),[tieChoiceLocal,setTieChoiceLocal]=useState(''),[selectionMusicMuted,setSelectionMusicMuted]=useState(false);
  const socket=useRef(null),timer=useRef(null),revealTimer=useRef(null),audio=useRef(null),revealAudio=useRef(null),triviaMusicAudio=useRef(null),selectionMusicAudio=useRef(null);
- const isHost=mode==='host',players=room?.players||[]; const occupiedPlayers=players.filter(p=>p.online); const participantColumns=Math.max(1,Math.ceil(Math.sqrt(occupiedPlayers.length))); const participantRows=Math.max(1,Math.ceil(occupiedPlayers.length/participantColumns));
+ const isHost=mode==='host',players=room?.players||[]; const occupiedPlayers=players.filter(p=>p.online); const participantCount=occupiedPlayers.length; const participantColumns=participantCount<=1?1:participantCount===2?2:participantCount===3?3:Math.ceil(Math.sqrt(participantCount)); const participantRows=Math.max(1,Math.ceil(participantCount/participantColumns));
  const tieBreakOrder=room?.tieBreakOrder||[];
  const sorted=[...players].sort((a,b)=>{const score=(b.points||0)-(a.points||0);if(score)return score;const ai=tieBreakOrder.indexOf(a.id),bi=tieBreakOrder.indexOf(b.id);return ai<0||bi<0?0:ai-bi;});
  const firstTieScore=sorted.find(p=>{const group=sorted.filter(q=>(q.points||0)===(p.points||0));return group.length>1&&!group.every(q=>tieBreakOrder.includes(q.id));})?.points;
