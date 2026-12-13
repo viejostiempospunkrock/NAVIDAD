@@ -1747,3 +1747,22 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   .score-place-3::after { bottom:-34px; height:34px; }
   .final-podium { margin-bottom:58px; }
 }
+
+
+/* Aumentar 30% el personaje en la pantalla del presentador: LE TOCA ELEGIR A. */
+.category-stage .chooser-player-display > span {
+  font-size: clamp(125px, 19.5vh, 205px) !important;
+}
+.category-stage .chooser-player-display .custom-character {
+  width: 105px !important;
+  height: 137px !important;
+}
+@media(max-width:760px) {
+  .category-stage .chooser-player-display > span {
+    font-size: 127px !important;
+  }
+  .category-stage .chooser-player-display .custom-character {
+    width: 105px !important;
+    height: 137px !important;
+  }
+}
