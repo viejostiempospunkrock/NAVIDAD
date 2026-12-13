@@ -1759,3 +1759,60 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     transform: none !important;
   }
 }
+
+
+/* Campeonato: podio superior separado y tabla del resto debajo, centrados en el panel. */
+.score-card .championship-rankings{
+  width:min(100%,980px);
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:clamp(24px,4vh,42px);
+  padding:clamp(12px,2vh,24px) 0;
+}
+.score-card .championship-rankings .score-podium{
+  flex:0 0 auto;
+  width:100%;
+  min-height:clamp(210px,31vh,320px);
+  margin:0 auto;
+}
+.score-card .championship-lower-section{
+  width:min(100%,820px);
+  margin:0 auto;
+  padding-top:16px;
+  border-top:1px solid rgba(112,229,255,.2);
+}
+.championship-section-label{
+  margin:0 0 10px;
+  color:#8dbbd8;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.2em;
+  text-align:center;
+}
+.score-card .championship-lower-section .leaderboard{
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 12px;
+}
+.tie-player-done{border-color:rgba(78,220,151,.5);background:rgba(22,110,77,.18)}
+.tie-player-done small{color:#8cf0b8!important}
+.tie-player-pending{border-color:rgba(230,177,95,.32)}
+.tie-player small{max-width:180px;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.phone-final-actions{
+  width:min(100%,390px);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:4px auto;
+}
+.phone-final-actions button{width:100%;min-height:42px}
+@media(max-width:800px){
+  .score-card .championship-rankings{gap:16px;padding:6px 0}
+  .score-card .championship-rankings .score-podium{min-height:180px;max-height:none}
+  .score-card .championship-lower-section .leaderboard{grid-template-columns:1fr}
+  .phone-final-actions{gap:6px}
+}
