@@ -1654,3 +1654,108 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .phone-face-carousel-stage .phone-character-preview-picker {
   margin: 0 auto !important;
 }
+
+/* Sala del presentador: los personajes ocupan todo el espacio útil y se adaptan
+   al tamaño real de cada tarjeta, con prioridad a 1280x720 sin scroll. */
+@media (min-width: 761px) {
+  .game-shell {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .game-shell .topbar {
+    height: 62px !important;
+    flex-basis: 62px !important;
+  }
+  .game-main {
+    height: calc(100dvh - 112px) !important;
+    min-height: 0 !important;
+    margin: 8px auto 6px !important;
+    overflow: hidden !important;
+  }
+  .game-shell .footer {
+    height: 36px !important;
+    flex-basis: 36px !important;
+  }
+  .game-main > .stage-card.lobby-card {
+    min-height: 0 !important;
+    overflow: hidden !important;
+    gap: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .lobby-card .lobby-toolbar {
+    flex: 0 0 auto !important;
+  }
+  .participant-grid-dynamic {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+    gap: clamp(5px, .8vw, 12px) !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied {
+    container-type: size;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: clamp(5px, .7vw, 12px) !important;
+    gap: 2px !important;
+    justify-content: stretch !important;
+    overflow: hidden !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied .participant-body {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied .participant-body > .custom-character {
+    display: block !important;
+    width: auto !important;
+    height: min(88cqh, 78cqw) !important;
+    max-width: 88cqw !important;
+    max-height: 100% !important;
+    aspect-ratio: 58 / 76 !important;
+    transform: none !important;
+    transform-origin: center center !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied > b {
+    flex: 0 0 auto !important;
+    max-width: 96% !important;
+    font-size: clamp(10px, 1.05vw, 17px) !important;
+    line-height: 1.05 !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied > small {
+    flex: 0 0 auto !important;
+    font-size: clamp(8px, .72vw, 12px) !important;
+    line-height: 1 !important;
+  }
+}
+@media (max-width: 760px) {
+  .participant-grid-dynamic {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied .participant-body {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied .participant-body > .custom-character {
+    width: auto !important;
+    height: min(72cqh, 72cqw) !important;
+    max-width: 88cqw !important;
+    max-height: 100% !important;
+    aspect-ratio: 58 / 76 !important;
+    transform: none !important;
+  }
+}
