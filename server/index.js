@@ -431,15 +431,30 @@ io.on('connection', socket => {
   socket.on('host:resolve-tiebreaker', (_payload, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), tie = room?.tieBreaker;
     if (!room || room.hostId !== socket.id || room.stage !== 'tiebreaker' || !tie) return callback?.({ ok: false, error: 'No hay desempate activo.' });
-    if (tie.playerIds.some(id => !tie.choices[id])) return callback?.({ ok: false, error: 'Faltan participantes por elegir.' });
-    const unique = [...new Set(tie.playerIds.map(id => tie.choices[id]))];
-    if (unique.length === 1 || unique.length === 3) {
-      tie.round++; tie.choices = {}; tie.message = unique.length === 1 ? 'Todos eligieron lo mismo. ¡Otra ronda!' : 'Salieron las tres opciones. ¡Otra ronda!';
+    const submittedIds = tie.playerIds.filter(id => Object.hasOwn(tie.choices, id));
+    const missedIds = tie.playerIds.filter(id => !Object.hasOwn(tie.choices, id));
+    const unique = [...new Set(submittedIds.map(id => tie.choices[id]))];
+    if (!submittedIds.length) {
+      tie.round++; tie.choices = {}; tie.message = 'Nadie votó. ¡Se repite la ronda!';
+    } else if (unique.length === 1 && submittedIds.length === 1 && tie.playerIds.length > 1) {
+      const winnerId = submittedIds[0];
+      if (missedIds.length) tie.eliminatedGroups.unshift(missedIds);
+      room.tieBreakOrder = [winnerId, ...tie.eliminatedGroups.flat()];
+      room.tieBreakResult = { winnerId, playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
+      room.stage = 'tiebreaker-result'; room.tieBreaker = null;
+    } else if (unique.length === 1 || unique.length === 3) {
+      if (missedIds.length) {
+        tie.eliminatedGroups.unshift(missedIds);
+        tie.playerIds = submittedIds;
+      }
+      tie.round++; tie.choices = {};
+      tie.message = unique.length === 1 ? 'Todos los que votaron eligieron lo mismo. ¡Otra ronda!' : 'Salieron las tres opciones. ¡Otra ronda!';
     } else {
       const beats = { piedra: 'tijera', tijera: 'papel', papel: 'piedra' };
       const winning = beats[unique[0]] === unique[1] ? unique[0] : unique[1];
-      const winners = tie.playerIds.filter(id => tie.choices[id] === winning);
-      tie.eliminatedGroups.unshift(tie.playerIds.filter(id => tie.choices[id] !== winning));
+      const winners = submittedIds.filter(id => tie.choices[id] === winning);
+      const eliminated = [...missedIds, ...submittedIds.filter(id => tie.choices[id] !== winning)];
+      if (eliminated.length) tie.eliminatedGroups.unshift(eliminated);
       if (winners.length === 1) {
         room.tieBreakOrder = [winners[0], ...tie.eliminatedGroups.flat()];
         room.tieBreakResult = { winnerId: winners[0], playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
