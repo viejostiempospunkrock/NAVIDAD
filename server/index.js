@@ -445,7 +445,9 @@ io.on('connection', socket => {
       const winnerId = submittedIds[0];
       if (missedIds.length) tie.eliminatedGroups.unshift(missedIds);
       room.tieBreakOrder = [winnerId, ...tie.eliminatedGroups.flat()];
-      room.tieBreakResult = { winnerId, playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
+      const winner = room.players.get(winnerId);
+      if (winner) winner.points = (Number(winner.points) || 0) + 100;
+      room.tieBreakResult = { winnerId, bonusPoints: 100, playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
       room.stage = 'tiebreaker-result'; room.tieBreaker = null;
     } else if (unique.length === 1 || unique.length === 3) {
       if (missedIds.length) {
@@ -462,7 +464,9 @@ io.on('connection', socket => {
       if (eliminated.length) tie.eliminatedGroups.unshift(eliminated);
       if (winners.length === 1) {
         room.tieBreakOrder = [winners[0], ...tie.eliminatedGroups.flat()];
-        room.tieBreakResult = { winnerId: winners[0], playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
+        const winner = room.players.get(winners[0]);
+        if (winner) winner.points = (Number(winner.points) || 0) + 100;
+        room.tieBreakResult = { winnerId: winners[0], bonusPoints: 100, playerIds: [...tie.playerIds], round: tie.round, returnStage: tie.returnStage };
         room.stage = 'tiebreaker-result'; room.tieBreaker = null;
       } else {
         tie.playerIds = winners; tie.choices = {}; tie.round++; tie.message = 'Se repite entre quienes siguen empatados.';
