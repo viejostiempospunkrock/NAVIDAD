@@ -103,8 +103,8 @@ function publicRoom(room) {
     } : null,
     tieBreaker: tie ? { id: tie.id, playerIds: tie.playerIds, submittedPlayerIds: Object.keys(tie.choices), round: tie.round, message: tie.message, returnStage: tie.returnStage } : null,
     tieBreakResult: room.tieBreakResult || null, tieBreakOrder: room.tieBreakOrder || [],
-    duel: room.duel ? { id: room.duel.id, challenge: room.duel.challenge, playerIds: room.duel.playerIds, startAt: room.duel.startAt, durationMs: room.duel.durationMs, round: room.duel.round, rolls: room.duel.rolls, holderId: room.duel.holderId, signalAt: room.duel.signalAt, signalActive: room.duel.signalActive, cycleMs: room.duel.cycleMs, targetPhase: room.duel.targetPhase, attempts: room.duel.attempts, locked: Boolean(room.duel.pendingFinish) } : null,
-    duelResult: room.duelResult || null, duelUsed: Boolean(room.duelUsed)
+    duel: room.duel ? { id: room.duel.id, challenge: room.duel.challenge, playerIds: room.duel.playerIds, startAt: room.duel.startAt, durationMs: room.duel.durationMs, round: room.duel.round, rolls: room.duel.rolls, holderId: room.duel.holderId, signalAt: room.duel.signalAt, signalActive: room.duel.signalActive, cycleMs: room.duel.cycleMs, targetPhase: room.duel.targetPhase, attempts: room.duel.attempts, locked: Boolean(room.duel.pendingFinish), testMode: Boolean(room.duel.testMode) } : null,
+    duelResult: room.duelResult || null, duelUsed: Boolean(room.duelUsed), duelOffer: Boolean(room.duelOffer)
   };
 }
 function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
@@ -132,44 +132,38 @@ function finishSurpriseDuel(room,winnerId,reason='') {
   }
   clearDuelTimers(room);
   const winner=winnerId?room.players.get(winnerId):null;
-  const bonusPoints=winner?Math.max(1,Number(room.pointsPerCorrect??100)):0;
-  if(winner)winner.points=(Number(winner.points)||0)+bonusPoints;
-  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,bonusPoints,reason,returnStage:'score'};
+  const testMode=Boolean(duel.testMode),bonusPoints=!testMode&&winner?Math.max(1,Number(room.pointsPerCorrect??100)):0;
+  if(winner&&bonusPoints)winner.points=(Number(winner.points)||0)+bonusPoints;
+  const returnStage=testMode?'welcome':'score';
+  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,bonusPoints,reason,returnStage,testMode};
   room.duel=null;room.stage='duel-result';broadcast(room);
   const resultId=room.duelResult.id;
   room.duelReturnTimer=setTimeout(()=>{
     if(room.stage==='duel-result'&&room.duelResult?.id===resultId){
-      room.duelResult=null;room.stage='score';room.duelReturnTimer=null;broadcast(room);
+      room.duelResult=null;room.stage=returnStage;room.duelReturnTimer=null;broadcast(room);
     }
   },5500);
 }
-function startSurpriseDuel(room) {
-  if(room.duelUsed||room.duel||room.stage!=='score')return false;
-  const tieOrder=room.tieBreakOrder||[];
-  const ranked=[...room.players.values()].sort((a,b)=>{
-    const score=(Number(b.points)||0)-(Number(a.points)||0);
-    if(score)return score;
-    const ai=tieOrder.indexOf(a.id),bi=tieOrder.indexOf(b.id);
-    if(ai<0&&bi<0)return 0;if(ai<0)return 1;if(bi<0)return -1;return ai-bi;
-  });
-  if(ranked.length<4)return false;
-  const middle=ranked.slice(1,-1).filter(player=>player.online),byScore=new Map();
-  for(const player of middle){const score=Number(player.points)||0;if(!byScore.has(score))byScore.set(score,[]);byScore.get(score).push(player);}
-  const tiedGroups=[...byScore.values()].filter(group=>group.length>=2);
-  if(!tiedGroups.length)return false;
-  const playerIds=shuffle(randomItem(tiedGroups)).slice(0,2).map(player=>player.id);
-  const challenge=randomItem(['dice','bomb','precision','reflex']),startAt=Date.now(),durationMs=crypto.randomInt(5000,15001);
-  const duel={id:crypto.randomUUID(),challenge,playerIds,startAt,durationMs,round:1,rolls:{},attempts:{},bestAttempts:{},holderId:challenge==='bomb'?randomItem(playerIds):null,signalAt:challenge==='reflex'?startAt+crypto.randomInt(1800,Math.max(1801,Math.min(4500,durationMs-500))):null,signalActive:false,cycleMs:1800,targetPhase:.72};
-  room.duelUsed=true;room.duel=duel;room.duelResult=null;room.stage='duel';
-  if(challenge==='reflex')room.duelSignalTimer=setTimeout(()=>{if(room.duel?.id!==duel.id||room.stage!=='duel')return;room.duel.signalActive=true;room.duelSignalTimer=null;broadcast(room);},Math.max(0,duel.signalAt-Date.now()));
+function startSurpriseDuel(room, challenge=null, testMode=false) {
+  if(room.duel||(!testMode&&(room.stage!=='score'||!room.duelOffer))||(testMode&&room.stage!=='welcome'))return false;
+  const online=shuffle([...room.players.values()].filter(player=>player.online));
+  if(online.length<2)return false;
+  const playerIds=online.slice(0,2).map(player=>player.id);
+  const selectedChallenge=challenge||randomItem(['dice','bomb','precision','reflex']);
+  if(!['dice','bomb','precision','reflex'].includes(selectedChallenge))return false;
+  const startAt=Date.now(),durationMs=crypto.randomInt(7000,12001);
+  const duel={id:crypto.randomUUID(),challenge:selectedChallenge,playerIds,startAt,durationMs,round:1,rolls:{},attempts:{},bestAttempts:{},holderId:selectedChallenge==='bomb'?randomItem(playerIds):null,signalAt:selectedChallenge==='reflex'?startAt+crypto.randomInt(1800,Math.max(1801,Math.min(4500,durationMs-500))):null,signalActive:false,cycleMs:1800,targetPhase:.72,testMode};
+  if(!testMode){room.duelOffer=false;room.duelUsed=true;}
+  room.duel=duel;room.duelResult=null;room.stage='duel';
+  if(selectedChallenge==='reflex')room.duelSignalTimer=setTimeout(()=>{if(room.duel?.id!==duel.id||room.stage!=='duel')return;room.duel.signalActive=true;room.duelSignalTimer=null;broadcast(room);},Math.max(0,duel.signalAt-Date.now()));
   room.duelTimer=setTimeout(()=>{
     if(room.duel?.id!==duel.id||room.stage!=='duel')return;
     if(room.duel.pendingFinish){finishSurpriseDuel(room,room.duel.pendingFinish.winnerId,room.duel.pendingFinish.reason);return;}
     let winnerId=null,reason='Se terminó el tiempo.';
-    if(duel.challenge==='bomb')winnerId=room.duel.holderId===playerIds[0]?playerIds[1]:playerIds[0];
-    if(duel.challenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1)winnerId=entries[0][0];else if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
-    if(duel.challenge==='precision'){const attempts=playerIds.map(id=>({id,delta:room.duel.bestAttempts?.[id]?.delta??Infinity})).sort((a,b)=>a.delta-b.delta);if(Number.isFinite(attempts[0]?.delta)&&attempts[0].delta!==(attempts[1]?.delta??Infinity))winnerId=attempts[0].id;}
-    if(duel.challenge==='reflex'&&room.duel.falseStartId)winnerId=playerIds.find(id=>id!==room.duel.falseStartId)||null;
+    if(selectedChallenge==='bomb')winnerId=room.duel.holderId===playerIds[0]?playerIds[1]:playerIds[0];
+    if(selectedChallenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1)winnerId=entries[0][0];else if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
+    if(selectedChallenge==='precision'){const attempts=playerIds.map(id=>({id,delta:room.duel.bestAttempts?.[id]?.delta??Infinity})).sort((a,b)=>a.delta-b.delta);if(Number.isFinite(attempts[0]?.delta)&&attempts[0].delta!==(attempts[1]?.delta??Infinity))winnerId=attempts[0].id;}
+    if(selectedChallenge==='reflex'&&room.duel.falseStartId)winnerId=playerIds.find(id=>id!==room.duel.falseStartId)||null;
     finishSurpriseDuel(room,winnerId,reason);
   },durationMs);
   broadcast(room);return true;
@@ -230,7 +224,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -345,7 +339,7 @@ io.on('connection', socket => {
     if (!clean.length) return callback?.({ ok: false, error: 'No hay categorías disponibles para jugar.' });
     if (![...room.players.values()].some(player => player.online)) return callback?.({ ok: false, error: 'Tiene que haber al menos un jugador conectado.' });
     room.categoryState = { categories: clean, usedCategories: [], selectedCategory: null, selectionType: null, selectedPlayerId: null, spinResult: null, votes: {} };
-    clearDuelTimers(room); room.duel=null; room.duelResult=null; room.duelUsed=false;
+    clearDuelTimers(room); room.duel=null; room.duelResult=null; room.duelUsed=false; room.duelOffer=false;
     room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = []; room.tieBreakResult = null;
     for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     beginCategorySpin(room);
@@ -400,6 +394,23 @@ io.on('connection', socket => {
     else { room.scoredQuestionNumber = 0; room.questionNumber = 1; room.question = null; room.revealedCount = 0; beginCategorySpin(room); }
     callback?.({ ok: true }); broadcast(room);
   });
+  socket.on('host:accept-duel', (_payload, callback) => {
+    const room=rooms.get(socketRooms.get(socket.id));
+    if(!room||room.hostId!==socket.id||room.stage!=='score'||!room.duelOffer)return callback?.({ok:false,error:'No hay una propuesta de duelo pendiente.'});
+    if(!startSurpriseDuel(room))return callback?.({ok:false,error:'Se necesitan al menos dos participantes conectados.'});
+    callback?.({ok:true});broadcast(room);
+  });
+  socket.on('host:skip-duel', (_payload, callback) => {
+    const room=rooms.get(socketRooms.get(socket.id));
+    if(!room||room.hostId!==socket.id||room.stage!=='score'||!room.duelOffer)return callback?.({ok:false,error:'No hay una propuesta de duelo pendiente.'});
+    room.duelOffer=false;callback?.({ok:true});broadcast(room);
+  });
+  socket.on('host:start-duel-test', ({challenge}, callback) => {
+    const room=rooms.get(socketRooms.get(socket.id));
+    if(!room||room.hostId!==socket.id||room.stage!=='welcome')return callback?.({ok:false,error:'La prueba solo se puede iniciar desde la sala de espera.'});
+    if(!startSurpriseDuel(room,challenge,true))return callback?.({ok:false,error:'Elegí un desafío válido y asegurate de tener dos participantes conectados.'});
+    callback?.({ok:true});broadcast(room);
+  });
   socket.on('host:update-room', (patch, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
     if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede controlar la sala.' });
@@ -411,7 +422,7 @@ io.on('connection', socket => {
       clearDuelTimers(room);
       if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer);
       room.categoryState = null;
-      room.duel=null; room.duelResult=null; room.duelUsed=false;
+      room.duel=null; room.duelResult=null; room.duelUsed=false; room.duelOffer=false;
       room.tieBreaker=null; room.tieBreakResult=null; room.tieBreakOrder=[];
       room.question=null; room.revealedCount=0; room.secondsLeft=room.secondsSetting;
       room.scoredQuestionNumber = 0;
@@ -421,7 +432,7 @@ io.on('connection', socket => {
       for (const player of room.players.values()) if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);
       room.scoredQuestionNumber = room.questionNumber;
     }
-    if(patch?.stage==='score'&&room.scoredQuestionNumber===room.questionNumber&&!room.duelUsed&&!room.duel)startSurpriseDuel(room);
+    if(patch?.stage==='score'&&room.scoredQuestionNumber===room.questionNumber&&!room.duel)room.duelOffer=true;
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:start-tiebreaker', ({ playerIds }, callback) => {
