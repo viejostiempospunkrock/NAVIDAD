@@ -1849,7 +1849,7 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 
 /* Ajustes de legibilidad y feedback solicitados. */
 .phone-character-final-screen .phone-final-actions {
-  transform: translateY(-5%);
+  transform: translateY(-5vh);
 }
 .participant-grid-dynamic .participant-slot.occupied > b {
   font-size: clamp(12px, 1.05vw, 20px) !important;
@@ -1966,4 +1966,8 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   .leader-row > b {
     font-size: 20px !important;
   }
+}
+
+.phone-setup-screen:has(.phone-character-final-screen) .phone-setup-navigation {
+  margin-top: max(4px, calc(20px - 5vh)) !important;
 }
