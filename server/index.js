@@ -293,7 +293,7 @@ io.on('connection', socket => {
   socket.on('player:action', ({ action }) => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
     if (!player || !player.online) return;
-    if (['dance', 'wave', 'jump', 'heart'].includes(action)) { player.action = action; player.actionAt = Date.now(); broadcast(room); }
+    if (['dance', 'wave', 'jump', 'heart', 'like', 'laugh', 'fire', 'party', 'wow', 'love', 'clap', 'skull'].includes(action)) { player.action = action; player.actionAt = Date.now(); broadcast(room); }
   });
   socket.on('player:answer', ({ answer }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
