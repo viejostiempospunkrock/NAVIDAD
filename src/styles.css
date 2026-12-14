@@ -2073,3 +2073,16 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     font-size: clamp(54px, 14vw, 88px) !important;
   }
 }
+
+
+/* Selector de pruebas y decisión de duelo en el puntaje */
+.duel-test-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px auto 4px;max-width:560px}
+.duel-test-options .secondary-action{min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900}
+.duel-test-options .secondary-action span{font-size:24px}
+.duel-offer-panel{margin:22px 0;padding:clamp(16px,2.5vw,24px);border:1px solid rgba(105,153,255,.38);border-radius:18px;background:linear-gradient(135deg,rgba(20,45,99,.68),rgba(7,16,39,.9));text-align:center}
+.duel-offer-panel .duel-kicker{margin:0 0 8px}
+.duel-offer-panel .stage-description{margin:0 auto 16px}
+.duel-offer-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.duel-offer-actions button{min-width:min(250px,100%)}
+.duel-offer-panel .waiting-note{display:block;margin:12px 0 0}
+@media(max-width:600px){.duel-test-options{gap:8px}.duel-test-options .secondary-action{min-height:52px;font-size:12px}.duel-offer-actions{display:grid;grid-template-columns:1fr}.duel-offer-actions button{width:100%}}
