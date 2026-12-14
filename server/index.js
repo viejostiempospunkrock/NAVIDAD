@@ -91,6 +91,7 @@ function publicRoom(room) {
       categories: category.categories,
       usedCategories: category.usedCategories,
       availableCategories: category.categories.filter(name => !category.usedCategories.includes(name)),
+      voteOptions: category.voteOptions || [],
       selectedCategory: category.selectedCategory,
       selectionType: category.selectionType,
       selectedPlayerId: category.selectedPlayerId,
@@ -183,6 +184,7 @@ function beginCategorySpin(room) {
   room.categoryState.selectionType = null;
   room.categoryState.selectedPlayerId = null;
   room.categoryState.votes = {};
+  room.categoryState.voteOptions = [];
   room.categoryState.spinResult = result;
   room.categoryState.spinId = crypto.randomUUID();
   room.stage = 'category-spin';
@@ -190,7 +192,7 @@ function beginCategorySpin(room) {
 function resolveCategoryVote(room) {
   const category = room.categoryState;
   if (category.voteTimer) { clearTimeout(category.voteTimer); category.voteTimer = null; }
-  const available = category.categories.filter(name => !category.usedCategories.includes(name));
+  const available = (category.voteOptions?.length ? category.voteOptions : category.categories.filter(name => !category.usedCategories.includes(name)));
   const counts = new Map(available.map(name => [name, 0]));
   for (const choice of Object.values(category.votes)) if (counts.has(choice)) counts.set(choice, counts.get(choice) + 1);
   const high = Math.max(0, ...counts.values());
@@ -291,7 +293,7 @@ io.on('connection', socket => {
   socket.on('player:action', ({ action }) => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
     if (!player || !player.online) return;
-    if (['dance', 'wave', 'jump', 'heart'].includes(action)) { player.action = action; player.actionAt = Date.now(); broadcast(room); }
+    if (['dance', 'wave', 'jump', 'heart', 'like', 'laugh', 'fire', 'party', 'wow', 'love', 'clap', 'skull'].includes(action)) { player.action = action; player.actionAt = Date.now(); broadcast(room); }
   });
   socket.on('player:answer', ({ answer }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
@@ -353,7 +355,10 @@ io.on('connection', socket => {
     const room = rooms.get(socketRooms.get(socket.id)), category = room?.categoryState;
     if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !category?.spinResult || category.spinId !== spinId) return callback?.({ ok: false, error: 'El sorteo cambió o ya terminó.' });
     if (category.spinResult.type === 'vote') {
-      category.selectionType = 'vote'; category.votes = {}; room.stage = 'category-vote';
+      category.selectionType = 'vote'; category.votes = {};
+      const available = category.categories.filter(name => !category.usedCategories.includes(name));
+      category.voteOptions = shuffle(available).slice(0, 4);
+      room.stage = 'category-vote';
       category.voteTimer = setTimeout(() => { if (room.stage === 'category-vote' && room.categoryState === category) { resolveCategoryVote(room); broadcast(room); } }, 30000);
     } else {
       const player = room.players.get(category.spinResult.playerId);
@@ -375,7 +380,7 @@ io.on('connection', socket => {
     if (!room || room.stage !== 'category-vote' || !state) return callback?.({ ok: false, error: 'La votación no está abierta.' });
     const player = room.players.get(id);
     if (!player?.online) return callback?.({ ok: false, error: 'Tu dispositivo está desconectado.' });
-    const available = state.categories.filter(name => !state.usedCategories.includes(name));
+    const available = state.voteOptions?.length ? state.voteOptions : state.categories.filter(name => !state.usedCategories.includes(name));
     if (!available.includes(chosen)) return callback?.({ ok: false, error: 'Esa categoría ya no está disponible.' });
     if (Object.hasOwn(state.votes, id)) return callback?.({ ok: false, error: 'Ya registramos tu voto.' });
     state.votes[id] = chosen;

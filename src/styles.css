@@ -1845,3 +1845,129 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     max-height: 80% !important;
   }
 }
+
+
+/* Ajustes de legibilidad y feedback solicitados. */
+.phone-character-final-screen .phone-final-actions {
+  transform: translateY(-5vh);
+}
+.participant-grid-dynamic .participant-slot.occupied > b {
+  font-size: clamp(12px, 1.05vw, 20px) !important;
+  line-height: 1.05 !important;
+}
+.participant-grid-dynamic .participant-slot.occupied > small {
+  font-size: clamp(10px, .9vw, 16px) !important;
+  line-height: 1.05 !important;
+}
+.participant-grid-dynamic .participant-slot .action-float {
+  font-size: clamp(72px, 7.5vw, 118px) !important;
+  filter: drop-shadow(0 7px 13px rgba(0,0,0,.58));
+}
+.action-picker button span {
+  font-size: clamp(30px, 5vw, 42px) !important;
+}
+.answer-tile {
+  min-height: 104px !important;
+  padding: 16px 18px !important;
+  gap: 16px !important;
+}
+.answer-tile b {
+  width: 42px !important;
+  height: 42px !important;
+  font-size: 22px !important;
+}
+.answer-tile span {
+  font-size: clamp(24px, 2.5vw, 36px) !important;
+  line-height: 1.14 !important;
+  font-weight: 650 !important;
+}
+.player-option {
+  min-height: 76px !important;
+  padding: 16px 18px !important;
+  gap: 14px !important;
+  font-size: clamp(22px, 4.2vw, 30px) !important;
+  line-height: 1.16 !important;
+}
+.player-option b {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  font-size: 21px !important;
+}
+.reveal-answer-card {
+  grid-template-columns: minmax(100px, 34%) 1fr !important;
+  grid-template-rows: 42px minmax(0, 1fr) !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+}
+.reveal-answer-letter {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  font-size: clamp(34px, 3.8vw, 60px);
+  line-height: 1;
+  font-weight: 950;
+  text-shadow: 0 3px 14px rgba(216,182,106,.28);
+}
+.reveal-card-image {
+  min-height: 169px !important;
+}
+.reveal-card-image span {
+  font-size: clamp(36px, 4vw, 60px) !important;
+}
+.reveal-card-copy h3 {
+  font-size: clamp(18px, 1.9vw, 29px) !important;
+  line-height: 1.16 !important;
+}
+.voter-badge b {
+  font-size: 32px !important;
+}
+.voter-badge b .custom-character {
+  width: 32px !important;
+  height: 42px !important;
+  transform: scale(1.5);
+  transform-origin: center;
+}
+.score-podium-place small {
+  font-size: 20px !important;
+  line-height: 1.05 !important;
+}
+.leader-row > b {
+  font-size: 24px !important;
+}
+@media (max-width: 760px) {
+  .participant-grid-dynamic .participant-slot.occupied > b {
+    font-size: clamp(11px, 3vw, 16px) !important;
+  }
+  .participant-grid-dynamic .participant-slot.occupied > small {
+    font-size: clamp(9px, 2.5vw, 13px) !important;
+  }
+  .participant-grid-dynamic .participant-slot .action-float {
+    font-size: clamp(54px, 14vw, 88px) !important;
+  }
+  .answer-tile span {
+    font-size: clamp(23px, 6vw, 30px) !important;
+  }
+  .player-option {
+    font-size: clamp(21px, 5.8vw, 27px) !important;
+  }
+  .reveal-cards {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+  }
+  .reveal-answer-card {
+    min-height: 180px !important;
+  }
+  .score-podium-place small {
+    font-size: 16px !important;
+  }
+  .leader-row > b {
+    font-size: 20px !important;
+  }
+}
+
+.phone-setup-screen:has(.phone-character-final-screen) .phone-setup-navigation {
+  margin-top: max(4px, calc(20px - 5vh)) !important;
+}
