@@ -1971,3 +1971,118 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .phone-setup-screen:has(.phone-character-final-screen) .phone-setup-navigation {
   margin-top: max(4px, calc(20px - 5vh)) !important;
 }
+
+
+/* Ajustes finos solicitados: tres botones del paso 4 con separación uniforme. */
+.phone-character-final-screen .phone-final-actions {
+  transform: none !important;
+  gap: 8px !important;
+  margin: 4px auto 0 !important;
+}
+.phone-setup-screen:has(.phone-character-final-screen) .phone-setup-navigation {
+  width: min(100%, 390px) !important;
+  margin: 8px auto 0 !important;
+  gap: 8px !important;
+}
+.phone-setup-screen:has(.phone-character-final-screen) .phone-setup-navigation button {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 42px !important;
+  flex: 1 1 auto !important;
+}
+
+/* El personaje del anuncio de categoría también crece un 30%. */
+.category-announcement-avatar { font-size: clamp(117px, 20.8vh, 215px) !important; }
+.category-announcement-avatar .custom-character {
+  width: clamp(130px, 16.9vh, 189px) !important;
+  height: clamp(169px, 22.1vh, 241px) !important;
+}
+@media(max-width:760px) {
+  .category-announcement-avatar { font-size: 137px !important; }
+  .category-announcement-avatar .custom-character {
+    width: 114px !important;
+    height: 151px !important;
+  }
+}
+
+/* Pregunta en el teléfono: sin avatar y con el área de respuesta como protagonista. */
+.player-card:has(.player-options) {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+.player-card:has(.player-options) .player-question-title {
+  width: 100% !important;
+  margin: 4px 0 8px !important;
+  font-size: clamp(25px, 6.2vw, 34px) !important;
+  line-height: 1.12 !important;
+  text-align: center !important;
+}
+.player-card:has(.player-options) .player-options {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  margin: 4px 0 8px !important;
+}
+.player-card:has(.player-options) .player-option {
+  position: relative !important;
+  min-height: 76px !important;
+  padding: 18px 14px 14px !important;
+  gap: 0 !important;
+  font-size: clamp(21px, 5.5vw, 27px) !important;
+  line-height: 1.18 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+.player-card:has(.player-options) .player-option b {
+  position: absolute !important;
+  top: 6px !important;
+  left: 7px !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  border-radius: 4px !important;
+  opacity: .85 !important;
+}
+.player-card:has(.player-options) .waiting-note {
+  margin: 4px 0 0 !important;
+}
+@media(max-width:600px) {
+  .player-card:has(.player-options) { padding: 16px 13px !important; }
+  .player-card:has(.player-options) .player-question-title {
+    font-size: clamp(24px, 6.5vw, 31px) !important;
+  }
+  .player-card:has(.player-options) .player-option {
+    min-height: 72px !important;
+    padding: 17px 12px 12px !important;
+    font-size: clamp(20px, 5.8vw, 25px) !important;
+  }
+}
+
+
+/* Reacciones flotantes del presentador: conservar tamaño y bajar su posición un 5%. */
+.participant-grid-dynamic .participant-slot .action-float {
+  top: 9% !important;
+  font-size: clamp(72px, 7.5vw, 118px) !important;
+}
+@media(max-width:760px) {
+  .participant-grid-dynamic .participant-slot .action-float {
+    top: 9% !important;
+    font-size: clamp(54px, 14vw, 88px) !important;
+  }
+}
+
+
+/* Selector de pruebas y decisión de duelo en el puntaje */
+.duel-test-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px auto 4px;max-width:560px}
+.duel-test-options .secondary-action{min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900}
+.duel-test-options .secondary-action span{font-size:24px}
+.duel-offer-panel{margin:22px 0;padding:clamp(16px,2.5vw,24px);border:1px solid rgba(105,153,255,.38);border-radius:18px;background:linear-gradient(135deg,rgba(20,45,99,.68),rgba(7,16,39,.9));text-align:center}
+.duel-offer-panel .duel-kicker{margin:0 0 8px}
+.duel-offer-panel .stage-description{margin:0 auto 16px}
+.duel-offer-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.duel-offer-actions button{min-width:min(250px,100%)}
+.duel-offer-panel .waiting-note{display:block;margin:12px 0 0}
+@media(max-width:600px){.duel-test-options{gap:8px}.duel-test-options .secondary-action{min-height:52px;font-size:12px}.duel-offer-actions{display:grid;grid-template-columns:1fr}.duel-offer-actions button{width:100%}}
