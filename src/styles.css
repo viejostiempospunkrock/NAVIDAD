@@ -2060,3 +2060,14 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     font-size: clamp(20px, 5.8vw, 25px) !important;
   }
 }
+
+
+/* Reacciones flotantes del presentador: reducir el tamaño un 5%. */
+.participant-grid-dynamic .participant-slot .action-float {
+  font-size: clamp(68px, 7.125vw, 112px) !important;
+}
+@media(max-width:760px) {
+  .participant-grid-dynamic .participant-slot .action-float {
+    font-size: clamp(51px, 13.3vw, 84px) !important;
+  }
+}
