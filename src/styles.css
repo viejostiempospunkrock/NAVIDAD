@@ -2062,12 +2062,14 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 }
 
 
-/* Reacciones flotantes del presentador: reducir el tamaño un 5%. */
+/* Reacciones flotantes del presentador: conservar tamaño y bajar su posición un 5%. */
 .participant-grid-dynamic .participant-slot .action-float {
-  font-size: clamp(68px, 7.125vw, 112px) !important;
+  top: 9% !important;
+  font-size: clamp(72px, 7.5vw, 118px) !important;
 }
 @media(max-width:760px) {
   .participant-grid-dynamic .participant-slot .action-float {
-    font-size: clamp(51px, 13.3vw, 84px) !important;
+    top: 9% !important;
+    font-size: clamp(54px, 14vw, 88px) !important;
   }
 }
