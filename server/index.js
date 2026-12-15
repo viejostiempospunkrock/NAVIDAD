@@ -44,9 +44,9 @@ const storage = multer.diskStorage({
 });
 const upload = multer({
   storage,
-  limits: { fileSize: 15 * 1024 * 1024 },
+  limits: { fileSize: 50 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    const allowed = /^(image\/(jpeg|png|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4|aac|x-wav))$/i;
+    const allowed = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|ogg|quicktime)|audio\/(mpeg|mp3|wav|ogg|webm|mp4|aac|x-wav))$/i;
     cb(allowed.test(file.mimetype) ? null : new Error('Formato de archivo no admitido.'), allowed.test(file.mimetype));
   }
 });
