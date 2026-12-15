@@ -135,7 +135,7 @@ function finishSurpriseDuel(room,winnerId,reason='') {
   const testMode=Boolean(duel.testMode),bonusPoints=!testMode&&winner?Math.max(1,Number(room.pointsPerCorrect??100)):0;
   if(winner&&bonusPoints)winner.points=(Number(winner.points)||0)+bonusPoints;
   const returnStage=testMode?'welcome':'score';
-  const choices={...(duel.choices||{})};for(const id of duel.playerIds)if(!choices[id])choices[id]=duel.challenge==='bomb'?(duel.holderId===id?'Tenía la bomba al terminar':'No tuvo la bomba al terminar'):'No realizó una acción';
+  const choices={...(duel.choices||{})};if(duel.challenge==='bomb'&&duel.holderId)choices[duel.holderId]='Tenía la bomba al terminar';for(const id of duel.playerIds)if(!choices[id])choices[id]=duel.challenge==='bomb'?'No tuvo la bomba al terminar':'No realizó una acción';
   room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,bonusPoints,reason,returnStage,testMode,choices};
   room.duel=null;room.stage='duel-result';broadcast(room);
   const resultId=room.duelResult.id;
