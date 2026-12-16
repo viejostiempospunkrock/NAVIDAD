@@ -2220,3 +2220,78 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
     height: 164px !important;
   }
 }
+
+
+/* SE RE PICÓ · tarjetas de personajes con portal, borde vivo y destello de entrada */
+.participant-grid-dynamic .participant-slot.occupied {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--player-color, #54c8ff) 62%, transparent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--player-color, #54c8ff) 14%, #06132d), rgba(3,10,29,.94)) !important;
+  box-shadow: inset 0 0 28px color-mix(in srgb, var(--player-color, #54c8ff) 13%, transparent), 0 5px 18px rgba(0,0,0,.22) !important;
+}
+.participant-grid-dynamic .participant-slot.occupied::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--player-color, #54c8ff) 20%, transparent), transparent 46%, color-mix(in srgb, var(--player-color, #54c8ff) 30%, transparent)),
+    url('/media/fondo-personaje-base.png') center 54% / cover no-repeat;
+  filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.22);
+  opacity: .48;
+  transform: scale(1.02);
+  animation: participant-portal-breathe 5.8s ease-in-out infinite;
+}
+.participant-grid-dynamic .participant-slot.occupied::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0 68%, color-mix(in srgb, var(--player-color, #54c8ff) 12%, transparent) 76%, color-mix(in srgb, var(--player-color, #54c8ff) 88%, white) 82%, color-mix(in srgb, var(--player-color, #54c8ff) 20%, transparent) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: participant-border-travel 4.8s linear infinite;
+  opacity: .72;
+}
+.participant-grid-dynamic .participant-slot.occupied > .participant-body,
+.participant-grid-dynamic .participant-slot.occupied > b,
+.participant-grid-dynamic .participant-slot.occupied > small {
+  position: relative;
+  z-index: 2;
+}
+.participant-grid-dynamic .participant-entry-flash {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.95) 0%, color-mix(in srgb, var(--player-color, #54c8ff) 72%, white) 15%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: participant-entry-flash .5s ease-out both;
+}
+@keyframes participant-portal-breathe {
+  0%,100% { opacity: .36; filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.12) brightness(.9); }
+  50% { opacity: .58; filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.35) brightness(1.18); }
+}
+@keyframes participant-border-travel {
+  to { transform: rotate(360deg); }
+}
+@keyframes participant-entry-flash {
+  0% { opacity: 0; transform: scale(.72); }
+  16% { opacity: .95; transform: scale(1); }
+  42% { opacity: .52; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participant-grid-dynamic .participant-slot.occupied::before,
+  .participant-grid-dynamic .participant-slot.occupied::after,
+  .participant-grid-dynamic .participant-entry-flash { animation: none !important; }
+  .participant-grid-dynamic .participant-entry-flash { display: none !important; }
+}
