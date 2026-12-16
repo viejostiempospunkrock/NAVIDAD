@@ -2239,7 +2239,7 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   pointer-events: none;
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--player-color, #54c8ff) 20%, transparent), transparent 46%, color-mix(in srgb, var(--player-color, #54c8ff) 30%, transparent)),
-    url('/media/fondo-personaje-base.png') center 54% / cover no-repeat;
+    url('/media/fondo-personaje-base.svg') center 54% / cover no-repeat;
   filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.22);
   opacity: .48;
   transform: scale(1.02);
