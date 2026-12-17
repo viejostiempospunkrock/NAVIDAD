@@ -2132,3 +2132,200 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
  .tie-break-winner>span{font-size:clamp(112px,24vw,170px)}
  .tie-break-winner .custom-character{width:100px;height:130px}
 }
+
+/* Corrección de tarjetas: letra completa, zona central más compacta y avatares +80%. */
+.answer-tile {
+  box-sizing: border-box !important;
+  min-height: 96px !important;
+  padding: 12px 16px !important;
+  gap: 13px !important;
+  overflow: visible !important;
+}
+.answer-tile b {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  height: 46px !important;
+  flex: 0 0 46px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  font-size: 24px !important;
+  overflow: visible !important;
+}
+.reveal-answer-letter {
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 52px !important;
+  min-width: 52px !important;
+  height: 52px !important;
+  flex: 0 0 52px !important;
+  padding: 0 !important;
+  margin: 0 auto 3px !important;
+  line-height: 1 !important;
+  overflow: visible !important;
+  border-radius: 10px;
+  background: rgba(24,158,255,.16);
+}
+.reveal-card-verdict {
+  min-height: 26px !important;
+  padding: 3px 5px !important;
+}
+.reveal-card-verdict:empty {
+  min-height: 5px !important;
+}
+.voter-badges {
+  gap: 5px !important;
+  padding: 4px !important;
+}
+.voter-badge b {
+  font-size: 45px !important;
+  line-height: 1 !important;
+  overflow: visible !important;
+}
+.voter-badge .custom-character {
+  width: 126px !important;
+  height: 164px !important;
+  transform: none !important;
+}
+.voter-badge .character-body {
+  width: 100% !important;
+  height: 100% !important;
+}
+@media(max-width:760px) {
+  .answer-tile b {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex-basis: 44px !important;
+    font-size: 23px !important;
+  }
+  .reveal-answer-letter {
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    flex-basis: 48px !important;
+    font-size: 34px !important;
+  }
+  .voter-badge b {
+    font-size: 45px !important;
+  }
+  .voter-badge .custom-character {
+    width: 126px !important;
+    height: 164px !important;
+  }
+}
+
+
+/* SE RE PICÓ · tarjetas de personajes con portal, borde vivo y destello de entrada */
+.participant-grid-dynamic .participant-slot.occupied {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--player-color, #54c8ff) 62%, transparent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--player-color, #54c8ff) 14%, #06132d), rgba(3,10,29,.94)) !important;
+  box-shadow: inset 0 0 28px color-mix(in srgb, var(--player-color, #54c8ff) 13%, transparent), 0 5px 18px rgba(0,0,0,.22) !important;
+}
+.participant-grid-dynamic .participant-slot.occupied::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--player-color, #54c8ff) 20%, transparent), transparent 46%, color-mix(in srgb, var(--player-color, #54c8ff) 30%, transparent)),
+    url('/media/fondo-personaje-base.svg') center 54% / cover no-repeat;
+  filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.22);
+  opacity: .48;
+  transform: scale(1.02);
+  animation: participant-portal-breathe 5.8s ease-in-out infinite;
+}
+.participant-grid-dynamic .participant-slot.occupied::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0 68%, color-mix(in srgb, var(--player-color, #54c8ff) 12%, transparent) 76%, color-mix(in srgb, var(--player-color, #54c8ff) 88%, white) 82%, color-mix(in srgb, var(--player-color, #54c8ff) 20%, transparent) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: participant-border-travel 4.8s linear infinite;
+  opacity: .72;
+}
+.participant-grid-dynamic .participant-slot.occupied > .participant-body,
+.participant-grid-dynamic .participant-slot.occupied > b,
+.participant-grid-dynamic .participant-slot.occupied > small {
+  position: relative;
+  z-index: 2;
+}
+.participant-grid-dynamic .participant-entry-flash {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.95) 0%, color-mix(in srgb, var(--player-color, #54c8ff) 72%, white) 15%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: participant-entry-flash .5s ease-out both;
+}
+@keyframes participant-portal-breathe {
+  0%,100% { opacity: .36; filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.12) brightness(.9); }
+  50% { opacity: .58; filter: hue-rotate(var(--player-hue, 0deg)) saturate(1.35) brightness(1.18); }
+}
+@keyframes participant-border-travel {
+  to { transform: rotate(360deg); }
+}
+@keyframes participant-entry-flash {
+  0% { opacity: 0; transform: scale(.72); }
+  16% { opacity: .95; transform: scale(1); }
+  42% { opacity: .52; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participant-grid-dynamic .participant-slot.occupied::before,
+  .participant-grid-dynamic .participant-slot.occupied::after,
+  .participant-grid-dynamic .participant-entry-flash { animation: none !important; }
+  .participant-grid-dynamic .participant-entry-flash { display: none !important; }
+}
+
+
+/* Iluminación ambiental suave detrás de toda la formación de personajes. */
+.participant-grid-dynamic {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+.participant-grid-dynamic::before {
+  content: "";
+  position: absolute;
+  inset: -9% -5%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 18% 45%, rgba(34,137,255,.22), transparent 48%),
+    radial-gradient(ellipse at 82% 55%, rgba(31,91,255,.18), transparent 50%),
+    radial-gradient(ellipse at 50% 105%, rgba(63,193,255,.12), transparent 55%);
+  filter: blur(24px);
+  opacity: .48;
+  animation: participant-ambient-breathe 6.8s ease-in-out infinite;
+}
+.participant-grid-dynamic > .participant-slot {
+  position: relative;
+  z-index: 1;
+}
+@keyframes participant-ambient-breathe {
+  0%, 100% { opacity: .34; transform: scale(.985); filter: blur(27px) brightness(.88); }
+  50% { opacity: .62; transform: scale(1.025); filter: blur(21px) brightness(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participant-grid-dynamic::before { animation: none !important; opacity: .42; }
+}
