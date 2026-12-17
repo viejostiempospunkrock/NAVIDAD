@@ -2351,3 +2351,11 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .duel-phone-outcome.won{color:#65ffad;border-color:#35d88b;background:rgba(15,110,65,.24);box-shadow:0 0 30px rgba(45,255,155,.18)}
 .duel-phone-outcome.lost{color:#ff6575;border-color:#ff4b60;background:rgba(125,8,25,.24);box-shadow:0 0 30px rgba(255,45,65,.18)}
 @media(max-width:760px){.room-qr-pair{gap:5px}.room-qr-block .room-qr{width:76px!important;height:76px!important;flex-basis:76px!important}.room-qr-block small,.room-qr-block b{font-size:6px!important}.room-ticket .room-code-block{max-width:140px}}
+
+/* El duelo de bomba admite una arena con todos los jugadores conectados. */
+.duel-host-arena:has(.duel-host-fighter:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;padding:14px 3%}
+.duel-host-arena:has(.duel-host-fighter:nth-child(3)) .duel-vs{grid-column:1/-1;grid-row:1;justify-self:center}
+.duel-host-arena:has(.duel-host-fighter:nth-child(3)) .duel-host-character{height:110px}
+.duel-host-arena:has(.duel-host-fighter:nth-child(3)) .duel-host-character .custom-character{width:78px;height:110px}
+.duel-host-arena:has(.duel-host-fighter:nth-child(3)) .duel-host-fighter strong{font-size:clamp(11px,1.2vw,16px)}
+.duel-host-arena:has(.duel-host-fighter:nth-child(3)) .duel-host-fighter small{font-size:8px}
