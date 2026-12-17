@@ -150,8 +150,8 @@ function startSurpriseDuel(room, challenge=null, testMode=false) {
   if(room.duel||(!testMode&&(room.stage!=='score'||!room.duelOffer))||(testMode&&room.stage!=='welcome'))return false;
   const online=shuffle([...room.players.values()].filter(player=>player.online));
   if(online.length<2)return false;
-  const playerIds=(challenge==='bomb'?online:online.slice(0,2)).map(player=>player.id);
   const selectedChallenge=challenge||randomItem(['dice','bomb','precision','reflex']);
+  const playerIds=(selectedChallenge==='bomb'?online:online.slice(0,2)).map(player=>player.id);
   if(!['dice','bomb','precision','reflex'].includes(selectedChallenge))return false;
   const startAt=Date.now(),durationMs=crypto.randomInt(7000,12001);
   const duel={id:crypto.randomUUID(),challenge:selectedChallenge,playerIds,startAt,durationMs,round:1,rolls:{},attempts:{},bestAttempts:{},choices:{},holderId:selectedChallenge==='bomb'?randomItem(playerIds):null,signalAt:selectedChallenge==='reflex'?startAt+crypto.randomInt(1800,Math.max(1801,Math.min(4500,durationMs-500))):null,signalActive:false,cycleMs:1800,targetPhase:.72,testMode};
