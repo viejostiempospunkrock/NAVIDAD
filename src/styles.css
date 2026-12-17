@@ -2295,3 +2295,37 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   .participant-grid-dynamic .participant-entry-flash { animation: none !important; }
   .participant-grid-dynamic .participant-entry-flash { display: none !important; }
 }
+
+
+/* Iluminación ambiental suave detrás de toda la formación de personajes. */
+.participant-grid-dynamic {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+.participant-grid-dynamic::before {
+  content: "";
+  position: absolute;
+  inset: -9% -5%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 18% 45%, rgba(34,137,255,.22), transparent 48%),
+    radial-gradient(ellipse at 82% 55%, rgba(31,91,255,.18), transparent 50%),
+    radial-gradient(ellipse at 50% 105%, rgba(63,193,255,.12), transparent 55%);
+  filter: blur(24px);
+  opacity: .48;
+  animation: participant-ambient-breathe 6.8s ease-in-out infinite;
+}
+.participant-grid-dynamic > .participant-slot {
+  position: relative;
+  z-index: 1;
+}
+@keyframes participant-ambient-breathe {
+  0%, 100% { opacity: .34; transform: scale(.985); filter: blur(27px) brightness(.88); }
+  50% { opacity: .62; transform: scale(1.025); filter: blur(21px) brightness(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participant-grid-dynamic::before { animation: none !important; opacity: .42; }
+}
