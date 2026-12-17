@@ -136,7 +136,8 @@ function finishSurpriseDuel(room,winnerId,reason='') {
   if(winner&&bonusPoints)winner.points=(Number(winner.points)||0)+bonusPoints;
   const returnStage=testMode?'welcome':'score';
   const choices={...(duel.choices||{})};if(duel.challenge==='bomb'&&duel.holderId)choices[duel.holderId]='Tenía la bomba al terminar';for(const id of duel.playerIds)if(!choices[id])choices[id]=duel.challenge==='bomb'?'No tuvo la bomba al terminar':'No realizó una acción';
-  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,bonusPoints,reason,returnStage,testMode,choices};
+  const loserId=duel.challenge==='bomb'?(duel.holderId||null):(winner?duel.playerIds.find(id=>id!==winner.id)||null:null);
+  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,loserId,bonusPoints,reason,returnStage,testMode,choices};
   room.duel=null;room.stage='duel-result';broadcast(room);
   const resultId=room.duelResult.id;
   room.duelReturnTimer=setTimeout(()=>{
@@ -149,8 +150,8 @@ function startSurpriseDuel(room, challenge=null, testMode=false) {
   if(room.duel||(!testMode&&(room.stage!=='score'||!room.duelOffer))||(testMode&&room.stage!=='welcome'))return false;
   const online=shuffle([...room.players.values()].filter(player=>player.online));
   if(online.length<2)return false;
-  const playerIds=online.slice(0,2).map(player=>player.id);
   const selectedChallenge=challenge||randomItem(['dice','bomb','precision','reflex']);
+  const playerIds=(selectedChallenge==='bomb'?online:online.slice(0,2)).map(player=>player.id);
   if(!['dice','bomb','precision','reflex'].includes(selectedChallenge))return false;
   const startAt=Date.now(),durationMs=crypto.randomInt(7000,12001);
   const duel={id:crypto.randomUUID(),challenge:selectedChallenge,playerIds,startAt,durationMs,round:1,rolls:{},attempts:{},bestAttempts:{},choices:{},holderId:selectedChallenge==='bomb'?randomItem(playerIds):null,signalAt:selectedChallenge==='reflex'?startAt+crypto.randomInt(1800,Math.max(1801,Math.min(4500,durationMs-500))):null,signalActive:false,cycleMs:1800,targetPhase:.72,testMode};
@@ -162,7 +163,7 @@ function startSurpriseDuel(room, challenge=null, testMode=false) {
     if(room.duel?.id!==duel.id||room.stage!=='duel')return;
     if(room.duel.pendingFinish){finishSurpriseDuel(room,room.duel.pendingFinish.winnerId,room.duel.pendingFinish.reason);return;}
     let winnerId=null,reason='Se terminó el tiempo.';
-    if(selectedChallenge==='bomb')winnerId=room.duel.holderId===playerIds[0]?playerIds[1]:playerIds[0];
+    if(selectedChallenge==='bomb'){const survivors=playerIds.filter(id=>id!==room.duel.holderId&&room.players.get(id)?.online);winnerId=survivors.length?randomItem(survivors):null;}
     if(selectedChallenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1)winnerId=entries[0][0];else if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
     if(selectedChallenge==='precision'){const attempts=playerIds.map(id=>({id,delta:room.duel.bestAttempts?.[id]?.delta??Infinity})).sort((a,b)=>a.delta-b.delta);if(Number.isFinite(attempts[0]?.delta)&&attempts[0].delta!==(attempts[1]?.delta??Infinity))winnerId=attempts[0].id;}
     if(selectedChallenge==='reflex'&&room.duel.falseStartId)winnerId=playerIds.find(id=>id!==room.duel.falseStartId)||null;
@@ -313,7 +314,7 @@ io.on('connection', socket => {
     }
     if(action==='pass'&&duel.challenge==='bomb'){
       if(duel.holderId!==id)return callback?.({ok:false,error:'La bomba no está en tus manos.'});
-      duel.choices[id]='Pasó la bomba';duel.holderId=duel.playerIds.find(playerId=>playerId!==id);duel.choices[duel.holderId]='Recibió la bomba';callback?.({ok:true});broadcast(room);return;
+      duel.choices[id]='Pasó la bomba';const recipients=duel.playerIds.filter(playerId=>playerId!==id&&room.players.get(playerId)?.online);if(!recipients.length)return callback?.({ok:false,error:'No hay otro participante conectado para recibir la bomba.'});duel.holderId=randomItem(recipients);duel.choices[duel.holderId]='Recibió la bomba';callback?.({ok:true});broadcast(room);return;
     }
     if(action==='tap'&&duel.challenge==='precision'){
       const elapsed=Math.max(0,Date.now()-duel.startAt),phase=(elapsed%duel.cycleMs)/duel.cycleMs,raw=Math.abs(phase-duel.targetPhase),delta=Math.min(raw,1-raw);
