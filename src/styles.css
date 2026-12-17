@@ -2329,3 +2329,25 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 @media (prefers-reduced-motion: reduce) {
   .participant-grid-dynamic::before { animation: none !important; opacity: .42; }
 }
+
+/* Ajustes solicitados: fondo completo, nombres destacados y resultados de duelo. */
+.participant-grid-dynamic .participant-slot.occupied::before{background-size:100% 100%!important;background-position:center!important;transform:none!important}
+.participant-grid-dynamic .participant-slot b{font-size:clamp(16.5px,1.65vw,24px)!important;line-height:1.05!important}
+.room-qr-pair{display:flex;gap:10px;align-items:center}
+.room-qr-block{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.room-qr-block .room-qr{width:108px!important;height:108px!important;flex:0 0 108px!important}
+.room-qr-block small{font-size:8px!important;font-weight:900;color:#f3d58e;letter-spacing:.06em}
+.room-qr-block b{font-size:8px!important;color:#fff;letter-spacing:.05em}
+.room-ticket .room-code-block{max-width:220px}
+.duel-roll-value{display:block;margin-top:6px;padding:6px 10px;border:1px solid rgba(105,222,255,.5);border-radius:6px;background:rgba(4,39,77,.7);color:#8df0ff;font-size:16px;font-weight:1000;letter-spacing:.12em}
+.duel-result-player.is-winner{filter:none!important;opacity:1!important;border:1px solid rgba(50,255,155,.55);background:rgba(10,100,58,.18);border-radius:12px;padding:14px;box-shadow:0 0 25px rgba(40,255,150,.18);text-shadow:0 0 16px rgba(50,255,155,.25)}
+.duel-result-player.is-loser{filter:none!important;opacity:1!important;border:1px solid rgba(255,70,85,.7);background:rgba(120,8,25,.22);border-radius:12px;padding:14px;box-shadow:0 0 25px rgba(255,45,65,.18)}
+.duel-result-player.is-winner .duel-outcome{color:#65ffad}
+.duel-result-player.is-loser .duel-outcome{color:#ff6575}
+.duel-outcome{font-size:clamp(15px,2vw,22px);font-weight:1000;letter-spacing:.1em}
+.duel-phone-outcome{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);width:100%}
+.duel-phone-outcome strong{font-size:clamp(27px,8vw,40px);font-weight:1000;letter-spacing:.04em}
+.duel-phone-outcome span{font-size:13px}
+.duel-phone-outcome.won{color:#65ffad;border-color:#35d88b;background:rgba(15,110,65,.24);box-shadow:0 0 30px rgba(45,255,155,.18)}
+.duel-phone-outcome.lost{color:#ff6575;border-color:#ff4b60;background:rgba(125,8,25,.24);box-shadow:0 0 30px rgba(255,45,65,.18)}
+@media(max-width:760px){.room-qr-pair{gap:5px}.room-qr-block .room-qr{width:76px!important;height:76px!important;flex-basis:76px!important}.room-qr-block small,.room-qr-block b{font-size:6px!important}.room-ticket .room-code-block{max-width:140px}}
