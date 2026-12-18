@@ -153,7 +153,7 @@ function startSurpriseDuel(room, challenge=null, testMode=false) {
   const selectedChallenge=challenge||randomItem(['dice','bomb','precision','reflex']);
   const playerIds=(selectedChallenge==='bomb'?online:online.slice(0,2)).map(player=>player.id);
   if(!['dice','bomb','precision','reflex'].includes(selectedChallenge))return false;
-  const startAt=Date.now(),durationMs=crypto.randomInt(7000,12001);
+  const startAt=Date.now(),durationMs=selectedChallenge==='dice'?20000:crypto.randomInt(7000,12001);
   const duel={id:crypto.randomUUID(),challenge:selectedChallenge,playerIds,startAt,durationMs,round:1,rolls:{},attempts:{},bestAttempts:{},choices:{},holderId:selectedChallenge==='bomb'?randomItem(playerIds):null,signalAt:selectedChallenge==='reflex'?startAt+crypto.randomInt(1800,Math.max(1801,Math.min(4500,durationMs-500))):null,signalActive:false,cycleMs:1800,targetPhase:.72,testMode};
   if(!testMode){room.duelOffer=false;room.duelUsed=true;}
   room.duel=duel;room.duelResult=null;room.stage='duel';
@@ -164,7 +164,7 @@ function startSurpriseDuel(room, challenge=null, testMode=false) {
     if(room.duel.pendingFinish){finishSurpriseDuel(room,room.duel.pendingFinish.winnerId,room.duel.pendingFinish.reason);return;}
     let winnerId=null,reason='Se terminó el tiempo.';
     if(selectedChallenge==='bomb'){const survivors=playerIds.filter(id=>id!==room.duel.holderId&&room.players.get(id)?.online);winnerId=survivors.length?randomItem(survivors):null;}
-    if(selectedChallenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1)winnerId=entries[0][0];else if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
+    if(selectedChallenge==='dice'){const entries=Object.entries(room.duel.rolls||{});if(entries.length===1){room.duelTimer=setTimeout(()=>{if(room.duel?.id===duel.id&&room.stage==='duel')finishSurpriseDuel(room,entries[0][0],'El otro participante no llegó a lanzar el dado.');},15000);room.duel.durationMs+=15000;broadcast(room);return;}if(entries.length===2&&entries[0][1]!==entries[1][1])winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];}
     if(selectedChallenge==='precision'){const attempts=playerIds.map(id=>({id,delta:room.duel.bestAttempts?.[id]?.delta??Infinity})).sort((a,b)=>a.delta-b.delta);if(Number.isFinite(attempts[0]?.delta)&&attempts[0].delta!==(attempts[1]?.delta??Infinity))winnerId=attempts[0].id;}
     if(selectedChallenge==='reflex'&&room.duel.falseStartId)winnerId=playerIds.find(id=>id!==room.duel.falseStartId)||null;
     finishSurpriseDuel(room,winnerId,reason);
