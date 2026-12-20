@@ -2408,3 +2408,19 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
  .olympic-podium-step.second .olympic-platform{height:65px}
  .olympic-podium-step.third .olympic-platform{height:50px}
 }
+
+/* Número de puesto y nombre dentro del frente del escalón, en ese orden. */
+.olympic-platform{flex-direction:column;gap:2px;padding:8px 5px 10px}
+.olympic-platform .olympic-name{min-height:0;padding:0 2px;color:#fff!important;font-size:clamp(11px,1.25vw,16px);line-height:1.05;font-weight:1000;text-shadow:0 2px 5px rgba(0,0,0,.55)}
+.olympic-platform .olympic-points{margin:2px 0 0;color:rgba(255,255,255,.9);font-size:clamp(9px,.9vw,12px);line-height:1}
+.olympic-podium-step.first .olympic-platform{height:clamp(126px,17vh,168px)}
+.olympic-podium-step.second .olympic-platform{height:clamp(104px,13vh,132px)}
+.olympic-podium-step.third .olympic-platform{height:clamp(92px,11vh,112px)}
+@media(max-width:600px){
+ .olympic-podium-step.first .olympic-platform{height:112px}
+ .olympic-podium-step.second .olympic-platform{height:96px}
+ .olympic-podium-step.third .olympic-platform{height:86px}
+ .olympic-platform{padding:6px 2px 8px}
+ .olympic-platform .olympic-name{font-size:clamp(9px,2.8vw,12px)}
+ .olympic-platform .olympic-points{font-size:8px}
+}
