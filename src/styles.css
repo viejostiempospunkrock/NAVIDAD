@@ -2424,3 +2424,11 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
  .olympic-platform .olympic-name{font-size:clamp(9px,2.8vw,12px)}
  .olympic-platform .olympic-points{font-size:8px}
 }
+
+
+/* Indicador compacto del portador actual de la bomba en la pantalla del presentador. */
+.duel-bomb-holder-indicator{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;width:fit-content;max-width:min(100%,420px);margin:3px auto 0;padding:6px 12px;border:1px solid rgba(255,190,75,.5);border-radius:999px;background:linear-gradient(110deg,rgba(104,48,8,.5),rgba(30,20,12,.72));box-shadow:0 0 16px rgba(255,155,40,.12)}
+.duel-bomb-holder-indicator>span{font-size:17px;line-height:1}
+.duel-bomb-holder-indicator small{width:auto!important;color:#ffc46d!important;font-size:8px!important;letter-spacing:.13em!important;font-weight:1000}
+.duel-bomb-holder-indicator strong{color:#fff;font-size:clamp(11px,1.15vw,14px);font-weight:1000;letter-spacing:.03em;overflow-wrap:anywhere}
+@media(max-width:650px){.duel-bomb-holder-indicator{padding:5px 9px;gap:5px}.duel-bomb-holder-indicator>span{font-size:15px}.duel-bomb-holder-indicator small{font-size:7px!important}.duel-bomb-holder-indicator strong{font-size:11px}}
