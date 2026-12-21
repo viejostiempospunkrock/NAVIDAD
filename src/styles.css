@@ -2441,3 +2441,16 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .npc-tools .npc-remove-button{border-color:rgba(255,112,112,.4);color:#ffb4b4}
 .npc-tools .secondary-action:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:760px){.npc-tools{width:100%;order:3}.npc-tools .secondary-action{flex:1}}
+
+/* Pantalla de revelación limpia: solo pregunta, cuatro respuestas y avance. */
+.reveal-clean-layout{display:flex!important;flex-direction:column!important;gap:clamp(10px,1.5vh,18px)!important;min-height:0!important;height:calc(100vh - 108px)!important;max-height:calc(100vh - 108px)!important;padding:clamp(14px,1.8vw,24px)!important;overflow:hidden!important}
+.reveal-clean-layout>h2{flex:0 0 auto!important;margin:0 0 2px!important;font-size:clamp(23px,2.2vw,34px)!important;line-height:1.12!important;text-align:left!important}
+.reveal-clean-layout .reveal-cards{flex:1 1 auto!important;min-height:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:clamp(10px,1.2vw,18px)!important}
+.reveal-clean-layout .reveal-answer-card{min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;overflow:hidden!important}
+.reveal-clean-layout .reveal-card-main{min-height:0!important;padding:clamp(10px,1.4vw,18px)!important;gap:clamp(7px,1vh,12px)!important}
+.reveal-clean-layout .reveal-answer-letter{align-self:flex-start!important;justify-content:flex-start!important;font-size:clamp(34px,4vw,58px)!important}
+.reveal-clean-layout .reveal-card-main h3{font-size:clamp(18px,1.7vw,27px)!important;line-height:1.15!important;text-align:left!important}
+.reveal-clean-layout .reveal-card-verdict{min-height:34px!important}
+.reveal-clean-footer{flex:0 0 auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.reveal-clean-footer .primary-button{min-width:200px!important;min-height:56px!important}
+@media(max-width:760px){.reveal-clean-layout{height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)!important;padding:10px!important}.reveal-clean-layout .reveal-cards{grid-template-columns:1fr!important;grid-template-rows:repeat(4,minmax(0,1fr))!important}.reveal-clean-layout .reveal-card-main h3{font-size:clamp(15px,3.8vw,21px)!important}.reveal-clean-footer .primary-button{width:100%!important}}
