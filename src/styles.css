@@ -2432,3 +2432,12 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .duel-bomb-holder-indicator small{width:auto!important;color:#ffc46d!important;font-size:8px!important;letter-spacing:.13em!important;font-weight:1000}
 .duel-bomb-holder-indicator strong{color:#fff;font-size:clamp(11px,1.15vw,14px);font-weight:1000;letter-spacing:.03em;overflow-wrap:anywhere}
 @media(max-width:650px){.duel-bomb-holder-indicator{padding:5px 9px;gap:5px}.duel-bomb-holder-indicator>span{font-size:15px}.duel-bomb-holder-indicator small{font-size:7px!important}.duel-bomb-holder-indicator strong{font-size:11px}}
+
+/* Herramientas de jugadores simulados (NPC) */
+.npc-tools{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.npc-tools label{font-size:11px;font-weight:900;letter-spacing:.08em;color:#9fc3ff}
+.npc-tools input{width:54px;min-height:38px;padding:6px;border:1px solid rgba(119,164,255,.45);border-radius:9px;background:#0b1733;color:#fff;text-align:center;font-weight:900}
+.npc-tools .secondary-action{min-height:38px;padding:8px 11px;font-size:10px}
+.npc-tools .npc-remove-button{border-color:rgba(255,112,112,.4);color:#ffb4b4}
+.npc-tools .secondary-action:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:760px){.npc-tools{width:100%;order:3}.npc-tools .secondary-action{flex:1}}
