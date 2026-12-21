@@ -85,7 +85,7 @@ function publicRoom(room) {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber,
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
-    players: [...room.players.values()].map(({ id, name, avatar, character, answer, points, action, online, actionAt }) => ({ id, name, avatar, character, answer, points, action, online, actionAt })),
+    players: [...room.players.values()].map(({ id, name, avatar, character, answer, points, action, online, actionAt, npc }) => ({ id, name, avatar, character, answer, points, action, online, actionAt, npc: Boolean(npc) })),
     answersReceived: [...room.players.values()].filter(player => player.answer !== null).length,
     categoryState: category ? {
       categories: category.categories,
@@ -107,8 +107,55 @@ function publicRoom(room) {
     duelResult: room.duelResult || null, duelUsed: Boolean(room.duelUsed), duelOffer: Boolean(room.duelOffer)
   };
 }
-function broadcast(room) { io.to(room.code).emit('room:state', publicRoom(room)); }
+function broadcast(room) { scheduleNpcStage(room); io.to(room.code).emit('room:state', publicRoom(room)); }
 function randomItem(items) { return items[crypto.randomInt(items.length)]; }
+const NPC_NAMES=['TURBO','CHISPA','PANTERA','PIXEL','MATE','RAYO','FURIA','BAMBI','ROCKY','NINJA','TITÁN','PIRATA','LOCO','FLASH','COCO','TRUENO','MORITA','ZORRO','FÉNIX','BICHO'];
+function scheduleNpcStage(room) {
+  const duel=room.duel;
+  const key=[room.stage,room.questionNumber,room.question?.id||'',duel?.id||'',duel?.holderId||'',duel?.signalActive?'signal':'wait',room.categoryState?.spinId||''].join(':');
+  if(room.npcScheduledKey===key)return;
+  for(const timer of room.npcTimers||[])clearTimeout(timer); room.npcTimers=[]; room.npcScheduledKey=key;
+  const schedule=(fn,delay)=>{const timer=setTimeout(()=>{room.npcTimers=room.npcTimers.filter(item=>item!==timer);fn();},delay);room.npcTimers.push(timer);};
+  const npcs=[...room.players.values()].filter(player=>player.npc&&player.online); if(!npcs.length)return;
+  if(room.stage==='category-vote'&&room.categoryState){
+    for(const player of npcs)if(!Object.hasOwn(room.categoryState.votes,player.id))schedule(()=>{
+      if(room.stage!=='category-vote'||!room.categoryState||Object.hasOwn(room.categoryState.votes,player.id))return;
+      const options=room.categoryState.voteOptions||[]; if(!options.length)return; room.categoryState.votes[player.id]=randomItem(options);
+      const online=[...room.players.values()].filter(item=>item.online); if(online.length&&online.every(item=>Object.hasOwn(room.categoryState.votes,item.id)))resolveCategoryVote(room); broadcast(room);
+    },crypto.randomInt(900,6500));
+  }
+  if(room.stage==='category-choice'&&room.categoryState){const player=room.players.get(room.categoryState.selectedPlayerId);if(player?.npc)schedule(()=>{
+    if(room.stage!=='category-choice'||room.categoryState?.selectedPlayerId!==player.id)return;const options=room.categoryState.categories.filter(name=>!room.categoryState.usedCategories.includes(name));if(!options.length)return;
+    const chosen=randomItem(options);room.categoryState.selectedCategory=chosen;room.categoryState.usedCategories.push(chosen);room.stage='category-result';broadcast(room);
+  },1800);}
+  if(room.stage==='question'&&room.question){
+    for(const player of npcs)if(player.answer===null||player.answer===undefined)schedule(()=>{
+      if(room.stage!=='question'||(player.answer!==null&&player.answer!==undefined))return;const correct=Number.isInteger(room.question?.correct)?room.question.correct:0;
+      const answer=crypto.randomInt(100)<(45+crypto.randomInt(46))?correct:randomItem([0,1,2,3].filter(value=>value!==correct));player.answer=answer;broadcast(room);
+    },crypto.randomInt(2500,Math.max(2600,Math.min(18000,(room.secondsSetting||30)*650))));
+  }
+  if(room.stage==='duel'&&duel){
+    const participants=duel.playerIds.map(id=>room.players.get(id)).filter(Boolean);
+    if(duel.challenge==='dice'){for(const player of participants.filter(item=>item.npc))if(!Object.hasOwn(duel.rolls,player.id))schedule(()=>{
+      if(room.stage!=='duel'||room.duel?.id!==duel.id||Object.hasOwn(duel.rolls,player.id))return;duel.rolls[player.id]=crypto.randomInt(1,7);duel.choices[player.id]='Sacó '+duel.rolls[player.id]+' en el dado';const entries=Object.entries(duel.rolls);
+      if(entries.length===2){if(entries[0][1]!==entries[1][1]){const winnerId=entries[0][1]>entries[1][1]?entries[0][0]:entries[1][0];finishSurpriseDuel(room,winnerId,'El dado más alto gana.');return;}duel.round++;duel.rolls={};}broadcast(room);
+    },crypto.randomInt(1200,3600));}
+    if(duel.challenge==='bomb'&&room.players.get(duel.holderId)?.npc)schedule(()=>{
+      if(room.stage!=='duel'||room.duel?.id!==duel.id||room.duel.holderId!==duel.holderId)return;const recipients=duel.playerIds.filter(id=>id!==duel.holderId&&room.players.get(id)?.online);if(!recipients.length)return;
+      duel.choices[duel.holderId]='Pasó la bomba';duel.holderId=randomItem(recipients);duel.choices[duel.holderId]='Recibió la bomba';broadcast(room);
+    },crypto.randomInt(1400,3100));
+    if(duel.challenge==='precision'){for(const player of participants.filter(item=>item.npc))if(!duel.attempts[player.id])schedule(()=>{
+      if(room.stage!=='duel'||room.duel?.id!==duel.id)return;const elapsed=Math.max(0,Date.now()-duel.startAt),phase=(elapsed%duel.cycleMs)/duel.cycleMs,raw=Math.abs(phase-duel.targetPhase),delta=Math.min(raw,1-raw);
+      duel.attempts[player.id]=1;duel.bestAttempts[player.id]={delta};duel.choices[player.id]='1 intento · mejor precisión '+Math.round((1-delta)*100)+'%';if(delta<=.035){finishSurpriseDuel(room,player.id,'¡Precisión perfecta!');return;}broadcast(room);
+    },crypto.randomInt(3500,7500));}
+    if(duel.challenge==='reflex'&&duel.signalActive){for(const player of participants.filter(item=>item.npc))if(!Object.hasOwn(duel.choices,player.id))schedule(()=>{
+      if(room.stage==='duel'&&room.duel?.id===duel.id&&room.duel.signalActive&&!Object.hasOwn(duel.choices,player.id)){duel.choices[player.id]='Tocó después de la señal';finishSurpriseDuel(room,player.id,'¡Reflejos más rápidos!');}
+    },crypto.randomInt(180,900));}
+  }
+  if(room.stage==='tiebreaker'&&room.tieBreaker){for(const playerId of room.tieBreaker.playerIds){const player=room.players.get(playerId);if(player?.npc&&!Object.hasOwn(room.tieBreaker.choices,playerId))schedule(()=>{
+    if(room.stage!=='tiebreaker'||!room.tieBreaker||Object.hasOwn(room.tieBreaker.choices,playerId))return;room.tieBreaker.choices[playerId]=randomItem(['piedra','papel','tijera']);room.tieBreaker.message='';broadcast(room);
+  },crypto.randomInt(900,2600));}}
+}
 function shuffle(items) {
   const result=[...items];
   for(let i=result.length-1;i>0;i--){const j=crypto.randomInt(i+1);[result[i],result[j]]=[result[j],result[i]];}
@@ -227,7 +274,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
+    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), npcTimers: [], npcScheduledKey: null, tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -256,6 +303,17 @@ io.on('connection', socket => {
     }
     socket.join(room.code); socketRooms.set(socket.id, room.code); socketPlayers.set(socket.id, stableId);
     callback?.({ ok: true, playerId: stableId, room: publicRoom(room) }); broadcast(room);
+  });
+  socket.on('host:add-npcs', ({ count }, callback) => {
+    const room=rooms.get(socketRooms.get(socket.id));if(!room||room.hostId!==socket.id||room.stage!=='welcome')return callback?.({ok:false,error:'Los NPC se agregan desde la sala de espera.'});
+    const requested=Math.max(1,Math.min(20,Math.floor(Number(count)||1))),available=20-room.players.size,amount=Math.min(requested,available);if(amount<=0)return callback?.({ok:false,error:'La sala ya tiene sus 20 lugares ocupados.'});
+    const bodies=['BOSTERO','COCINA','DARK','ENFERMERA','GALLINA','GOKU','HIPPIE','MAESTRA','MUJER','ROCK','ROSADA','SCORPION'],faces=['ALFA','BETA','GAMA','OMEGA'],emojis=['🤖','👾','🎮','🦊','🐸','😎','👑','🐼','🚀','🐯'];
+    for(let i=0;i<amount;i++){const id='npc-'+crypto.randomUUID(),serial=[...room.players.values()].filter(player=>player.npc).length+1;room.players.set(id,{id,name:NPC_NAMES[(serial-1)%NPC_NAMES.length]+' '+String(serial).padStart(2,'0'),avatar:randomItem(emojis),character:{body:randomItem(bodies),face:randomItem(faces)},answer:null,points:0,action:'wave',actionAt:0,online:true,lastSeen:Date.now(),ip:null,socketId:null,npc:true});}
+    callback?.({ok:true,added:amount,total:[...room.players.values()].filter(player=>player.npc).length});broadcast(room);
+  });
+  socket.on('host:remove-npcs', (_payload, callback) => {
+    const room=rooms.get(socketRooms.get(socket.id));if(!room||room.hostId!==socket.id||room.stage!=='welcome')return callback?.({ok:false,error:'Los NPC se quitan desde la sala de espera.'});
+    for(const [id,player] of room.players)if(player.npc)room.players.delete(id);room.npcScheduledKey=null;for(const timer of room.npcTimers||[])clearTimeout(timer);room.npcTimers=[];callback?.({ok:true});broadcast(room);
   });
   socket.on('host:kick-player', ({ playerId }, callback) => {
     const code = socketRooms.get(socket.id), room = rooms.get(code);
@@ -523,7 +581,7 @@ setInterval(() => {
   const now = Date.now();
   for (const room of rooms.values()) {
     let changed = false;
-    for (const player of room.players.values()) if (player.online && now - player.lastSeen > 4500) { player.online = false; player.socketId = null; changed = true; }
+    for (const player of room.players.values()) if (player.online && !player.npc && now - player.lastSeen > 4500) { player.online = false; player.socketId = null; changed = true; }
     if (changed && room.stage === 'category-choice' && room.categoryState?.selectedPlayerId) {
       const selected = room.players.get(room.categoryState.selectedPlayerId);
       if (!selected?.online) beginCategorySpin(room);
