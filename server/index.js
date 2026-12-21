@@ -112,7 +112,7 @@ function randomItem(items) { return items[crypto.randomInt(items.length)]; }
 const NPC_NAMES=['TURBO','CHISPA','PANTERA','PIXEL','MATE','RAYO','FURIA','BAMBI','ROCKY','NINJA','TITÁN','PIRATA','LOCO','FLASH','COCO','TRUENO','MORITA','ZORRO','FÉNIX','BICHO'];
 function scheduleNpcStage(room) {
   const duel=room.duel;
-  const key=[room.stage,room.questionNumber,room.question?.id||'',duel?.id||'',duel?.holderId||'',duel?.signalActive?'signal':'wait',room.categoryState?.spinId||''].join(':');
+  const key=[room.stage,room.questionNumber,room.question?.id||'',duel?.id||'',duel?.round||'',duel?.holderId||'',duel?.signalActive?'signal':'wait',room.categoryState?.spinId||''].join(':');
   if(room.npcScheduledKey===key)return;
   for(const timer of room.npcTimers||[])clearTimeout(timer); room.npcTimers=[]; room.npcScheduledKey=key;
   const schedule=(fn,delay)=>{const timer=setTimeout(()=>{room.npcTimers=room.npcTimers.filter(item=>item!==timer);fn();},delay);room.npcTimers.push(timer);};
