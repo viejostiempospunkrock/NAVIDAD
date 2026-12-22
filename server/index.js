@@ -407,6 +407,13 @@ io.on('connection', socket => {
     beginCategorySpin(room);
     callback?.({ ok: true }); broadcast(room);
   });
+  socket.on('host:back-to-category-spin', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), state = room?.categoryState;
+    if (!room || room.hostId !== socket.id || room.stage !== 'category-result' || !state) return callback?.({ ok: false, error: 'No hay una categoría seleccionada.' });
+    state.usedCategories = state.usedCategories.filter(name => name !== state.selectedCategory);
+    state.selectedCategory = null; state.selectionType = null; state.selectedPlayerId = null;
+    beginCategorySpin(room); callback?.({ ok: true }); broadcast(room);
+  });
   socket.on('host:choose-category-direct', ({ category: chosen }, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), state = room?.categoryState;
     if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !state) return callback?.({ ok: false, error: 'No hay una selección de trivia activa.' });
