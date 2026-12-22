@@ -82,7 +82,7 @@ function publicRoom(room) {
   const category = room.categoryState;
   const tie = room.tieBreaker;
   return {
-    code: room.code, stage: room.stage, questionNumber: room.questionNumber,
+    code: room.code, stage: room.stage, questionNumber: room.questionNumber, lastDisconnectedName: room.lastDisconnectedName || '',
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
     players: [...room.players.values()].map(({ id, name, avatar, character, answer, points, action, online, actionAt, npc }) => ({ id, name, avatar, character, answer, points, action, online, actionAt, npc: Boolean(npc) })),
@@ -274,7 +274,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), npcTimers: [], npcScheduledKey: null, tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
+    const room = { code, lastDisconnectedName: '', hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), npcTimers: [], npcScheduledKey: null, tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -405,6 +405,14 @@ io.on('connection', socket => {
     room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = []; room.tieBreakResult = null;
     for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     beginCategorySpin(room);
+    callback?.({ ok: true }); broadcast(room);
+  });
+  socket.on('host:choose-category-direct', ({ category: chosen }, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id)), state = room?.categoryState;
+    if (!room || room.hostId !== socket.id || room.stage !== 'category-spin' || !state) return callback?.({ ok: false, error: 'No hay una selección de trivia activa.' });
+    const available = state.categories.filter(name => !state.usedCategories.includes(name));
+    if (!available.includes(chosen)) return callback?.({ ok: false, error: 'Esa trivia ya fue utilizada o no está disponible.' });
+    state.selectedCategory = chosen; state.usedCategories.push(chosen); state.selectionType = 'host'; state.selectedPlayerId = null; room.stage = 'category-result';
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:complete-category-spin', ({ spinId }, callback) => {
@@ -566,7 +574,7 @@ io.on('connection', socket => {
     if (room.hostId === socket.id) { if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer); clearDuelTimers(room); io.to(code).emit('room:closed'); rooms.delete(code); return; }
     const player = room.players.get(playerId);
     if (player && player.socketId === socket.id) {
-      player.online = false; player.socketId = null; player.lastSeen = Date.now();
+      player.online = false; player.socketId = null; player.lastSeen = Date.now(); room.lastDisconnectedName = player.name;
       if (room.stage === 'category-choice' && room.categoryState?.selectedPlayerId === player.id) beginCategorySpin(room);
       if (room.stage === 'category-vote' && room.categoryState) {
         const onlineIds = [...room.players.values()].filter(item => item.online).map(item => item.id);
