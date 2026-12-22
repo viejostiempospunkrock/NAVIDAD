@@ -2663,3 +2663,18 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
   .topbar .options-menu-button{min-width:116px!important;padding:8px 12px!important;font-size:10px!important}
   .wifi-welcome-qr{width:min(70vw,42vh)!important;height:min(70vw,42vh)!important}
 }
+
+
+/* SE RE PICÓ: quitar el marco luminoso y fijar el fondo al 50% de opacidad. */
+.participant-grid-dynamic .participant-slot.occupied{
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.participant-grid-dynamic .participant-slot.occupied::after{
+  display:none!important;
+  animation:none!important;
+}
+.participant-grid-dynamic .participant-slot.occupied::before{
+  opacity:.5!important;
+  animation:none!important;
+}
