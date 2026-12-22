@@ -85,7 +85,7 @@ function publicRoom(room) {
     code: room.code, stage: room.stage, questionNumber: room.questionNumber, lastDisconnectedName: room.lastDisconnectedName || '',
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
-    players: [...room.players.values()].map(({ id, name, avatar, character, answer, points, action, online, actionAt, npc }) => ({ id, name, avatar, character, answer, points, action, online, actionAt, npc: Boolean(npc) })),
+    players: [...room.players.values()].map(({ id, name, avatar, character, answer, answerTime, responseTimeTotal, points, action, online, actionAt, npc }) => ({ id, name, avatar, character, answer, answerTime, responseTimeTotal: responseTimeTotal || 0, points, action, online, actionAt, npc: Boolean(npc) })),
     answersReceived: [...room.players.values()].filter(player => player.answer !== null).length,
     categoryState: category ? {
       categories: category.categories,
@@ -131,7 +131,7 @@ function scheduleNpcStage(room) {
   if(room.stage==='question'&&room.question){
     for(const player of npcs)if(player.answer===null||player.answer===undefined)schedule(()=>{
       if(room.stage!=='question'||(player.answer!==null&&player.answer!==undefined))return;const correct=Number.isInteger(room.question?.correct)?room.question.correct:0;
-      const answer=crypto.randomInt(100)<(45+crypto.randomInt(46))?correct:randomItem([0,1,2,3].filter(value=>value!==correct));player.answer=answer;broadcast(room);
+      const answer=crypto.randomInt(100)<(45+crypto.randomInt(46))?correct:randomItem([0,1,2,3].filter(value=>value!==correct));player.answer=answer;player.answerTime=Math.max(0,Date.now()-(room.questionStartedAt||Date.now()));player.responseTimeTotal=(player.responseTimeTotal||0)+player.answerTime;broadcast(room);
     },crypto.randomInt(2500,Math.max(2600,Math.min(18000,(room.secondsSetting||30)*650))));
   }
   if(room.stage==='duel'&&duel){
@@ -296,7 +296,7 @@ io.on('connection', socket => {
     const sameIpPlayer = ip ? [...room.players.values()].find(item => item.ip === ip && item.id !== stableId) : null;
     if (sameIpPlayer) return callback?.({ ok: false, error: 'Este teléfono ya ocupa un lugar en esta sala. Volvé a entrar desde el navegador donde te registraste.' });
     if (!player) {
-      player = { id: stableId, name: cleanName, avatar: String(avatar || '😀'), character: validCharacter(character), answer: null, points: 0, action: 'wave', actionAt: 0, online: true, lastSeen: Date.now(), ip, socketId: socket.id };
+      player = { id: stableId, name: cleanName, avatar: String(avatar || '😀'), character: validCharacter(character), answer: null, answerTime: null, responseTimeTotal: 0, points: 0, action: 'wave', actionAt: 0, online: true, lastSeen: Date.now(), ip, socketId: socket.id };
       room.players.set(stableId, player);
     } else {
       Object.assign(player, { name: cleanName, avatar: String(avatar || player.avatar), character: validCharacter(character) || player.character, online: true, lastSeen: Date.now(), ip, socketId: socket.id });
@@ -354,7 +354,7 @@ io.on('connection', socket => {
     const room = rooms.get(socketRooms.get(socket.id)), player = room?.players.get(socketPlayers.get(socket.id));
     if (!player || !player.online || room.stage !== 'question') return callback?.({ ok: false, error: 'La pregunta está cerrada.' });
     if (!Number.isInteger(answer) || answer < 0 || answer > 3) return callback?.({ ok: false, error: 'Respuesta inválida.' });
-    player.answer = answer; callback?.({ ok: true }); broadcast(room);
+    if(player.answer!==null&&player.answer!==undefined)return callback?.({ok:false,error:'Ya registraste tu respuesta.'}); player.answer = answer; player.answerTime=Math.max(0,Date.now()-(room.questionStartedAt||Date.now())); player.responseTimeTotal=(player.responseTimeTotal||0)+player.answerTime; callback?.({ ok: true }); broadcast(room);
   });
   socket.on('player:duel-action', ({ action }, callback) => {
     const room=rooms.get(socketRooms.get(socket.id)),id=socketPlayers.get(socket.id),duel=room?.duel;
@@ -403,7 +403,7 @@ io.on('connection', socket => {
     room.categoryState = { categories: clean, usedCategories: [], selectedCategory: null, selectionType: null, selectedPlayerId: null, spinResult: null, votes: {} };
     clearDuelTimers(room); room.duel=null; room.duelResult=null; room.duelUsed=false; room.duelOffer=false;
     room.questionNumber = 1; room.question = null; room.scoredQuestionNumber = 0; room.tieBreakOrder = []; room.tieBreakResult = null;
-    for (const player of room.players.values()) { player.points = 0; player.answer = null; }
+    for (const player of room.players.values()) { player.points = 0; player.answer = null; player.answerTime = null; player.responseTimeTotal = 0; }
     beginCategorySpin(room);
     callback?.({ ok: true }); broadcast(room);
   });
@@ -501,7 +501,7 @@ io.on('connection', socket => {
     for (const key of ['stage', 'questionNumber', 'question', 'secondsSetting', 'secondsLeft', 'revealedCount', 'pointsPerCorrect']) {
       if (Object.hasOwn(patch || {}, key)) room[key] = patch[key];
     }
-    if (patch?.stage === 'question') { room.tieBreakOrder = []; for (const player of room.players.values()) player.answer = null; }
+    if (patch?.stage === 'question') { room.tieBreakOrder = []; room.questionStartedAt = Date.now(); for (const player of room.players.values()) { player.answer = null; player.answerTime = null; } }
     if (patch?.stage === 'welcome' && patch?.questionNumber === 1) {
       clearDuelTimers(room);
       if (room.categoryState?.voteTimer) clearTimeout(room.categoryState.voteTimer);
@@ -525,7 +525,7 @@ io.on('connection', socket => {
     const ids = [...new Set((playerIds || []).filter(id => room.players.has(id)))];
     if (ids.length < 2) return callback?.({ ok: false, error: 'Se necesitan dos participantes.' });
     room.tieBreakResult = null;
-    room.tieBreaker = { id: crypto.randomUUID(), playerIds: ids, choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: 'Elijan piedra, papel o tijera.' };
+    room.tieBreaker = { id: crypto.randomUUID(), playerIds: ids.slice(0,2), remainingPlayerIds: ids.slice(2), choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: ids.length>2 ? 'Primer enfrentamiento: juegan dos participantes.' : 'Elijan piedra, papel o tijera.' };
     room.stage = 'tiebreaker'; callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:cancel-tiebreaker', (_payload, callback) => {
@@ -542,40 +542,26 @@ io.on('connection', socket => {
   socket.on('host:resolve-tiebreaker', (_payload, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), tie = room?.tieBreaker;
     if (!room || room.hostId !== socket.id || room.stage !== 'tiebreaker' || !tie) return callback?.({ ok: false, error: 'No hay desempate activo.' });
-    const submittedIds = tie.playerIds.filter(id => Object.hasOwn(tie.choices, id));
-    const missedIds = tie.playerIds.filter(id => !Object.hasOwn(tie.choices, id));
-    const unique = [...new Set(submittedIds.map(id => tie.choices[id]))];
-    if (!submittedIds.length) {
-      tie.round++; tie.choices = {}; tie.message = 'Nadie votó. ¡Se repite la ronda!';
-    } else if (unique.length === 1 && submittedIds.length === 1 && tie.playerIds.length > 1) {
-      const winnerId = submittedIds[0];
-      if (missedIds.length) tie.eliminatedGroups.unshift(missedIds);
-      room.tieBreakOrder = [winnerId, ...tie.eliminatedGroups.flat()];
-      const winner = room.players.get(winnerId);
-      if (winner) winner.points = (Number(winner.points) || 0) + 100;
-      room.tieBreakResult = { winnerId, bonusPoints: 100, playerIds: [...tie.playerIds], choices: { ...tie.choices }, round: tie.round, returnStage: tie.returnStage };
-      room.stage = 'tiebreaker-result'; room.tieBreaker = null;
-    } else if (unique.length === 1 || unique.length === 3) {
-      if (missedIds.length) {
-        tie.eliminatedGroups.unshift(missedIds);
-        tie.playerIds = submittedIds;
-      }
-      tie.round++; tie.choices = {};
-      tie.message = unique.length === 1 ? 'Todos los que votaron eligieron lo mismo. ¡Otra ronda!' : 'Salieron las tres opciones. ¡Otra ronda!';
-    } else {
-      const beats = { piedra: 'tijera', tijera: 'papel', papel: 'piedra' };
-      const winning = beats[unique[0]] === unique[1] ? unique[0] : unique[1];
-      const winners = submittedIds.filter(id => tie.choices[id] === winning);
-      const eliminated = [...missedIds, ...submittedIds.filter(id => tie.choices[id] !== winning)];
-      if (eliminated.length) tie.eliminatedGroups.unshift(eliminated);
-      if (winners.length === 1) {
-        room.tieBreakOrder = [winners[0], ...tie.eliminatedGroups.flat()];
-        const winner = room.players.get(winners[0]);
-        if (winner) winner.points = (Number(winner.points) || 0) + 100;
-        room.tieBreakResult = { winnerId: winners[0], bonusPoints: 100, playerIds: [...tie.playerIds], choices: { ...tie.choices }, round: tie.round, returnStage: tie.returnStage };
-        room.stage = 'tiebreaker-result'; room.tieBreaker = null;
+    const [firstId, secondId] = tie.playerIds;
+    if (!firstId || !secondId) return callback?.({ok:false,error:'El enfrentamiento necesita dos participantes.'});
+    const firstChoice = tie.choices[firstId], secondChoice = tie.choices[secondId];
+    if (!firstChoice && !secondChoice) { tie.round++; tie.choices = {}; tie.message = 'Nadie jugó. ¡Se repite el enfrentamiento!'; }
+    else if (firstChoice && secondChoice && firstChoice === secondChoice) { tie.round++; tie.choices = {}; tie.message = '¡Empate! Los dos vuelven a jugar.'; }
+    else {
+      let winnerId, loserId;
+      if (!firstChoice) { winnerId = secondId; loserId = firstId; }
+      else if (!secondChoice) { winnerId = firstId; loserId = secondId; }
+      else { const beats = { piedra: 'tijera', tijera: 'papel', papel: 'piedra' }; winnerId = beats[firstChoice] === secondChoice ? firstId : secondId; loserId = winnerId === firstId ? secondId : firstId; }
+      tie.eliminatedGroups.unshift([loserId]);
+      const nextOpponent = (tie.remainingPlayerIds || []).shift();
+      if (nextOpponent) {
+        tie.playerIds = [winnerId, nextOpponent]; tie.choices = {}; tie.round++;
+        tie.message = 'Siguiente enfrentamiento: ' + (room.players.get(winnerId)?.name || 'Ganador') + ' contra ' + (room.players.get(nextOpponent)?.name || 'participante') + '.';
       } else {
-        tie.playerIds = winners; tie.choices = {}; tie.round++; tie.message = 'Se repite entre quienes siguen empatados.';
+        room.tieBreakOrder = [winnerId, ...tie.eliminatedGroups.flat()];
+        const winner = room.players.get(winnerId); if (winner) winner.points = (Number(winner.points) || 0) + 100;
+        room.tieBreakResult = { winnerId, bonusPoints: 100, playerIds: [firstId, secondId], choices: { ...tie.choices }, round: tie.round, returnStage: tie.returnStage };
+        room.stage = 'tiebreaker-result'; room.tieBreaker = null;
       }
     }
     callback?.({ ok: true, finished: !room.tieBreaker }); broadcast(room);
