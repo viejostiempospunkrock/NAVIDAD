@@ -2508,3 +2508,9 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .olympic-avatar .custom-character .character-body{position:relative!important;z-index:1!important;display:block!important;object-fit:contain!important}
 .olympic-avatar .custom-character .character-face{position:absolute!important;z-index:2!important;object-fit:contain!important}
 .olympic-points{color:#48e28a!important;font-weight:900!important}
+
+/* Composición del personaje: rostro superpuesto al cuerpo, sin separación */
+.olympic-avatar .custom-character{position:relative!important;display:inline-block!important;width:clamp(78px,9vw,124px)!important;height:100%!important}
+.olympic-avatar .character-body{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+.olympic-avatar .character-face{position:absolute!important;left:33%!important;top:8%!important;width:34%!important;height:25%!important;object-fit:cover!important;z-index:2!important}
+.topbar:has(.topbar-question-timer) .live-pill{display:none!important}
