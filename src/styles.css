@@ -2454,3 +2454,19 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .reveal-clean-footer{flex:0 0 auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
 .reveal-clean-footer .primary-button{min-width:200px!important;min-height:56px!important}
 @media(max-width:760px){.reveal-clean-layout{height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)!important;padding:10px!important}.reveal-clean-layout .reveal-cards{grid-template-columns:1fr!important;grid-template-rows:repeat(4,minmax(0,1fr))!important}.reveal-clean-layout .reveal-card-main h3{font-size:clamp(15px,3.8vw,21px)!important}.reveal-clean-footer .primary-button{width:100%!important}}
+
+
+/* Limpieza visual solicitada: la barra superior concentra controles y la sala/pregunta aprovechan el área central. */
+.topbar .topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+.npc-tools-top{width:auto;flex-wrap:nowrap;gap:5px}
+.npc-tools-top label{font-size:9px}
+.npc-tools-top input{width:48px;min-height:34px}
+.npc-tools-top .secondary-action,.topbar .secondary-action,.topbar .start-game-button{min-height:34px;padding:7px 10px;font-size:9px;white-space:nowrap}
+.lobby-card{gap:8px}
+.lobby-card .lobby-toolbar{flex:0 0 auto;margin:0 auto}
+.lobby-card .participant-grid{flex:1 1 auto;min-height:0}
+.game-main:has(.question-card)>.host-heading,.game-main:has(.question-card)>.progress-track{display:none!important}
+.question-card .host-footer .waiting{display:none!important}
+.question-card .host-footer{justify-content:flex-end!important;border:0!important;padding-top:0!important;margin-top:auto!important}
+@media(max-width:900px){.topbar .topbar-right{gap:5px;flex-wrap:wrap}.npc-tools-top{order:0}.topbar .secondary-action,.topbar .start-game-button{font-size:8px;padding:6px 8px}}
+@media(max-width:600px){.game-shell .topbar{height:auto;min-height:64px}.topbar .topbar-right{justify-content:flex-start;flex-wrap:wrap}.npc-tools-top{width:auto}.npc-tools-top .secondary-action{flex:0 0 auto}.lobby-card .lobby-toolbar{width:100%}}
