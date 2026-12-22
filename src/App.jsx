@@ -49,7 +49,7 @@ export default function App(){
  const firstTie=sorted.find(p=>{const group=sorted.filter(q=>(q.points||0)===(p.points||0)&&(q.responseTimeTotal||0)===(p.responseTimeTotal||0));return group.length>1&&!group.every(q=>tieBreakOrder.includes(q.id));});
  const tieGroup=firstTie?sorted.filter(p=>(p.points||0)===(firstTie.points||0)&&(p.responseTimeTotal||0)===(firstTie.responseTimeTotal||0)):[];
  const tiePending=tieGroup.length>1;
- function rankFor(index){if(index===0)return 1;const p=sorted[index],prev=sorted[index-1];if((p.points||0)!==(prev.points||0))return index+1;const a=tieBreakOrder.indexOf(p.id),b=tieBreakOrder.indexOf(prev.id);if(a>=0&&b>=0)return index+1;return rankFor(index-1);}
+ function rankFor(index){if(index===0)return 1;const p=sorted[index],prev=sorted[index-1];if((p.points||0)!==(prev.points||0)||(p.responseTimeTotal||0)!==(prev.responseTimeTotal||0))return index+1;const a=tieBreakOrder.indexOf(p.id),b=tieBreakOrder.indexOf(prev.id);if(a>=0&&b>=0)return index+1;return rankFor(index-1);}
  const quizGroups=useMemo(()=>groups(questions),[questions]);
  const chosenQuiz=quizGroups.find(q=>q.name===trivia)||quizGroups[0];
  const scoreSound=chosenQuiz?.questions?.find(q=>q.tournamentSound)?.tournamentSound||'';
