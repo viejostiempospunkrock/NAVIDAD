@@ -528,6 +528,17 @@ io.on('connection', socket => {
     room.tieBreaker = { id: crypto.randomUUID(), playerIds: ids, choices: {}, round: 1, eliminatedGroups: [], returnStage: room.stage, message: 'Elijan piedra, papel o tijera.' };
     room.stage = 'tiebreaker'; callback?.({ ok: true }); broadcast(room);
   });
+  socket.on('host:cancel-tiebreaker', (_payload, callback) => {
+    const room = rooms.get(socketRooms.get(socket.id));
+    if (!room || room.hostId !== socket.id || room.stage !== 'tiebreaker' || !room.tieBreaker) return callback?.({ ok: false, error: 'No hay un desempate activo.' });
+    const returnStage = room.tieBreaker.returnStage || 'score';
+    room.tieBreaker = null;
+    room.tieBreakResult = null;
+    room.tieBreakOrder = [];
+    room.stage = returnStage;
+    callback?.({ ok: true });
+    broadcast(room);
+  });
   socket.on('host:resolve-tiebreaker', (_payload, callback) => {
     const room = rooms.get(socketRooms.get(socket.id)), tie = room?.tieBreaker;
     if (!room || room.hostId !== socket.id || room.stage !== 'tiebreaker' || !tie) return callback?.({ ok: false, error: 'No hay desempate activo.' });
