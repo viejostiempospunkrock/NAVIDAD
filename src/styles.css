@@ -2574,3 +2574,5 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .duel-host-actions{display:flex!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
 .duel-end-meeting-button{border-color:rgba(255,110,110,.55)!important;color:#ffb1b1!important}
 @media(max-width:760px){.topbar-notice{max-width:30vw;font-size:8px}.topbar-right{flex-wrap:wrap!important}.options-menu{right:0}.wifi-welcome-qr{transform:scale(.9025)!important}.olympic-avatar{height:clamp(110px,20vh,160px)!important}.olympic-avatar .custom-character{width:clamp(78px,23vw,115px)!important}.tie-break-winner .custom-character{width:150px!important;height:190px!important}.tiebreaker-card .tie-player .custom-character{width:clamp(100px,38vw,180px)!important;max-height:36vh!important}}
+
+.player-question-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;writing-mode:horizontal-tb!important;line-height:1.18!important;white-space:normal!important;transform:none!important;margin-inline:auto!important}
