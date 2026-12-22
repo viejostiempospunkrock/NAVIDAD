@@ -2521,3 +2521,6 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .olympic-platform .olympic-points{width:auto!important;display:inline-flex!important;margin:0!important;color:#49ed8e!important;font-size:clamp(12px,1.3vw,17px)!important}
 
 .game-shell:has(.wifi-welcome-screen) .live-pill{display:none!important}
+
+.connected-count-pill{min-width:88px;justify-content:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.connected-count-pill i{flex:0 0 8px}
