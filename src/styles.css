@@ -2697,3 +2697,53 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .reveal-clean-layout .reveal-card-main{grid-template-columns:28px minmax(0,1fr)!important;align-items:center!important;}
 .reveal-clean-layout .reveal-card-main h3{align-self:center!important;width:100%!important;text-align:center!important;writing-mode:horizontal-tb!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:clamp(18px,1.8vw,28px)!important;line-height:1.25!important;}
 @media(max-width:760px){.tiebreaker-card .tie-player .custom-character{height:min(72cqh,72cqw)!important;max-width:88cqw!important}.reveal-clean-layout>h2{font-size:clamp(19px,5vw,27px)!important}.reveal-clean-layout .reveal-card-main h3{font-size:clamp(15px,3.8vw,21px)!important}}
+
+
+/* Corrección estructural de la pantalla de revelación: letra separada y texto centrado en todo el ancho. */
+.reveal-clean-layout .reveal-answer-card .reveal-card-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:clamp(6px,1vh,12px)!important;
+  min-width:0!important;
+  width:100%!important;
+}
+.reveal-clean-layout .reveal-answer-card .reveal-answer-letter{
+  align-self:flex-start!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  margin:0!important;
+}
+.reveal-clean-layout .reveal-answer-card .reveal-card-main h3{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:2.2em!important;
+  margin:0!important;
+  padding:4px 8px!important;
+  text-align:center!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  transform:none!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  font-size:clamp(18px,1.8vw,28px)!important;
+  line-height:1.25!important;
+}
+.reveal-clean-layout .reveal-answer-card .reveal-card-image{
+  flex:1 1 0!important;
+  width:100%!important;
+  min-height:0!important;
+}
+@media(max-width:760px){
+ .reveal-clean-layout .reveal-answer-card .reveal-card-main h3{font-size:clamp(15px,3.8vw,21px)!important;min-height:2em!important}
+}
