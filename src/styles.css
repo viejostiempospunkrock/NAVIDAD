@@ -2496,3 +2496,15 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .reveal-answer-letter{background:transparent!important;border:0!important;box-shadow:none!important;min-width:24px!important;width:24px!important;height:auto!important;padding:0!important;align-self:flex-start!important}
 .reveal-card-main{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;align-items:start!important;gap:8px!important}.reveal-card-main h3{margin:0!important}
 .olympic-points{color:#55e38b!important}.score-card .championship-rankings{padding-bottom:4px!important}
+
+/* Transparencia total de paneles de sala, sin tocar los avatares */
+.lobby-card,.lobby-card .room-ticket,.lobby-card .room-code-block,.lobby-card .participant-slot{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
+.lobby-card .participant-slot{border-color:transparent!important}
+.lobby-card .participant-body,.lobby-card .participant-body .custom-character{background:transparent!important}
+.topbar:has(.topbar-question-timer) .live-pill{display:none!important}
+.reveal-answer-card .reveal-card-main{grid-template-columns:28px minmax(0,1fr)!important}
+.reveal-answer-letter{display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;font-size:clamp(18px,1.8vw,26px)!important;font-weight:950!important;line-height:1.1!important}
+.olympic-avatar{overflow:visible!important;isolation:isolate!important}.olympic-avatar .custom-character{display:block!important;position:relative!important;overflow:visible!important;transform:none!important}
+.olympic-avatar .custom-character .character-body{position:relative!important;z-index:1!important;display:block!important;object-fit:contain!important}
+.olympic-avatar .custom-character .character-face{position:absolute!important;z-index:2!important;object-fit:contain!important}
+.olympic-points{color:#48e28a!important;font-weight:900!important}
