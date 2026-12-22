@@ -2487,3 +2487,37 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .game-main:has(.score-card)>.host-heading,.game-main:has(.score-card)>.progress-track{display:none!important}
 @keyframes timerUrgent{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(max-width:760px){.wifi-welcome-screen{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important}.wifi-welcome-qr{grid-column:1;grid-row:2;width:min(70vw,45vh)!important;height:min(70vw,45vh)!important;justify-self:center}.wifi-open-room-button{grid-row:3;justify-self:center}.lobby-status-strip{width:100%;gap:6px;padding:7px}.host-category-picker>strong{min-width:50vw}.score-card .olympic-podium{transform:translateY(-4px) scale(.84)}}
+
+.app-close-button{width:42px!important;height:40px!important;min-width:42px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#a91f35!important;border:1px solid #f15a6d!important;color:#fff!important;border-radius:10px!important;font-size:0!important}
+.app-close-button svg{width:19px;height:19px}.wifi-welcome-qr{transform:scale(.95);transform-origin:center}
+.lobby-card,.lobby-card .room-ticket,.lobby-card .participant-slot{background:transparent!important;box-shadow:none!important}.lobby-card .room-ticket,.lobby-card .participant-slot{border-color:rgba(86,155,220,.2)!important}
+.slot-machine .slot-item>span,.slot-machine .slot-result-item>span{transform:scale(2);transform-origin:center bottom}.slot-machine .slot-item,.slot-machine .slot-result-item{overflow:visible!important}
+.category-result-announcement .category-announcement-avatar{transform:scale(1.15);transform-origin:center bottom}.tie-break-winner>span{transform:scale(1.2);transform-origin:center bottom}
+.reveal-answer-letter{background:transparent!important;border:0!important;box-shadow:none!important;min-width:24px!important;width:24px!important;height:auto!important;padding:0!important;align-self:flex-start!important}
+.reveal-card-main{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;align-items:start!important;gap:8px!important}.reveal-card-main h3{margin:0!important}
+.olympic-points{color:#55e38b!important}.score-card .championship-rankings{padding-bottom:4px!important}
+
+/* Transparencia total de paneles de sala, sin tocar los avatares */
+.lobby-card,.lobby-card .room-ticket,.lobby-card .room-code-block,.lobby-card .participant-slot{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
+.lobby-card .participant-slot{border-color:transparent!important}
+.lobby-card .participant-body,.lobby-card .participant-body .custom-character{background:transparent!important}
+.topbar:has(.topbar-question-timer) .live-pill{display:none!important}
+.reveal-answer-card .reveal-card-main{grid-template-columns:28px minmax(0,1fr)!important}
+.reveal-answer-letter{display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;font-size:clamp(18px,1.8vw,26px)!important;font-weight:950!important;line-height:1.1!important}
+.olympic-avatar{overflow:visible!important;isolation:isolate!important}.olympic-avatar .custom-character{display:block!important;position:relative!important;overflow:visible!important;transform:none!important}
+.olympic-avatar .custom-character .character-body{position:relative!important;z-index:1!important;display:block!important;object-fit:contain!important}
+.olympic-avatar .custom-character .character-face{position:absolute!important;z-index:2!important;object-fit:contain!important}
+.olympic-points{color:#48e28a!important;font-weight:900!important}
+
+/* Composición del personaje: rostro superpuesto al cuerpo, sin separación */
+.olympic-avatar .custom-character{position:relative!important;display:inline-block!important;width:clamp(78px,9vw,124px)!important;height:100%!important}
+.olympic-avatar .character-body{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+.olympic-avatar .character-face{position:absolute!important;left:33%!important;top:8%!important;width:34%!important;height:25%!important;object-fit:cover!important;z-index:2!important}
+.topbar:has(.topbar-question-timer) .live-pill{display:none!important}
+
+.game-shell:has(.question-card) .live-pill,.game-shell:has(.reveal-card) .live-pill{display:none!important}
+.olympic-platform{flex-wrap:wrap!important;align-content:center!important;column-gap:8px!important;row-gap:1px!important}
+.olympic-platform .olympic-name{width:auto!important;min-height:0!important;display:inline-flex!important;padding:0!important}
+.olympic-platform .olympic-points{width:auto!important;display:inline-flex!important;margin:0!important;color:#49ed8e!important;font-size:clamp(12px,1.3vw,17px)!important}
+
+.game-shell:has(.wifi-welcome-screen) .live-pill{display:none!important}
