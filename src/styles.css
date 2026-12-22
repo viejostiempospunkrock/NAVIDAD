@@ -2470,3 +2470,5 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .question-card .host-footer{justify-content:flex-end!important;border:0!important;padding-top:0!important;margin-top:auto!important}
 @media(max-width:900px){.topbar .topbar-right{gap:5px;flex-wrap:wrap}.npc-tools-top{order:0}.topbar .secondary-action,.topbar .start-game-button{font-size:8px;padding:6px 8px}}
 @media(max-width:600px){.game-shell .topbar{height:auto;min-height:64px}.topbar .topbar-right{justify-content:flex-start;flex-wrap:wrap}.npc-tools-top{width:auto}.npc-tools-top .secondary-action{flex:0 0 auto}.lobby-card .lobby-toolbar{width:100%}}
+
+.app-shell{grid-template-rows:64px minmax(0,1fr)!important}
