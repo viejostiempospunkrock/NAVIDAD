@@ -2524,3 +2524,53 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 
 .connected-count-pill{min-width:88px;justify-content:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .connected-count-pill i{flex:0 0 8px}
+
+
+/* Ajustes integrales de barra y pantallas - diciembre 2026 */
+.topbar{position:relative;z-index:40;min-height:64px}
+.topbar-right{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.options-menu-wrap{position:relative;display:inline-flex}
+.options-menu-button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px!important;white-space:nowrap;font-size:10px!important;font-weight:900}
+.options-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:1000;display:flex;flex-direction:column;gap:12px;min-width:270px;padding:14px;border:1px solid rgba(94,177,255,.42);border-radius:14px;background:rgba(5,18,43,.97);box-shadow:0 18px 48px #0009;backdrop-filter:blur(18px)}
+.options-menu .editor-open-button{min-height:40px;padding:10px 14px;border-radius:9px}
+.options-volume{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#d8eaff;font-size:10px;font-weight:900}
+.options-volume>span{flex:1}.options-volume button{width:34px;height:34px;border:1px solid rgba(106,177,255,.4);border-radius:8px;background:#102a52;color:#fff;font-size:19px;font-weight:900;display:grid;place-items:center}.options-volume b{min-width:36px;text-align:right;color:#7fe7ff}
+.topbar-notice{max-width:min(28vw,360px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9ef0bf;font-size:10px;font-weight:800}
+.topbar-open-room{min-height:38px!important;padding:8px 14px!important}
+.wifi-welcome-qr{transform:scale(.9025)!important;transform-origin:center}
+.wifi-open-room-button:not(.topbar-open-room){display:none!important}
+.lobby-status-strip{display:none!important}
+.participant-slot{border-color:transparent!important;box-shadow:none!important}
+.participant-name-row{display:flex;align-items:center;justify-content:center;gap:5px;max-width:100%;width:100%}
+.participant-name-row>b{min-width:0;overflow-wrap:anywhere}
+.participant-grid-dynamic .participant-kick-button{position:static!important;flex:0 0 22px;width:22px!important;height:22px!important;min-width:22px!important;opacity:.95!important;transform:none!important}
+.participant-grid-dynamic .participant-slot{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slot-strip{filter:none!important;animation:slot-reel-run 5.5s linear infinite!important}
+.slot-machine:has(.slot-result-item) .slot-strip{animation:none!important}
+.category-stage:has(.chooser-player-display) .chooser-player-display .custom-character{transform:scale(1.1);transform-origin:center bottom}
+.category-stage:has(.chooser-player-display) .chooser-player-display>span:not(.custom-character){transform:scale(1.1)}
+.category-stage:has(.chooser-player-display)>.gold-kicker{display:none!important}
+.category-stage:has(.chooser-player-display) .chooser-turn-label{margin:0!important}
+.category-result-announcement .category-announcement-avatar,.category-stage:not(:has(.chooser-player-display)) .chosen-player .custom-character{transform:scale(1.2);transform-origin:center bottom}
+.category-stage:not(:has(.chooser-player-display)) .chosen-player>span:not(.custom-character){transform:scale(1.2)}
+.question-card h2{width:100%;text-align:center!important;align-self:center!important;display:flex;align-items:center;justify-content:center;min-height:2.3em;margin:auto 0!important;line-height:1.18!important;writing-mode:horizontal-tb!important;transform:none!important}
+.reveal-clean-layout>h2{text-align:center!important;align-self:center!important;width:100%}
+.olympic-avatar{height:clamp(160px,25vh,250px)!important;margin-bottom:-3px!important}
+.olympic-avatar .custom-character{width:clamp(116px,14vw,190px)!important;height:100%!important}
+.olympic-avatar .character-face{left:33%!important;top:8%!important;width:34%!important;height:25%!important;object-fit:cover!important}
+.olympic-podium-step .olympic-platform{position:relative;z-index:1}
+.olympic-platform .olympic-name,.olympic-platform .olympic-points{display:inline-flex!important;align-items:center;justify-content:center}
+.olympic-platform .olympic-points{color:#4cf28e!important}
+.tie-break-winner>span{transform:scale(1.92)!important;transform-origin:center bottom}
+.tie-break-winner .custom-character{width:205px!important;height:250px!important}
+.tie-break-winner .gold-kicker{margin:12px 0 0;color:#56ee9a;font-size:clamp(22px,3vw,36px);font-weight:1000;letter-spacing:.15em}
+.tiebreaker-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important}
+.tiebreaker-card>h2,.tiebreaker-card>.stage-description{text-align:center!important;align-self:stretch!important;margin:0!important}
+.tiebreaker-card .tie-players{flex:1 1 auto!important;width:100%!important;min-height:0!important;display:flex!important;align-items:stretch!important;justify-content:center!important;gap:clamp(12px,2vw,28px)!important}
+.tiebreaker-card .tie-player{flex:1 1 0!important;max-width:50%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+.tiebreaker-card .tie-player>span{flex:1 1 auto!important;min-height:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.tiebreaker-card .tie-player .custom-character{width:clamp(170px,27vw,360px)!important;height:100%!important;max-height:42vh!important}
+.tiebreaker-card .tie-player>span:not(:has(.custom-character)){font-size:clamp(120px,20vw,240px)!important}
+.duel-host-actions{display:flex!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
+.duel-end-meeting-button{border-color:rgba(255,110,110,.55)!important;color:#ffb1b1!important}
+@media(max-width:760px){.topbar-notice{max-width:30vw;font-size:8px}.topbar-right{flex-wrap:wrap!important}.options-menu{right:0}.wifi-welcome-qr{transform:scale(.9025)!important}.olympic-avatar{height:clamp(110px,20vh,160px)!important}.olympic-avatar .custom-character{width:clamp(78px,23vw,115px)!important}.tie-break-winner .custom-character{width:150px!important;height:190px!important}.tiebreaker-card .tie-player .custom-character{width:clamp(100px,38vw,180px)!important;max-height:36vh!important}}
