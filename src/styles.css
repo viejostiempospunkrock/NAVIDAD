@@ -2487,3 +2487,12 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .game-main:has(.score-card)>.host-heading,.game-main:has(.score-card)>.progress-track{display:none!important}
 @keyframes timerUrgent{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(max-width:760px){.wifi-welcome-screen{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important}.wifi-welcome-qr{grid-column:1;grid-row:2;width:min(70vw,45vh)!important;height:min(70vw,45vh)!important;justify-self:center}.wifi-open-room-button{grid-row:3;justify-self:center}.lobby-status-strip{width:100%;gap:6px;padding:7px}.host-category-picker>strong{min-width:50vw}.score-card .olympic-podium{transform:translateY(-4px) scale(.84)}}
+
+.app-close-button{width:42px!important;height:40px!important;min-width:42px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#a91f35!important;border:1px solid #f15a6d!important;color:#fff!important;border-radius:10px!important;font-size:0!important}
+.app-close-button svg{width:19px;height:19px}.wifi-welcome-qr{transform:scale(.95);transform-origin:center}
+.lobby-card,.lobby-card .room-ticket,.lobby-card .participant-slot{background:transparent!important;box-shadow:none!important}.lobby-card .room-ticket,.lobby-card .participant-slot{border-color:rgba(86,155,220,.2)!important}
+.slot-machine .slot-item>span,.slot-machine .slot-result-item>span{transform:scale(2);transform-origin:center bottom}.slot-machine .slot-item,.slot-machine .slot-result-item{overflow:visible!important}
+.category-result-announcement .category-announcement-avatar{transform:scale(1.15);transform-origin:center bottom}.tie-break-winner>span{transform:scale(1.2);transform-origin:center bottom}
+.reveal-answer-letter{background:transparent!important;border:0!important;box-shadow:none!important;min-width:24px!important;width:24px!important;height:auto!important;padding:0!important;align-self:flex-start!important}
+.reveal-card-main{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;align-items:start!important;gap:8px!important}.reveal-card-main h3{margin:0!important}
+.olympic-points{color:#55e38b!important}.score-card .championship-rankings{padding-bottom:4px!important}
