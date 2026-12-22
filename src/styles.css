@@ -2576,3 +2576,90 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 @media(max-width:760px){.topbar-notice{max-width:30vw;font-size:8px}.topbar-right{flex-wrap:wrap!important}.options-menu{right:0}.wifi-welcome-qr{transform:scale(.9025)!important}.olympic-avatar{height:clamp(110px,20vh,160px)!important}.olympic-avatar .custom-character{width:clamp(78px,23vw,115px)!important}.tie-break-winner .custom-character{width:150px!important;height:190px!important}.tiebreaker-card .tie-player .custom-character{width:clamp(100px,38vw,180px)!important;max-height:36vh!important}}
 
 .player-question-title{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important;writing-mode:horizontal-tb!important;line-height:1.18!important;white-space:normal!important;transform:none!important;margin-inline:auto!important}
+
+
+/* Corrección: OPCIONES es una pantalla propia y el botón no recorta su texto. */
+.topbar .options-menu-button{
+  width:auto!important;
+  min-width:124px!important;
+  min-height:38px!important;
+  flex:0 0 auto!important;
+  justify-content:center!important;
+  padding:9px 16px!important;
+  gap:8px!important;
+  white-space:nowrap!important;
+  font-size:11px!important;
+  letter-spacing:.04em!important;
+}
+.options-screen{
+  width:min(760px,calc(100% - 32px))!important;
+  min-height:min(520px,calc(100% - 32px))!important;
+  margin:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:28px!important;
+  padding:clamp(24px,4vw,48px)!important;
+}
+.options-screen h1{margin:0!important;text-align:center!important;font-size:clamp(28px,4vw,46px)!important;letter-spacing:.12em!important}
+.options-library-button{min-width:min(360px,100%)!important;min-height:54px!important;font-size:13px!important}
+.options-screen-volume{
+  width:min(440px,100%)!important;
+  justify-content:center!important;
+  gap:12px!important;
+  flex-wrap:wrap!important;
+  font-size:13px!important;
+}
+.options-screen-volume>span{flex:1 0 100%;text-align:center!important;font-size:12px!important}
+.options-screen-volume button{width:42px!important;height:42px!important;font-size:23px!important}
+.options-screen-volume b{min-width:48px!important;font-size:15px!important}
+.wifi-welcome-screen{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:clamp(16px,3vh,34px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(18px,3vh,30px)!important;
+  text-align:center!important;
+}
+.wifi-welcome-copy{
+  width:100%!important;
+  margin:0!important;
+  align-self:center!important;
+  text-align:center!important;
+}
+.wifi-welcome-copy h2{
+  width:100%!important;
+  margin:0!important;
+  text-align:center!important;
+  font-size:clamp(28px,4vw,48px)!important;
+}
+.wifi-welcome-copy p{
+  margin:10px auto 0!important;
+  text-align:center!important;
+  max-width:90%!important;
+}
+.wifi-welcome-qr{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  align-self:center!important;
+  justify-self:center!important;
+  width:min(42vw,48vh,440px)!important;
+  height:min(42vw,48vh,440px)!important;
+  max-width:440px!important;
+  max-height:440px!important;
+  margin:0 auto!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+}
+.wifi-welcome-qr img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:760px){
+  .options-screen{min-height:calc(100% - 20px)!important;gap:22px!important}
+  .topbar .options-menu-button{min-width:116px!important;padding:8px 12px!important;font-size:10px!important}
+  .wifi-welcome-qr{width:min(70vw,42vh)!important;height:min(70vw,42vh)!important}
+}
