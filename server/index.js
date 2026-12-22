@@ -513,7 +513,7 @@ io.on('connection', socket => {
       for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
-      for (const player of room.players.values()) if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);
+      for (const player of room.players.values()) { if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100); if (player.answer === null || player.answer === undefined) player.responseTimeTotal = (player.responseTimeTotal || 0) + (Number(room.secondsSetting || 30) * 1000 + 1); }
       room.scoredQuestionNumber = room.questionNumber;
     }
     if(patch?.stage==='score'&&room.scoredQuestionNumber===room.questionNumber&&!room.duel)room.duelOffer=true;
