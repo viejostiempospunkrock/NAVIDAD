@@ -38,7 +38,6 @@ export default function App(){
  const [setupStep,setSetupStep]=useState(1),[showCharacterPreview,setShowCharacterPreview]=useState(false);
  const [answer,setAnswer]=useState(null),[sent,setSent]=useState(false),[seconds,setSeconds]=useState(30),[left,setLeft]=useState(30),[duelSignalActive,setDuelSignalActive]=useState(false);
  const [duelTestPhase,setDuelTestPhase]=useState('closed');
-  const [hostCategoryIndex,setHostCategoryIndex]=useState(0);
  const [npcCount,setNpcCount]=useState(5);
  const [running,setRunning]=useState(false),[revealed,setRevealed]=useState(0),[points,setPoints]=useState(100);
  const [qrData,setQrData]=useState(''),[wifiQrData,setWifiQrData]=useState(''),[notice,setNotice]=useState(''),[joinError,setJoinError]=useState('');
