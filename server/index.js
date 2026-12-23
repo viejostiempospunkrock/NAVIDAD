@@ -179,10 +179,10 @@ function finishSurpriseDuel(room,winnerId,reason='') {
   }
   clearDuelTimers(room);
   const winner=winnerId?room.players.get(winnerId):null;
-  const testMode=Boolean(duel.testMode),bonusPoints=!testMode&&winner?Math.max(1,Number(room.pointsPerCorrect??100)):0,scoreChanges=[];
+  const testMode=Boolean(duel.testMode),bonusPoints=!testMode&&winner?100:0,scoreChanges=[];
   if(!testMode&&duel.challenge==='bomb'){
-    for(const id of duel.playerIds){if(id===duel.holderId)continue;const survivor=room.players.get(id);if(!survivor)continue;const from=Number(survivor.points)||0,to=from+Math.max(1,Number(room.pointsPerCorrect??100));survivor.points=to;scoreChanges.push({id,from,to});}
-  }else if(winner&&bonusPoints){const from=Number(winner.points)||0,to=from+bonusPoints;winner.points=to;scoreChanges.push({id:winner.id,from,to});}
+    for(const id of duel.playerIds){if(id===duel.holderId)continue;const survivor=room.players.get(id);if(!survivor)continue;const from=Number(survivor.points)||0,to=from+100;survivor.points=to;scoreChanges.push({id,from,to});}
+  }else if(winner&&bonusPoints){const from=Number(winner.points)||0,to=from+100;winner.points=to;scoreChanges.push({id:winner.id,from,to});}
   const returnStage=testMode?'welcome':'score';
   const choices={...(duel.choices||{})};if(duel.challenge==='bomb'&&duel.holderId)choices[duel.holderId]='Tenía la bomba al terminar';for(const id of duel.playerIds)if(!choices[id])choices[id]=duel.challenge==='bomb'?'No tuvo la bomba al terminar':'No realizó una acción';
   const loserId=duel.challenge==='bomb'?(duel.holderId||null):(winner?duel.playerIds.find(id=>id!==winner.id)||null:null);
