@@ -2795,3 +2795,28 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .reveal-answer-player>span:not(.custom-character){font-size:clamp(22px,2.5vw,34px)!important;line-height:1!important;}
 .reveal-answer-player small{max-width:58px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:clamp(8px,.7vw,10px)!important;color:#d7eaff!important;}
 @media(max-width:760px){.tiebreaker-card .tie-players{grid-template-columns:repeat(2,minmax(0,1fr))!important}.reveal-answer-player .custom-character{width:24px!important;height:31px!important}.reveal-answer-player small{font-size:7px!important}}
+
+
+/* Ajustes finales de mejoras: controles separados, puntos animados y ganador. */
+.options-screen-volume{width:min(500px,100%)!important;gap:10px!important;padding:12px 16px!important;border:1px solid rgba(106,177,255,.18)!important;border-radius:12px!important;background:rgba(7,24,52,.5)!important}
+.options-screen-volume+.options-screen-volume{margin-top:-12px!important}
+.options-screen-volume>span{flex:1 0 100%!important;text-align:center!important;letter-spacing:.08em!important}
+.options-screen-volume button{flex:0 0 42px!important}
+.options-screen-volume b{min-width:48px!important}
+.question-meta>span:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.final-winner-screen{width:min(100%,1100px)!important;min-height:min(100%,680px)!important;height:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:clamp(8px,1.6vh,18px)!important;overflow:visible!important;text-align:center!important;padding:clamp(12px,2.5vh,28px)!important}
+.final-winner-screen .final-kicker{font-size:clamp(16px,2vw,24px)!important;letter-spacing:.2em!important}
+.final-winner-screen h2{font-size:clamp(22px,3.5vw,42px)!important;line-height:1.12!important;margin:0!important}
+.final-winner-subtitle{color:#cbd8ea;font-size:clamp(13px,1.4vw,18px)}
+.final-winner-avatar{width:min(38vw,38vh,390px)!important;height:min(48vh,460px)!important;min-height:210px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;flex:0 1 auto!important}
+.final-winner-avatar>.custom-character{display:block!important;position:relative!important;width:100%!important;height:100%!important;aspect-ratio:58/76!important;overflow:visible!important}
+.final-winner-avatar .character-body{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important}
+.final-winner-avatar .character-face{position:absolute!important;left:24%!important;top:21%!important;width:52%!important;height:39%!important;object-fit:contain!important;object-position:center center!important;z-index:2!important}
+.final-winner-avatar>span:not(.custom-character){font-size:min(32vw,35vh)!important;line-height:1!important}
+.final-winner-name{font-size:clamp(26px,4vw,48px)!important;font-weight:1000!important;color:#ffe6a0!important;text-shadow:0 4px 22px #000b!important;overflow-wrap:anywhere}
+.final-winner-score{font-size:clamp(12px,1.3vw,17px)!important;color:#b8c8dc!important;font-weight:900!important;letter-spacing:.14em!important}
+.final-winner-screen>.primary-button{margin-top:clamp(4px,1vh,12px)!important;min-width:min(280px,90%)!important;justify-content:center!important}
+.olympic-avatar .custom-character{aspect-ratio:58/76!important}
+.olympic-avatar .character-face{left:24%!important;top:21%!important;width:52%!important;height:39%!important;object-fit:contain!important;object-position:center center!important;z-index:2!important}
+.reveal-answer-player .custom-character{width:calc(clamp(26px,3vw,42px)*1.1)!important;height:calc(clamp(34px,4vw,54px)*1.1)!important}
+@media(max-width:760px){.reveal-answer-player .custom-character{width:26.4px!important;height:34.1px!important}.final-winner-avatar{width:min(65vw,38vh,300px)!important;height:min(42vh,340px)!important;min-height:170px!important}.final-winner-screen{gap:8px!important;padding:10px!important}.final-winner-screen h2{font-size:clamp(20px,5vw,30px)!important}}

@@ -82,7 +82,7 @@ function publicRoom(room) {
   const category = room.categoryState;
   const tie = room.tieBreaker;
   return {
-    code: room.code, stage: room.stage, questionNumber: room.questionNumber, lastDisconnectedName: room.lastDisconnectedName || '',
+    code: room.code, stage: room.stage, questionNumber: room.questionNumber, totalQuestions: room.totalQuestions || 0, scoreAnimation: room.scoreAnimation || null, lastDisconnectedName: room.lastDisconnectedName || '',
     question: room.question, secondsSetting: room.secondsSetting,
     secondsLeft: room.secondsLeft, revealedCount: room.revealedCount,
     players: [...room.players.values()].map(({ id, name, avatar, character, answer, answerTime, responseTimeTotal, points, action, online, actionAt, npc }) => ({ id, name, avatar, character, answer, answerTime, responseTimeTotal: responseTimeTotal || 0, points, action, online, actionAt, npc: Boolean(npc) })),
@@ -179,17 +179,19 @@ function finishSurpriseDuel(room,winnerId,reason='') {
   }
   clearDuelTimers(room);
   const winner=winnerId?room.players.get(winnerId):null;
-  const testMode=Boolean(duel.testMode),bonusPoints=!testMode&&winner?Math.max(1,Number(room.pointsPerCorrect??100)):0;
-  if(winner&&bonusPoints)winner.points=(Number(winner.points)||0)+bonusPoints;
+  const testMode=Boolean(duel.testMode),bonusPoints=!testMode&&winner?Math.max(1,Number(room.pointsPerCorrect??100)):0,scoreChanges=[];
+  if(!testMode&&duel.challenge==='bomb'){
+    for(const id of duel.playerIds){if(id===duel.holderId)continue;const survivor=room.players.get(id);if(!survivor)continue;const from=Number(survivor.points)||0,to=from+Math.max(1,Number(room.pointsPerCorrect??100));survivor.points=to;scoreChanges.push({id,from,to});}
+  }else if(winner&&bonusPoints){const from=Number(winner.points)||0,to=from+bonusPoints;winner.points=to;scoreChanges.push({id:winner.id,from,to});}
   const returnStage=testMode?'welcome':'score';
   const choices={...(duel.choices||{})};if(duel.challenge==='bomb'&&duel.holderId)choices[duel.holderId]='Tenía la bomba al terminar';for(const id of duel.playerIds)if(!choices[id])choices[id]=duel.challenge==='bomb'?'No tuvo la bomba al terminar':'No realizó una acción';
   const loserId=duel.challenge==='bomb'?(duel.holderId||null):(winner?duel.playerIds.find(id=>id!==winner.id)||null:null);
-  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,loserId,bonusPoints,reason,returnStage,testMode,choices};
+  room.duelResult={id:duel.id,challenge:duel.challenge,playerIds:[...duel.playerIds],winnerId:winner?.id||null,loserId,bonusPoints,scoreChanges,reason,returnStage,testMode,choices};
   room.duel=null;room.stage='duel-result';broadcast(room);
   const resultId=room.duelResult.id;
   room.duelReturnTimer=setTimeout(()=>{
     if(room.stage==='duel-result'&&room.duelResult?.id===resultId){
-      room.duelResult=null;room.stage=returnStage;room.duelReturnTimer=null;broadcast(room);
+      room.duelResult=null;room.stage=returnStage;room.duelReturnTimer=null;if(returnStage==='score'&&scoreChanges.length)room.scoreAnimation={id:crypto.randomUUID(),startedAt:Date.now(),changes:scoreChanges};broadcast(room);
     }
   },5500);
 }
@@ -274,7 +276,7 @@ app.use((error, _req, res, _next) => {
 io.on('connection', socket => {
   socket.on('host:create-room', (_payload, callback) => {
     const code = makeCode();
-    const room = { code, lastDisconnectedName: '', hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), npcTimers: [], npcScheduledKey: null, tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
+    const room = { code, lastDisconnectedName: '', hostId: socket.id, stage: 'welcome', questionNumber: 1, question: null, totalQuestions: 0, scoreAnimation: null, secondsSetting: 30, secondsLeft: 30, revealedCount: 0, pointsPerCorrect: 100, scoredQuestionNumber: 0, players: new Map(), npcTimers: [], npcScheduledKey: null, tieBreaker: null, tieBreakOrder: [], categoryState: null, duel: null, duelResult: null, duelUsed: false, duelOffer: false, duelTimer: null, duelReturnTimer: null, duelSignalTimer: null, duelTieTimer: null, duelFinishTimer: null };
     rooms.set(code, room); socket.join(code); socketRooms.set(socket.id, code);
     callback?.({ ok: true, room: publicRoom(room), addresses: getAddresses(), port: PORT });
   });
@@ -498,7 +500,7 @@ io.on('connection', socket => {
   socket.on('host:update-room', (patch, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
     if (!room || room.hostId !== socket.id) return callback?.({ ok: false, error: 'Solo el presentador puede controlar la sala.' });
-    for (const key of ['stage', 'questionNumber', 'question', 'secondsSetting', 'secondsLeft', 'revealedCount', 'pointsPerCorrect']) {
+    for (const key of ['stage', 'questionNumber', 'question', 'totalQuestions', 'secondsSetting', 'secondsLeft', 'revealedCount', 'pointsPerCorrect']) {
       if (Object.hasOwn(patch || {}, key)) room[key] = patch[key];
     }
     if (patch?.stage === 'question') { room.tieBreakOrder = []; room.questionStartedAt = Date.now(); for (const player of room.players.values()) { player.answer = null; player.answerTime = null; } }
@@ -513,7 +515,9 @@ io.on('connection', socket => {
       for (const player of room.players.values()) { player.points = 0; player.answer = null; }
     }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
-      for (const player of room.players.values()) { if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100); if (player.answer === null || player.answer === undefined) player.responseTimeTotal = (player.responseTimeTotal || 0) + (Number(room.secondsSetting || 30) * 1000 + 1); }
+      const scoreChanges=[];
+      for (const player of room.players.values()) { const from=Number(player.points)||0;if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);if(player.points!==from)scoreChanges.push({id:player.id,from,to:player.points});if (player.answer === null || player.answer === undefined) player.responseTimeTotal = (player.responseTimeTotal || 0) + (Number(room.secondsSetting || 30) * 1000 + 1); }
+      room.scoreAnimation={id:crypto.randomUUID(),startedAt:Date.now(),changes:scoreChanges};
       room.scoredQuestionNumber = room.questionNumber;
     }
     if(patch?.stage==='score'&&room.scoredQuestionNumber===room.questionNumber&&!room.duel)room.duelOffer=true;
