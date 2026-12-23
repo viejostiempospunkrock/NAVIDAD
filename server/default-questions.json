@@ -1766,5 +1766,107 @@
     "correctSound": "",
     "tournamentSound": "",
     "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-8",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué ingrediente hace que la mayonesa emulsione y no se separe el aceite del resto?",
+    "image": "",
+    "options": [
+      {
+        "text": "El vinagre",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La yema de huevo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La sal",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El jugo de limón",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-9",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿Qué país es considerado el lugar de origen del café como bebida, según la tradición histórica?",
+    "image": "",
+    "options": [
+      {
+        "text": "Brasil",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Yemen",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Etiopía",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Turquía",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-comida-y-curiosidades-10",
+    "trivia": "Comida y curiosidades",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Qué nombre recibe el proceso químico responsable del dorado y desarrollo de aromas de la carne al cocinarla a altas temperaturas?",
+    "image": "",
+    "options": [
+      {
+        "text": "Fermentación láctica",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Caramelización",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Reacción de Maillard",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Oxidación lipídica",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
   }
 ]
