@@ -3840,5 +3840,285 @@
     "correctSound": "",
     "tournamentSound": "",
     "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-1",
+    "trivia": "ESCENAS",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿De qué película es esta escena?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena01.mp4",
+    "options": [
+      {
+        "text": "Ace Ventura",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ace Ventura 2",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tonto y retonto",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Todopoderoso",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-2",
+    "trivia": "ESCENAS",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Qué actor interpreta a Rasputia?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena02.mp4",
+    "options": [
+      {
+        "text": "Martin Lawrence",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Eddie Murphy",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Chris Rock",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Jamie Foxx",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-3",
+    "trivia": "ESCENAS",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿De qué película es este fragmento?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena03.mp4",
+    "options": [
+      {
+        "text": "El mundo perdido",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Viaje al centro de la Tierra",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La tierra perdida",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La isla misteriosa",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-4",
+    "trivia": "ESCENAS",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Qué objeto verde aparece en el fragmento?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena04.mp4",
+    "options": [
+      {
+        "text": "Una gorra",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un sombrero",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una vincha",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un pañuelo",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-5",
+    "trivia": "ESCENAS",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Qué les dice Cindy a los asesinos?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena05.mp4",
+    "options": [
+      {
+        "text": "Son unos monstruos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Son unos locos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Son unos enfermos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Son unos animales",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-6",
+    "trivia": "ESCENAS",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿De qué color son los anteojos del personaje principal?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena06.mp4",
+    "options": [
+      {
+        "text": "Negros",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Verdes",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Amarillos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "No tiene lentes",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-7",
+    "trivia": "ESCENAS",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "En el documento de McLovin, ¿cuál es la fecha de nacimiento que aparece?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena07.mp4",
+    "options": [
+      {
+        "text": "06/03/1998",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "30/02/1981",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "06/03/1981",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "31/11/1981",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-escenas-8",
+    "trivia": "ESCENAS",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué hay detrás de Homero?",
+    "image": "",
+    "video": "/media/ESCENAS/01_VIDEOS/escena08.mp4",
+    "options": [
+      {
+        "text": "Una ventana con cortinas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una biblioteca con libros y un cactus",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un cuadro y una lámpara",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Los premios de Lisa",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
   }
 ]
