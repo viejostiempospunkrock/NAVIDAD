@@ -39,7 +39,8 @@
       "dist/**/*",
       "server/**/*",
       "electron/**/*",
-      "package.json"
+      "package.json",
+      "MULTIMEDIA_SE_RE_PICO/**/*"
     ],
     "asar": true,
     "win": {
