@@ -2817,7 +2817,7 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .final-winner-score{font-size:clamp(12px,1.3vw,17px)!important;color:#b8c8dc!important;font-weight:900!important;letter-spacing:.14em!important}
 .final-winner-screen>.primary-button{margin-top:clamp(4px,1vh,12px)!important;min-width:min(280px,90%)!important;justify-content:center!important}
 .olympic-avatar .custom-character{aspect-ratio:58/76!important}
-.olympic-avatar .character-face{left:24%!important;top:21%!important;width:52%!important;height:39%!important;object-fit:contain!important;object-position:center center!important;z-index:2!important}
+.olympic-avatar .character-face{left:30%!important;top:5%!important;width:40%!important;height:32%!important;object-fit:contain!important;object-position:center center!important;z-index:2!important}
 .reveal-answer-player .custom-character{width:calc(clamp(26px,3vw,42px)*1.1)!important;height:calc(clamp(34px,4vw,54px)*1.1)!important}
 @media(max-width:760px){.reveal-answer-player .custom-character{width:26.4px!important;height:34.1px!important}.final-winner-avatar{width:min(65vw,38vh,300px)!important;height:min(42vh,340px)!important;min-height:170px!important}.final-winner-screen{gap:8px!important;padding:10px!important}.final-winner-screen h2{font-size:clamp(20px,5vw,30px)!important}}
 
