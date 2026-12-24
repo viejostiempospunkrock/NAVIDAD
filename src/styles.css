@@ -2884,3 +2884,30 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .final-winner-screen:before{background:linear-gradient(90deg,transparent,rgba(177,255,203,.85),transparent)!important}
 .final-winner-screen .final-kicker{color:#c8ffda!important}.final-winner-screen .final-winner-name{color:#fff!important}.final-winner-screen .final-winner-score{color:#d4ffe2!important}.final-winner-screen .final-winner-subtitle{color:#e0ffeb!important}
 @media(max-width:600px){.olympic-podium-stable{min-height:250px!important;gap:5px!important;padding:8px 2px 0!important}.olympic-podium-stable .olympic-avatar{height:clamp(88px,15vh,126px)!important}.olympic-podium-stable .olympic-avatar .custom-character{width:clamp(54px,20vw,82px)!important}.olympic-podium-stable .olympic-platform{padding:6px 3px 8px!important;gap:3px!important}.olympic-podium-stable .olympic-platform strong{font-size:clamp(34px,10vw,52px)!important}.olympic-podium-stable .olympic-platform .olympic-name{font-size:clamp(9px,2.7vw,12px)!important}.olympic-podium-stable .olympic-platform .olympic-points{font-size:8px!important}.olympic-podium-stable .olympic-podium-step.first .olympic-platform{height:112px!important}.olympic-podium-stable .olympic-podium-step.second .olympic-platform{height:94px!important}.olympic-podium-stable .olympic-podium-step.third .olympic-platform{height:82px!important}}
+
+
+/* Ajuste fino del podio: avatar con la misma geometría de SALA (58x75 y rostro 33/8/34/25). */
+.score-card .olympic-podium-stable{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(10px,2.2vw,24px)!important;padding-left:clamp(12px,2.5vw,28px)!important;padding-right:clamp(12px,2.5vw,28px)!important}
+.score-card .olympic-podium-stable .olympic-podium-step{min-width:0!important;align-items:center!important;justify-content:flex-end!important}
+.score-card .olympic-podium-stable .olympic-avatar{height:clamp(108px,17vh,150px)!important;min-height:108px!important;align-items:flex-end!important;justify-content:center!important;overflow:visible!important}
+.score-card .olympic-podium-stable .olympic-avatar .custom-character{width:58px!important;height:75px!important;min-width:58px!important;max-width:58px!important;flex:0 0 58px!important;position:relative!important;display:block!important;aspect-ratio:auto!important}
+.score-card .olympic-podium-stable .olympic-avatar .character-body{position:absolute!important;inset:0!important;width:58px!important;height:75px!important;object-fit:contain!important;object-position:center bottom!important}
+.score-card .olympic-podium-stable .olympic-avatar .character-face{position:absolute!important;left:33%!important;top:8%!important;width:34%!important;height:25%!important;object-fit:cover!important;object-position:center!important;border-radius:48% 48% 45% 45%!important;clip-path:ellipse(48% 49% at 50% 50%)!important;z-index:2!important}
+.score-card .olympic-podium-stable .olympic-platform{width:100%!important;min-width:0!important;height:auto!important;min-height:132px!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:10px 8px 12px!important;box-sizing:border-box!important;overflow:visible!important;text-align:center!important}
+.score-card .olympic-podium-stable .olympic-platform strong{display:block!important;width:100%!important;min-width:0!important;flex:0 0 auto!important;margin:0!important;padding:0!important;text-align:center!important;line-height:.95!important;font-size:clamp(42px,5vw,66px)!important;white-space:nowrap!important;overflow:visible!important}
+.score-card .olympic-podium-stable .olympic-platform .olympic-name{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;flex:0 0 auto!important;margin:0!important;padding:0 3px!important;box-sizing:border-box!important;text-align:center!important;font-size:clamp(11px,1.25vw,16px)!important;line-height:1.12!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important}
+.score-card .olympic-podium-stable .olympic-platform .olympic-points{display:block!important;width:100%!important;min-width:0!important;min-height:0!important;flex:0 0 auto!important;margin:0!important;padding:0!important;text-align:center!important;font-size:clamp(10px,.95vw,13px)!important;line-height:1.15!important;white-space:nowrap!important}
+.score-card .olympic-podium-stable .olympic-podium-step.first .olympic-platform{min-height:154px!important}
+.score-card .olympic-podium-stable .olympic-podium-step.second .olympic-platform{min-height:142px!important}
+.score-card .olympic-podium-stable .olympic-podium-step.third .olympic-platform{min-height:132px!important}
+@media(max-width:600px){
+ .score-card .olympic-podium-stable{gap:5px!important;padding-left:3px!important;padding-right:3px!important}
+ .score-card .olympic-podium-stable .olympic-avatar{height:104px!important;min-height:104px!important}
+ .score-card .olympic-podium-stable .olympic-platform{min-height:116px!important;padding:8px 3px 10px!important;gap:4px!important}
+ .score-card .olympic-podium-stable .olympic-podium-step.first .olympic-platform{min-height:132px!important}
+ .score-card .olympic-podium-stable .olympic-podium-step.second .olympic-platform{min-height:124px!important}
+ .score-card .olympic-podium-stable .olympic-podium-step.third .olympic-platform{min-height:116px!important}
+ .score-card .olympic-podium-stable .olympic-platform strong{font-size:clamp(38px,11vw,52px)!important}
+ .score-card .olympic-podium-stable .olympic-platform .olympic-name{font-size:clamp(9px,2.8vw,12px)!important}
+ .score-card .olympic-podium-stable .olympic-platform .olympic-points{font-size:9px!important}
+}
