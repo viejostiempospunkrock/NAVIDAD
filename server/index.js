@@ -506,9 +506,14 @@ io.on('connection', socket => {
   });
   socket.on('host:next-category-selection', (_payload, callback) => {
     const room = rooms.get(socketRooms.get(socket.id));
-    if (!room || room.hostId !== socket.id || room.stage !== 'score' || !room.categoryState) return callback?.({ ok: false, error: 'La ronda actual todavía no terminó.' });
-    if (!room.categoryState.categories.some(name => !room.categoryState.usedCategories.includes(name))) { room.stage = 'final'; }
-    else { room.scoredQuestionNumber = 0; room.questionNumber = 1; room.question = null; room.revealedCount = 0; beginCategorySpin(room); }
+    if (!room || room.hostId !== socket.id || room.stage !== 'round-winner' || !room.categoryState) return callback?.({ ok: false, error: 'La ronda actual todavía no terminó.' });
+    const available = room.categoryState.categories.filter(name => !room.categoryState.usedCategories.includes(name));
+    if (!available.length) return callback?.({ ok: false, error: 'No quedan más trivias para jugar.' });
+    room.scoredQuestionNumber = 0; room.questionNumber = 1; room.question = null; room.revealedCount = 0;
+    room.duelOffer = false; room.duel = null; room.duelResult = null; room.duelUsed = false;
+    room.tieBreaker = null; room.tieBreakResult = null; room.tieBreakOrder = [];
+    for (const player of room.players.values()) { player.points = 0; player.answer = null; player.answerTime = null; player.responseTimeTotal = 0; }
+    beginCategorySpin(room);
     callback?.({ ok: true }); broadcast(room);
   });
   socket.on('host:skip-duel-round', (_payload, callback) => {
