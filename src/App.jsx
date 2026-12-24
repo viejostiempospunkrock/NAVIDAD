@@ -39,7 +39,7 @@ export default function App(){
  const [character,setCharacter]=useState({body:initialSession?.character?.body||'ROCK',face:initialSession?.character?.face||'ALFA'});
  const [setupStep,setSetupStep]=useState(1),[showCharacterPreview,setShowCharacterPreview]=useState(false);
  const [availableCharacterFaces,setAvailableCharacterFaces]=useState(["ALFA","BETA","GAMA","OMEGA"]);
- useEffect(()=>{let active=true;Promise.all(CHARACTER_FACES.map(async face=>{try{const response=await fetch('/personajes/'+face+'.png',{method:'HEAD',cache:'no-store'});return response.ok?face:null;}catch{return null;}})).then(results=>{if(!active)return;const available=results.filter(Boolean);if(available.length){setAvailableCharacterFaces(available);setCharacter(current=>available.includes(current.face)?current:{...current,face:available[0]});}});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;Promise.all(CHARACTER_FACES.map(async face=>{try{const response=await fetch('/personajes/'+face+'.png',{method:'HEAD',cache:'no-store'});return response.ok&&response.headers.get('content-type')?.toLowerCase().includes('image')?face:null;}catch{return null;}})).then(results=>{if(!active)return;const available=results.filter(Boolean);if(available.length){setAvailableCharacterFaces(available);setCharacter(current=>available.includes(current.face)?current:{...current,face:available[0]});}});return()=>{active=false;};},[]);
  const [answer,setAnswer]=useState(null),[sent,setSent]=useState(false),[seconds,setSeconds]=useState(30),[left,setLeft]=useState(30),[duelSignalActive,setDuelSignalActive]=useState(false);
  const [duelTestPhase,setDuelTestPhase]=useState('closed');
  const [npcCount,setNpcCount]=useState(5);
