@@ -14,7 +14,7 @@ const dataDir = process.env.NAVIDAD_DATA_DIR || path.join(rootDir, 'data');
 const mediaDir = path.join(dataDir, 'media');
 const multimediaDir = path.join(rootDir, 'MULTIMEDIA_SE_RE_PICO');
 const triviaMedia = {
-  'Videojuegos': { folder: 'VIDEOJUEGOS', cover: 'videojuegos.png', imagePrefix: 'pregunta-', imageSeparator: '-', audioPrefix: 'pregunta', audioUpper: false },
+  'Videojuegos': { folder: 'VIDEOJUEGOS', cover: 'videojuegos.png', imagePrefix: 'pregunta', imageSeparator: '-', audioPrefix: 'pregunta', audioUpper: false },
   'Cultura pop, juguetes y dibujos': { folder: 'CULTURA_POP_JUGUETES_DIBUJOS', cover: 'portadapop.jpg', imagePrefix: 'pop', imageSeparator: '', audioPrefix: 'cultura', audioUpper: false },
   'Cine y series': { folder: 'CINE_Y_SERIES', cover: 'cine.jpg', imagePrefix: 'cine', imageSeparator: '', audioPrefix: 'CINE', audioUpper: true },
   'Comida y curiosidades': { folder: 'COMIDA_Y_CURIOSIDADES', cover: 'COMIDA.jpg', imagePrefix: 'comida', imageSeparator: '', audioPrefix: 'comida', audioUpper: false }
