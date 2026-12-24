@@ -12,6 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const dataDir = process.env.NAVIDAD_DATA_DIR || path.join(rootDir, 'data');
 const mediaDir = path.join(dataDir, 'media');
+const escenasVideoDir = path.join(mediaDir, 'ESCENAS', '01_VIDEOS');
 const multimediaDir = path.join(rootDir, 'MULTIMEDIA_SE_RE_PICO');
 const triviaMedia = {
   'Videojuegos': { folder: 'VIDEOJUEGOS', cover: 'videojuegos.png', imagePrefix: 'pregunta', imageSeparator: '-', audioPrefix: 'pregunta', audioUpper: false },
@@ -44,6 +45,11 @@ function attachTriviaMedia(questions) {
   });
 }
 fs.mkdirSync(mediaDir, { recursive: true });
+fs.mkdirSync(escenasVideoDir, { recursive: true });
+const escenasReadme = path.join(escenasVideoDir, 'LEEME.txt');
+if (!fs.existsSync(escenasReadme)) {
+  fs.writeFileSync(escenasReadme, 'VIDEOS DE LA TRIVIA ESCENAS\\r\\n\\r\\nCopiá acá los 8 videos con estos nombres exactos:\\r\\nescena01.mp4\\nescena02.mp4\\nescena03.mp4\\nescena04.mp4\\nescena05.mp4\\nescena06.mp4\\nescena07.mp4\\nescena08.mp4\\r\\n\\r\\nEsta carpeta está dentro de NAVIDAD-data\\\\media\\\\ESCENAS\\\\01_VIDEOS. No hace falta subir los videos a GitHub.\\r\\n', 'utf8');
+}
 const questionsFile = path.join(dataDir, 'questions.json');
 const defaultQuestionsFile = path.join(__dirname, 'default-questions.json');
 if (!fs.existsSync(questionsFile)) {
