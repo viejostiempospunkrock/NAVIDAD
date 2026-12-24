@@ -2140,5 +2140,1705 @@
     "correctSound": "",
     "tournamentSound": "",
     "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-1",
+    "trivia": "Cultura general",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Cuál es la capital de Australia?",
+    "image": "",
+    "options": [
+      {
+        "text": "Sídney",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Canberra",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Melbourne",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Perth",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-2",
+    "trivia": "Cultura general",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Qué océano es el más grande del planeta?",
+    "image": "",
+    "options": [
+      {
+        "text": "Atlántico",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Índico",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pacífico",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ártico",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-3",
+    "trivia": "Cultura general",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿En qué país se encuentra la ciudad de Kioto?",
+    "image": "",
+    "options": [
+      {
+        "text": "China",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Corea del Sur",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Japón",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tailandia",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-4",
+    "trivia": "Cultura general",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Cuál es el idioma con más hablantes nativos del mundo?",
+    "image": "",
+    "options": [
+      {
+        "text": "Inglés",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Español",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Hindi",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Chino mandarín",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-5",
+    "trivia": "Cultura general",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Cuántos lados tiene un dodecágono?",
+    "image": "",
+    "options": [
+      {
+        "text": "10",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "11",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "12",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "14",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-6",
+    "trivia": "Cultura general",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Qué país tiene forma de bota en el mapa?",
+    "image": "",
+    "options": [
+      {
+        "text": "Grecia",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Italia",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Portugal",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Croacia",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-7",
+    "trivia": "Cultura general",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Cuál es la moneda oficial de Reino Unido?",
+    "image": "",
+    "options": [
+      {
+        "text": "Euro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Libra esterlina",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Franco",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Corona",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-8",
+    "trivia": "Cultura general",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué instrumento se utiliza para medir la presión atmosférica?",
+    "image": "",
+    "options": [
+      {
+        "text": "Termómetro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Barómetro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Anemómetro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Higrómetro",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-9",
+    "trivia": "Cultura general",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿En qué continente está el desierto del Sahara?",
+    "image": "",
+    "options": [
+      {
+        "text": "Asia",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "África",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Oceanía",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "América",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-cultura-general-10",
+    "trivia": "Cultura general",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Qué elemento químico tiene el símbolo Au?",
+    "image": "",
+    "options": [
+      {
+        "text": "Plata",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Cobre",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Oro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Aluminio",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-1",
+    "trivia": "Música y cine",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Qué banda publicó el álbum The Dark Side of the Moon?",
+    "image": "",
+    "options": [
+      {
+        "text": "The Beatles",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pink Floyd",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Queen",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "The Who",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-2",
+    "trivia": "Música y cine",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Quién dirigió la película Pulp Fiction?",
+    "image": "",
+    "options": [
+      {
+        "text": "Martin Scorsese",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Quentin Tarantino",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "David Fincher",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tim Burton",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-3",
+    "trivia": "Música y cine",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Qué cantante es conocido como el Rey del Pop?",
+    "image": "",
+    "options": [
+      {
+        "text": "Prince",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Elton John",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Michael Jackson",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Freddie Mercury",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-4",
+    "trivia": "Música y cine",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿En qué saga cinematográfica aparece el planeta Tatooine?",
+    "image": "",
+    "options": [
+      {
+        "text": "Star Trek",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Star Wars",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Dune",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Alien",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-5",
+    "trivia": "Música y cine",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Qué banda argentina lanzó el álbum Canción Animal?",
+    "image": "",
+    "options": [
+      {
+        "text": "Soda Stereo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Virus",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Los Fabulosos Cadillacs",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Patricio Rey y sus Redonditos de Ricota",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-6",
+    "trivia": "Música y cine",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Quién interpretó a Jack en Titanic (1997)?",
+    "image": "",
+    "options": [
+      {
+        "text": "Brad Pitt",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Leonardo DiCaprio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Matt Damon",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Johnny Depp",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-7",
+    "trivia": "Música y cine",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Qué instrumento tocaba principalmente Kurt Cobain?",
+    "image": "",
+    "options": [
+      {
+        "text": "Bajo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Batería",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Guitarra",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Teclado",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-8",
+    "trivia": "Música y cine",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Cuál fue la primera película animada de Pixar estrenada en cines?",
+    "image": "",
+    "options": [
+      {
+        "text": "Bichos",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Toy Story",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Monsters, Inc.",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Cars",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-9",
+    "trivia": "Música y cine",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿Qué director creó la trilogía original de El padrino?",
+    "image": "",
+    "options": [
+      {
+        "text": "Francis Ford Coppola",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Steven Spielberg",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Brian De Palma",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "George Lucas",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-m-sica-y-cine-10",
+    "trivia": "Música y cine",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Qué grupo británico grabó Bohemian Rhapsody?",
+    "image": "",
+    "options": [
+      {
+        "text": "The Rolling Stones",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Queen",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Oasis",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "The Kinks",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-1",
+    "trivia": "Historia",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿En qué año comenzó la Revolución Francesa?",
+    "image": "",
+    "options": [
+      {
+        "text": "1776",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "1789",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "1810",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "1848",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-2",
+    "trivia": "Historia",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Qué civilización construyó Machu Picchu?",
+    "image": "",
+    "options": [
+      {
+        "text": "Maya",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Azteca",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Inca",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Olmeca",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-3",
+    "trivia": "Historia",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Quién fue el primer presidente de Estados Unidos?",
+    "image": "",
+    "options": [
+      {
+        "text": "Abraham Lincoln",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Thomas Jefferson",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "George Washington",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "John Adams",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-4",
+    "trivia": "Historia",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Qué muro cayó en 1989 y simbolizó el fin de una división europea?",
+    "image": "",
+    "options": [
+      {
+        "text": "Muro de Adriano",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Muro de Berlín",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Muralla China",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Muro de las Lamentaciones",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-5",
+    "trivia": "Historia",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿En qué año declaró su independencia Argentina?",
+    "image": "",
+    "options": [
+      {
+        "text": "1810",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "1816",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "1820",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "1853",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-6",
+    "trivia": "Historia",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Qué navegante llegó a América en 1492 al servicio de la Corona española?",
+    "image": "",
+    "options": [
+      {
+        "text": "Fernando de Magallanes",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Américo Vespucio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Cristóbal Colón",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Vasco da Gama",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-7",
+    "trivia": "Historia",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Quién fue conocido como el Libertador de América y cruzó los Andes?",
+    "image": "",
+    "options": [
+      {
+        "text": "Manuel Belgrano",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "José de San Martín",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Bernardino Rivadavia",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Juan Manuel de Rosas",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-8",
+    "trivia": "Historia",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué imperio tenía su capital en Constantinopla?",
+    "image": "",
+    "options": [
+      {
+        "text": "Imperio bizantino",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Imperio mongol",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Imperio persa",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Imperio carolingio",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-9",
+    "trivia": "Historia",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿Qué conflicto enfrentó a Atenas y Esparta en la antigua Grecia?",
+    "image": "",
+    "options": [
+      {
+        "text": "Guerras Médicas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Guerra del Peloponeso",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Guerras Púnicas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Guerra de Troya",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-10",
+    "trivia": "Historia",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Qué faraón fue hallado en una tumba casi intacta en 1922?",
+    "image": "",
+    "options": [
+      {
+        "text": "Ramsés II",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Akenatón",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tutankamón",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Keops",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-1",
+    "trivia": "Ciencia",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Cuál es el planeta más grande del sistema solar?",
+    "image": "",
+    "options": [
+      {
+        "text": "Saturno",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Júpiter",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Neptuno",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tierra",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-2",
+    "trivia": "Ciencia",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Qué molécula transporta la información genética?",
+    "image": "",
+    "options": [
+      {
+        "text": "ATP",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "ADN",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Glucosa",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Hemoglobina",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-3",
+    "trivia": "Ciencia",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Cómo se llama el proceso por el que las plantas convierten luz en energía química?",
+    "image": "",
+    "options": [
+      {
+        "text": "Respiración",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Fermentación",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Fotosíntesis",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Transpiración",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-4",
+    "trivia": "Ciencia",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Cuál es el órgano más grande del cuerpo humano?",
+    "image": "",
+    "options": [
+      {
+        "text": "Hígado",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pulmón",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Piel",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Intestino",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-5",
+    "trivia": "Ciencia",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?",
+    "image": "",
+    "options": [
+      {
+        "text": "Magnetismo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Fricción",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Gravedad",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Electricidad",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-6",
+    "trivia": "Ciencia",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Qué gas absorben principalmente las plantas durante la fotosíntesis?",
+    "image": "",
+    "options": [
+      {
+        "text": "Oxígeno",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Dióxido de carbono",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Nitrógeno",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Hidrógeno",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-7",
+    "trivia": "Ciencia",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Cuál es la unidad de resistencia eléctrica?",
+    "image": "",
+    "options": [
+      {
+        "text": "Voltio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Amperio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ohmio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Vatio",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-8",
+    "trivia": "Ciencia",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué parte de la célula contiene la mayor parte del material genético en células animales?",
+    "image": "",
+    "options": [
+      {
+        "text": "Ribosoma",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Núcleo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Membrana",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Citoplasma",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-9",
+    "trivia": "Ciencia",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿A qué temperatura hierve el agua pura al nivel del mar?",
+    "image": "",
+    "options": [
+      {
+        "text": "90 °C",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "100 °C",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "110 °C",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "120 °C",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-ciencia-10",
+    "trivia": "Ciencia",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Qué científico formuló las tres leyes del movimiento clásico?",
+    "image": "",
+    "options": [
+      {
+        "text": "Albert Einstein",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Isaac Newton",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Galileo Galilei",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Nikola Tesla",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-1",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Qué animal tiene tres corazones?",
+    "image": "",
+    "options": [
+      {
+        "text": "Delfín",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pulpo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Pingüino",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Cocodrilo",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-2",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Cuál de estos alimentos puede conservarse durante muchísimo tiempo sin echarse a perder si se almacena bien?",
+    "image": "",
+    "options": [
+      {
+        "text": "Pan",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Miel",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Leche",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Frutillas",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-3",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Qué animal no puede saltar?",
+    "image": "",
+    "options": [
+      {
+        "text": "Elefante",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Canguro",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Liebre",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Rana",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-4",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿De qué color es la sangre de los pulpos?",
+    "image": "",
+    "options": [
+      {
+        "text": "Roja",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Azul",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Verde",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Transparente",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-5",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Qué sentido suele seguir funcionando parcialmente durante el sueño?",
+    "image": "",
+    "options": [
+      {
+        "text": "Gusto",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Olfato",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Oído",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tacto",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-6",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Cuál es el único mamífero capaz de realizar un vuelo sostenido?",
+    "image": "",
+    "options": [
+      {
+        "text": "Ardilla voladora",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Murciélago",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Lémur",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Colugo",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-7",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "¿Qué parte de una banana suele contener más potasio: la pulpa o la cáscara?",
+    "image": "",
+    "options": [
+      {
+        "text": "La pulpa",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La cáscara",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tienen exactamente lo mismo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Ninguna contiene potasio",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-8",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué fenómeno hace que algunos flamencos tengan su color rosado?",
+    "image": "",
+    "options": [
+      {
+        "text": "La temperatura del agua",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Los pigmentos de su alimentación",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La edad",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La luz solar",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-9",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 9,
+    "triviaImage": "",
+    "text": "¿Cuál de estos animales puede regenerar partes de su cuerpo, incluso extremidades?",
+    "image": "",
+    "options": [
+      {
+        "text": "Ajolote",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Koala",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Jirafa",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Avestruz",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-curiosidades-inesperadas-10",
+    "trivia": "Curiosidades inesperadas",
+    "questionNumber": 10,
+    "triviaImage": "",
+    "text": "¿Qué planeta tiene un día (rotación) más largo que su año?",
+    "image": "",
+    "options": [
+      {
+        "text": "Marte",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Venus",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Mercurio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Saturno",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
   }
 ]
