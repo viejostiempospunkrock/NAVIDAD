@@ -12,6 +12,37 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const dataDir = process.env.NAVIDAD_DATA_DIR || path.join(rootDir, 'data');
 const mediaDir = path.join(dataDir, 'media');
+const multimediaDir = path.join(rootDir, 'MULTIMEDIA_SE_RE_PICO');
+const triviaMedia = {
+  'Videojuegos': { folder: 'VIDEOJUEGOS', cover: 'videojuegos.png', imagePrefix: 'pregunta-', imageSeparator: '-', audioPrefix: 'pregunta', audioUpper: false },
+  'Cultura pop, juguetes y dibujos': { folder: 'CULTURA_POP_JUGUETES_DIBUJOS', cover: 'portadapop.jpg', imagePrefix: 'pop', imageSeparator: '', audioPrefix: 'cultura', audioUpper: false },
+  'Cine y series': { folder: 'CINE_Y_SERIES', cover: 'cine.jpg', imagePrefix: 'cine', imageSeparator: '', audioPrefix: 'CINE', audioUpper: true },
+  'Comida y curiosidades': { folder: 'COMIDA_Y_CURIOSIDADES', cover: 'COMIDA.jpg', imagePrefix: 'comida', imageSeparator: '', audioPrefix: 'comida', audioUpper: false }
+};
+function multimediaUrl(relativePath) {
+  return fs.existsSync(path.join(multimediaDir, relativePath)) ? '/multimedia/' + relativePath.split(path.sep).join('/') : '';
+}
+function attachTriviaMedia(questions) {
+  if (!Array.isArray(questions)) return [];
+  return questions.map((question, index) => {
+    const config = triviaMedia[question.trivia];
+    if (!config) return question;
+    const number = String(question.questionNumber || index + 1).padStart(2, '0');
+    const folder = config.folder;
+    const cover = multimediaUrl(path.join(folder, '00_PORTADA', config.cover));
+    const jpgName = config.imagePrefix + config.imageSeparator + number + '.jpg';
+    const pngName = config.imagePrefix + config.imageSeparator + number + '.png';
+    const image = multimediaUrl(path.join(folder, '01_PREGUNTAS', jpgName)) || multimediaUrl(path.join(folder, '01_PREGUNTAS', pngName));
+    const audioName = config.audioPrefix + number + '.mp3';
+    const questionAudio = multimediaUrl(path.join(folder, '05_SONIDO_PREGUNTAS', audioName));
+    return {
+      ...question,
+      triviaImage: question.triviaImage || cover,
+      image: question.image || image,
+      questionAudio: question.questionAudio || question.audio || questionAudio
+    };
+  });
+}
 fs.mkdirSync(mediaDir, { recursive: true });
 const questionsFile = path.join(dataDir, 'questions.json');
 const defaultQuestionsFile = path.join(__dirname, 'default-questions.json');
@@ -60,7 +91,7 @@ function validCharacter(value) {
  return body ? { body, face } : null;
 }
 function readQuestions() {
-  try { return JSON.parse(fs.readFileSync(questionsFile, 'utf8')); }
+  try { return attachTriviaMedia(JSON.parse(fs.readFileSync(questionsFile, 'utf8'))); }
   catch { return []; }
 }
 function writeQuestions(questions) {
@@ -265,6 +296,7 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
   res.json({ ok: true, url: '/media/' + req.file.filename, name: req.file.originalname, type: req.file.mimetype });
 });
 app.use('/media', express.static(mediaDir));
+app.use('/multimedia', express.static(multimediaDir));
 app.use(express.static(path.join(rootDir, 'dist')));
 app.get('*', (_req, res, next) => {
   res.sendFile(path.join(rootDir, 'dist', 'index.html'), error => error && next());
