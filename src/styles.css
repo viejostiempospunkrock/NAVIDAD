@@ -2820,3 +2820,47 @@ body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;o
 .olympic-avatar .character-face{left:24%!important;top:21%!important;width:52%!important;height:39%!important;object-fit:contain!important;object-position:center center!important;z-index:2!important}
 .reveal-answer-player .custom-character{width:calc(clamp(26px,3vw,42px)*1.1)!important;height:calc(clamp(34px,4vw,54px)*1.1)!important}
 @media(max-width:760px){.reveal-answer-player .custom-character{width:26.4px!important;height:34.1px!important}.final-winner-avatar{width:min(65vw,38vh,300px)!important;height:min(42vh,340px)!important;min-height:170px!important}.final-winner-screen{gap:8px!important;padding:10px!important}.final-winner-screen h2{font-size:clamp(20px,5vw,30px)!important}}
+
+
+/* Reparación de la pantalla de puntajes: el JSX usa olympic-podium. */
+.score-card { overflow: visible !important; min-height: 0; }
+.score-card .championship-rankings {
+  width: min(100%, 980px); min-height: 0; overflow: visible !important;
+  gap: clamp(12px, 2.2vh, 24px);
+}
+.score-card .championship-rankings .olympic-podium {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr) !important;
+  align-items: end !important; width: min(100%, 900px) !important;
+  min-height: clamp(270px, 39vh, 390px) !important;
+  margin: 8px auto 12px !important; overflow: visible !important;
+}
+.score-card .olympic-podium-step, .score-card .olympic-avatar {
+  display: flex !important; visibility: visible !important; opacity: 1 !important; overflow: visible !important;
+}
+.score-card .olympic-platform {
+  display: flex !important; flex-direction: column !important; justify-content: center !important;
+  align-items: center !important; gap: 4px !important; width: 100% !important;
+  overflow: visible !important; padding: 8px 5px 10px !important;
+}
+.score-card .olympic-platform strong,
+.score-card .olympic-platform .olympic-name,
+.score-card .olympic-platform .olympic-points {
+  display: block !important; position: relative !important; visibility: visible !important;
+  opacity: 1 !important; flex: 0 0 auto !important; width: 100% !important;
+  max-width: 100% !important; text-align: center !important; overflow-wrap: anywhere !important;
+}
+.score-card .olympic-platform .olympic-name {
+  min-height: 0 !important; color: #fff !important; font-size: clamp(11px, 1.3vw, 17px) !important;
+  line-height: 1.08 !important; font-weight: 900 !important;
+}
+.score-card .olympic-platform .olympic-points {
+  color: #fff !important; font-size: clamp(10px, 1vw, 14px) !important;
+  line-height: 1.1 !important; margin: 2px 0 0 !important;
+}
+.score-card .championship-lower-section { display: block !important; visibility: visible !important; opacity: 1 !important; }
+@media(max-width:600px) {
+  .score-card .championship-rankings .olympic-podium { min-height: 250px !important; gap: 5px !important; }
+  .score-card .olympic-platform .olympic-name { font-size: 10px !important; }
+  .score-card .olympic-platform .olympic-points { font-size: 9px !important; }
+}
