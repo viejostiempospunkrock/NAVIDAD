@@ -559,7 +559,7 @@ io.on('connection', socket => {
     }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
       const scoreChanges=[];
-      for (const player of room.players.values()) { const from=Number(player.points)||0;const correctIndex = Number(room.question?.correct); if (Number.isInteger(correctIndex) && Number(player.answer) === correctIndex) player.points += Number(room.pointsPerCorrect || 100);if(player.points!==from)scoreChanges.push({id:player.id,from,to:player.points});if (player.answer === null || player.answer === undefined) player.responseTimeTotal = (player.responseTimeTotal || 0) + (Number(room.secondsSetting || 30) * 1000 + 1); }
+      for (const player of room.players.values()) { const from=Number(player.points)||0;const correctIndex=Number(room.question?.correct);const hasAnswer=player.answer!==null&&player.answer!==undefined;const answerIndex=Number(player.answer);const validCorrectIndex=Number.isInteger(correctIndex)&&correctIndex>=0&&correctIndex<=3;const validAnswer=hasAnswer&&Number.isInteger(answerIndex)&&answerIndex>=0&&answerIndex<=3;if(validCorrectIndex&&validAnswer&&answerIndex===correctIndex)player.points+=Number(room.pointsPerCorrect||100);if(player.points!==from)scoreChanges.push({id:player.id,from,to:player.points});}
       room.scoreAnimation={id:crypto.randomUUID(),startedAt:Date.now(),changes:scoreChanges};
       room.scoredQuestionNumber = room.questionNumber;
     }
