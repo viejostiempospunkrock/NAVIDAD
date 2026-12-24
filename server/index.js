@@ -559,7 +559,7 @@ io.on('connection', socket => {
     }
     if (patch?.stage === 'score' && room.scoredQuestionNumber !== room.questionNumber) {
       const scoreChanges=[];
-      for (const player of room.players.values()) { const from=Number(player.points)||0;if (player.answer === room.question?.correct) player.points += Number(room.pointsPerCorrect || 100);if(player.points!==from)scoreChanges.push({id:player.id,from,to:player.points});if (player.answer === null || player.answer === undefined) player.responseTimeTotal = (player.responseTimeTotal || 0) + (Number(room.secondsSetting || 30) * 1000 + 1); }
+      for (const player of room.players.values()) { const from=Number(player.points)||0;const correctIndex = Number(room.question?.correct); if (Number.isInteger(correctIndex) && Number(player.answer) === correctIndex) player.points += Number(room.pointsPerCorrect || 100);if(player.points!==from)scoreChanges.push({id:player.id,from,to:player.points});if (player.answer === null || player.answer === undefined) player.responseTimeTotal = (player.responseTimeTotal || 0) + (Number(room.secondsSetting || 30) * 1000 + 1); }
       room.scoreAnimation={id:crypto.randomUUID(),startedAt:Date.now(),changes:scoreChanges};
       room.scoredQuestionNumber = room.questionNumber;
     }
