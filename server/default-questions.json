@@ -1868,5 +1868,277 @@
     "correctSound": "",
     "tournamentSound": "",
     "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-1",
+    "trivia": "Historia del arte",
+    "questionNumber": 1,
+    "triviaImage": "",
+    "text": "¿Quién es el autor del famoso mural La última cena, pintado a finales del siglo XV en el refectorio del convento de Santa Maria delle Grazie en Milán?",
+    "image": "",
+    "options": [
+      {
+        "text": "Miguel Ángel Buonarroti",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Leonardo da Vinci",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Rafael Sanzio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Sandro Botticelli",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-2",
+    "trivia": "Historia del arte",
+    "questionNumber": 2,
+    "triviaImage": "",
+    "text": "¿Qué obra de Claude Monet dio nombre accidentalmente al movimiento del Impresionismo tras ser expuesta en París en 1874?",
+    "image": "",
+    "options": [
+      {
+        "text": "Nenúfares",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El desayuno sobre la hierba",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Impresión, sol naciente",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Bal del moulin de la Galette",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-3",
+    "trivia": "Historia del arte",
+    "questionNumber": 3,
+    "triviaImage": "",
+    "text": "¿Cómo se denomina la técnica pictórica del Barroco —utilizada magistralmente por Caravaggio y Rembrandt— que genera un contraste extremo y dramático entre luces y sombras?",
+    "image": "",
+    "options": [
+      {
+        "text": "Sfumato",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Puntillismo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Anamorfosis",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Claroscuro (o tenebrismo)",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-4",
+    "trivia": "Historia del arte",
+    "questionNumber": 4,
+    "triviaImage": "",
+    "text": "¿Desde qué ubicación pintó Vincent van Gogh su célebre obra La noche estrellada en junio de 1889?",
+    "image": "",
+    "options": [
+      {
+        "text": "Desde la ventana de su habitación en el sanatorio de Saint-Rémy-de-Provence",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Desde su estudio en Montmartre, París",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Desde una terraza en un café de Arlés",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Desde la costa de Auvers-sur-Oise",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-5",
+    "trivia": "Historia del arte",
+    "questionNumber": 5,
+    "triviaImage": "",
+    "text": "¿Cuál de los siguientes elementos es el sello distintivo y más famoso en la pintura La persistencia de la memoria (1931) de Salvador Dalí?",
+    "image": "",
+    "options": [
+      {
+        "text": "Elefantes con patas de insecto kilométricas",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Relojes blandos o derretidos sobre un paisaje desolado",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Un globo ocular siendo cortado por una navaja",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Una mujer con cabeza de rosas flotando en el mar",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 1,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-6",
+    "trivia": "Historia del arte",
+    "questionNumber": 6,
+    "triviaImage": "",
+    "text": "¿Qué artista mexicana pintó el célebre cuadro Las dos Fridas (1939), donde se representan dos versiones de sí misma unidas por las venas?",
+    "image": "",
+    "options": [
+      {
+        "text": "Remedios Varo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Leonora Carrington",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Frida Kahlo",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "María Izquierdo",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 2,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-7",
+    "trivia": "Historia del arte",
+    "questionNumber": 7,
+    "triviaImage": "",
+    "text": "El monumental óleo Guernica (1937) de Pablo Picasso fue creado principalmente como denuncia y conmemoración de:",
+    "image": "",
+    "options": [
+      {
+        "text": "La firma del Tratado de Versalles tras la Primera Guerra Mundial",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "La Revolución Mexicana de 1910",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El hundimiento del transatlántico Titanic",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "El bombardeo aéreo de la villa vasca de Guernica por la aviación alemana e italiana en 1937",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 3,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
+  },
+  {
+    "id": "seed-historia-del-arte-8",
+    "trivia": "Historia del arte",
+    "questionNumber": 8,
+    "triviaImage": "",
+    "text": "¿Qué artista del Renacimiento italiano pasó cuatro años pintando el complejo techo de la Capilla Sixtina a pedido del papa Julio II?",
+    "image": "",
+    "options": [
+      {
+        "text": "Miguel Ángel Buonarroti",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Tiziano Vecellio",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Donatello",
+        "image": "",
+        "sound": ""
+      },
+      {
+        "text": "Giotto di Bondone",
+        "image": "",
+        "sound": ""
+      }
+    ],
+    "correct": 0,
+    "correctSound": "",
+    "tournamentSound": "",
+    "triviaMusic": ""
   }
 ]
